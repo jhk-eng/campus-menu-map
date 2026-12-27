@@ -1,0 +1,635 @@
+{
+  "meta": {
+    "isDemo": true,
+    "source": "개발용으로 지어낸 예시 데이터. 실제 가게가 아님",
+    "updatedAt": "2026-12-27"
+  },
+  "campus": {
+    "name": "데모 캠퍼스",
+    "center": {
+      "lat": 37.5665,
+      "lng": 126.978
+    }
+  },
+  "restaurants": [
+    {
+      "id": "hall",
+      "name": "[데모] 학생회관 식당",
+      "type": "restaurant",
+      "area": "inside",
+      "rating": 3.9,
+      "location": {
+        "lat": 37.567309,
+        "lng": 126.976979
+      },
+      "hours": {
+        "timezone": "Asia/Seoul",
+        "weekly": {
+          "sun": [],
+          "mon": [
+            {
+              "open": "11:00",
+              "close": "14:00"
+            },
+            {
+              "open": "17:00",
+              "close": "19:00"
+            }
+          ],
+          "tue": [
+            {
+              "open": "11:00",
+              "close": "14:00"
+            },
+            {
+              "open": "17:00",
+              "close": "19:00"
+            }
+          ],
+          "wed": [
+            {
+              "open": "11:00",
+              "close": "14:00"
+            },
+            {
+              "open": "17:00",
+              "close": "19:00"
+            }
+          ],
+          "thu": [
+            {
+              "open": "11:00",
+              "close": "14:00"
+            },
+            {
+              "open": "17:00",
+              "close": "19:00"
+            }
+          ],
+          "fri": [
+            {
+              "open": "11:00",
+              "close": "14:00"
+            },
+            {
+              "open": "17:00",
+              "close": "19:00"
+            }
+          ],
+          "sat": [
+            {
+              "open": "11:00",
+              "close": "14:00"
+            }
+          ]
+        },
+        "closedDates": [
+          "2027-01-01"
+        ]
+      },
+      "menus": [
+        {
+          "id": "hall-1",
+          "name": "오늘의 백반",
+          "price": 5500
+        },
+        {
+          "id": "hall-2",
+          "name": "돈가스 정식",
+          "price": 6500
+        },
+        {
+          "id": "hall-3",
+          "name": "김치볶음밥",
+          "price": 5000
+        }
+      ]
+    },
+    {
+      "id": "library-cafe",
+      "name": "[데모] 도서관 1층 카페",
+      "type": "cafe",
+      "area": "inside",
+      "rating": 4.2,
+      "location": {
+        "lat": 37.567489,
+        "lng": 126.979475
+      },
+      "hours": {
+        "timezone": "Asia/Seoul",
+        "weekly": {
+          "sun": [
+            {
+              "open": "10:00",
+              "close": "18:00"
+            }
+          ],
+          "mon": [
+            {
+              "open": "08:00",
+              "close": "22:00"
+            }
+          ],
+          "tue": [
+            {
+              "open": "08:00",
+              "close": "22:00"
+            }
+          ],
+          "wed": [
+            {
+              "open": "08:00",
+              "close": "22:00"
+            }
+          ],
+          "thu": [
+            {
+              "open": "08:00",
+              "close": "22:00"
+            }
+          ],
+          "fri": [
+            {
+              "open": "08:00",
+              "close": "22:00"
+            }
+          ],
+          "sat": [
+            {
+              "open": "10:00",
+              "close": "18:00"
+            }
+          ]
+        }
+      },
+      "menus": [
+        {
+          "id": "library-cafe-1",
+          "name": "아메리카노",
+          "price": 2000
+        },
+        {
+          "id": "library-cafe-2",
+          "name": "카페라떼",
+          "price": 3000
+        },
+        {
+          "id": "library-cafe-3",
+          "name": "소금빵",
+          "price": 2800
+        }
+      ]
+    },
+    {
+      "id": "engineering",
+      "name": "[데모] 공학관 분식",
+      "type": "restaurant",
+      "area": "inside",
+      "rating": 4.0,
+      "location": {
+        "lat": 37.565691,
+        "lng": 126.980383
+      },
+      "hours": {
+        "timezone": "Asia/Seoul",
+        "weekly": {
+          "sun": [],
+          "mon": [
+            {
+              "open": "10:00",
+              "close": "20:30"
+            }
+          ],
+          "tue": [
+            {
+              "open": "10:00",
+              "close": "20:30"
+            }
+          ],
+          "wed": [
+            {
+              "open": "10:00",
+              "close": "20:30"
+            }
+          ],
+          "thu": [
+            {
+              "open": "10:00",
+              "close": "20:30"
+            }
+          ],
+          "fri": [
+            {
+              "open": "10:00",
+              "close": "20:30"
+            }
+          ],
+          "sat": []
+        }
+      },
+      "menus": [
+        {
+          "id": "engineering-1",
+          "name": "참치김밥",
+          "price": 4000
+        },
+        {
+          "id": "engineering-2",
+          "name": "라면",
+          "price": 3500
+        },
+        {
+          "id": "engineering-3",
+          "name": "떡볶이",
+          "price": 4500
+        }
+      ]
+    },
+    {
+      "id": "gate-soup",
+      "name": "[데모] 정문 국밥",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": 4.5,
+      "location": {
+        "lat": 37.564252,
+        "lng": 126.974256
+      },
+      "hours": {
+        "timezone": "Asia/Seoul",
+        "weekly": {
+          "sun": [
+            {
+              "open": "00:00",
+              "close": "24:00"
+            }
+          ],
+          "mon": [
+            {
+              "open": "00:00",
+              "close": "24:00"
+            }
+          ],
+          "tue": [
+            {
+              "open": "00:00",
+              "close": "24:00"
+            }
+          ],
+          "wed": [
+            {
+              "open": "00:00",
+              "close": "24:00"
+            }
+          ],
+          "thu": [
+            {
+              "open": "00:00",
+              "close": "24:00"
+            }
+          ],
+          "fri": [
+            {
+              "open": "00:00",
+              "close": "24:00"
+            }
+          ],
+          "sat": [
+            {
+              "open": "00:00",
+              "close": "24:00"
+            }
+          ]
+        }
+      },
+      "menus": [
+        {
+          "id": "gate-soup-1",
+          "name": "돼지국밥",
+          "price": 9000
+        },
+        {
+          "id": "gate-soup-2",
+          "name": "순대국",
+          "price": 9500
+        },
+        {
+          "id": "gate-soup-3",
+          "name": "수육 한 접시",
+          "price": 25000
+        }
+      ]
+    },
+    {
+      "id": "alley-noodle",
+      "name": "[데모] 골목 칼국수",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": 4.5,
+      "location": {
+        "lat": 37.567849,
+        "lng": 126.973235
+      },
+      "hours": {
+        "timezone": "Asia/Seoul",
+        "weekly": {
+          "sun": [],
+          "mon": [
+            {
+              "open": "11:00",
+              "close": "15:00"
+            },
+            {
+              "open": "17:00",
+              "close": "21:00"
+            }
+          ],
+          "tue": [
+            {
+              "open": "11:00",
+              "close": "15:00"
+            },
+            {
+              "open": "17:00",
+              "close": "21:00"
+            }
+          ],
+          "wed": [
+            {
+              "open": "11:00",
+              "close": "15:00"
+            },
+            {
+              "open": "17:00",
+              "close": "21:00"
+            }
+          ],
+          "thu": [
+            {
+              "open": "11:00",
+              "close": "15:00"
+            },
+            {
+              "open": "17:00",
+              "close": "21:00"
+            }
+          ],
+          "fri": [
+            {
+              "open": "11:00",
+              "close": "15:00"
+            },
+            {
+              "open": "17:00",
+              "close": "21:00"
+            }
+          ],
+          "sat": [
+            {
+              "open": "11:00",
+              "close": "20:00"
+            }
+          ]
+        }
+      },
+      "menus": [
+        {
+          "id": "alley-noodle-1",
+          "name": "바지락칼국수",
+          "price": 9000
+        },
+        {
+          "id": "alley-noodle-2",
+          "name": "만두 한 판",
+          "price": 7000
+        }
+      ]
+    },
+    {
+      "id": "night-chicken",
+      "name": "[데모] 야식 치킨",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": 4.1,
+      "location": {
+        "lat": 37.563802,
+        "lng": 126.982311
+      },
+      "hours": {
+        "timezone": "Asia/Seoul",
+        "weekly": {
+          "sun": [
+            {
+              "open": "16:00",
+              "close": "02:00"
+            }
+          ],
+          "mon": [
+            {
+              "open": "16:00",
+              "close": "02:00"
+            }
+          ],
+          "tue": [
+            {
+              "open": "16:00",
+              "close": "02:00"
+            }
+          ],
+          "wed": [
+            {
+              "open": "16:00",
+              "close": "02:00"
+            }
+          ],
+          "thu": [
+            {
+              "open": "16:00",
+              "close": "02:00"
+            }
+          ],
+          "fri": [
+            {
+              "open": "16:00",
+              "close": "02:00"
+            }
+          ],
+          "sat": [
+            {
+              "open": "16:00",
+              "close": "02:00"
+            }
+          ]
+        }
+      },
+      "menus": [
+        {
+          "id": "night-chicken-1",
+          "name": "후라이드 한 마리",
+          "price": 18000
+        },
+        {
+          "id": "night-chicken-2",
+          "name": "1인 치킨 도시락",
+          "price": 8500
+        }
+      ]
+    },
+    {
+      "id": "corner-roastery",
+      "name": "[데모] 모퉁이 로스터리",
+      "type": "cafe",
+      "area": "outside",
+      "rating": 4.7,
+      "location": {
+        "lat": 37.569018,
+        "lng": 126.981404
+      },
+      "hours": {
+        "timezone": "Asia/Seoul",
+        "weekly": {
+          "sun": [],
+          "mon": [
+            {
+              "open": "09:00",
+              "close": "21:00"
+            }
+          ],
+          "tue": [
+            {
+              "open": "09:00",
+              "close": "21:00"
+            }
+          ],
+          "wed": [
+            {
+              "open": "09:00",
+              "close": "21:00"
+            }
+          ],
+          "thu": [
+            {
+              "open": "09:00",
+              "close": "21:00"
+            }
+          ],
+          "fri": [
+            {
+              "open": "09:00",
+              "close": "21:00"
+            }
+          ],
+          "sat": [
+            {
+              "open": "11:00",
+              "close": "21:00"
+            }
+          ]
+        }
+      },
+      "menus": [
+        {
+          "id": "corner-roastery-1",
+          "name": "핸드드립 커피",
+          "price": 6000
+        },
+        {
+          "id": "corner-roastery-2",
+          "name": "바닐라라떼",
+          "price": 5500
+        },
+        {
+          "id": "corner-roastery-3",
+          "name": "치즈케이크",
+          "price": 7000
+        }
+      ]
+    },
+    {
+      "id": "new-salad",
+      "name": "[데모] 새로 생긴 샐러드",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.563262,
+        "lng": 126.978681
+      },
+      "hours": null,
+      "menus": [
+        {
+          "id": "new-salad-1",
+          "name": "닭가슴살 샐러드",
+          "price": 8900
+        },
+        {
+          "id": "new-salad-2",
+          "name": "과일 스무디",
+          "price": 6000
+        }
+      ]
+    },
+    {
+      "id": "garden-tea",
+      "name": "[데모] 정원 찻집",
+      "type": "cafe",
+      "area": "inside",
+      "rating": 4.4,
+      "location": null,
+      "hours": {
+        "timezone": "Asia/Seoul",
+        "weekly": {
+          "sun": null,
+          "mon": [
+            {
+              "open": "10:00",
+              "close": "19:00"
+            }
+          ],
+          "tue": [
+            {
+              "open": "10:00",
+              "close": "19:00"
+            }
+          ],
+          "wed": [
+            {
+              "open": "10:00",
+              "close": "19:00"
+            }
+          ],
+          "thu": [
+            {
+              "open": "10:00",
+              "close": "19:00"
+            }
+          ],
+          "fri": [
+            {
+              "open": "10:00",
+              "close": "19:00"
+            }
+          ],
+          "sat": [
+            {
+              "open": "11:00",
+              "close": "17:00"
+            }
+          ]
+        }
+      },
+      "menus": [
+        {
+          "id": "garden-tea-1",
+          "name": "유자차",
+          "price": 4000
+        },
+        {
+          "id": "garden-tea-2",
+          "name": "호두과자",
+          "price": 3000
+        }
+      ]
+    }
+  ]
+}

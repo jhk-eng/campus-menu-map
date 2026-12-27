@@ -1,4 +1,4 @@
-// 완료 기준을 실제 Chromium에서 확인한다. 임시 데이터 폴더를 쓰므로 data/는 바뀌지 않는다.
+// 완료 기준을 실제 Chromium에서 확인한다. 동작 검증은 고정된 데모 데이터로, 배포본은 실제 데이터로 한다. 임시 데이터 폴더를 쓰므로 data/는 바뀌지 않는다.
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -11,15 +11,19 @@ process.chdir(root);
 const out = 'e2e/output';
 mkdirSync(out, { recursive: true });
 const tmp = mkdtempSync(path.join(tmpdir(), 'menu-e2e-'));
+const FIXTURE = 'tests/fixtures/demo-restaurants.json';
 const TOKEN = 'e2e-secret-token-123456';
-const catalog = JSON.parse(readFileSync('data/restaurants.json', 'utf8'));
+const catalog = JSON.parse(readFileSync(FIXTURE, 'utf8'));
+const real = JSON.parse(readFileSync('data/restaurants.json', 'utf8'));
 const center = catalog.campus.center;
+const places = new Set(catalog.restaurants.filter((r) => r.location).map((r) => JSON.stringify(r.location))).size;
 const servers = [];
+const TILE = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==', 'base64');
 
 async function serve(port, args = [], env = {}) {
   const data = path.join(tmp, String(port));
   mkdirSync(data);
-  cpSync('data/restaurants.json', path.join(data, 'restaurants.json'));
+  cpSync(FIXTURE, path.join(data, 'restaurants.json'));
   const child = spawn(process.execPath, ['--import', 'tsx', 'server/index.ts', ...args], {
     env: { ...process.env, VITE_NAVER_MAP_KEY_ID: '', ...env, PORT: String(port), DATA_DIR: data, ADMIN_TOKEN: TOKEN },
     stdio: ['ignore', 'ignore', 'inherit'],
@@ -46,10 +50,12 @@ async function check(name, options, run) {
     geolocation: position && { latitude: position.lat, longitude: position.lng },
   });
   ctx.setDefaultTimeout(8000);
+  // 검증할 때마다 공용 타일 서버에 요청하지 않도록 가짜 타일을 준다.
+  await ctx.route('https://tile.openstreetmap.org/**', (r) => r.fulfill({ contentType: 'image/png', body: TILE }));
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.clock.setFixedTime(new Date(time));
+  if (time) await page.clock.setFixedTime(new Date(time));
   try {
     await run(page, ctx);
     assert.deepEqual(errors, [], '페이지 오류');
@@ -68,7 +74,7 @@ const cards = (page) =>
   page.locator('.menu-card').evaluateAll((list) =>
     list.map((c) => ({
       id: c.dataset.restaurant,
-      price: Number(c.querySelector('.price').textContent.replace(/\D/g, '')),
+      price: Number(c.querySelector('.price')?.textContent.replace(/\D/g, '')),
       distance: Number(c.querySelector('.distance').textContent.match(/([\d,]+)m/)?.[1].replace(',', '') ?? NaN),
       facts: c.querySelector('.facts').textContent,
     })),
@@ -250,7 +256,7 @@ try {
       const calls = [];
       page.on('request', (r) => r.url().includes('/api/') && calls.push(r.url()));
       await page.goto('http://localhost:4313/');
-      await card(page, 'hall').waitFor();
+      await page.locator('.menu-card').first().waitFor();
       await page.goto('http://localhost:4313/#/my/inquiry');
       await page.getByText('관리자에게 전송되지 않아요').waitFor();
       await page.getByLabel('내용 (필수)').fill('데모 폼에서 보내보는 문의입니다.');
@@ -281,18 +287,54 @@ try {
         });
       });
       await page.goto(dev);
-      await page.waitForFunction(() => window.log?.length === 9); // 좌표 있는 식당 8곳 + 현재 위치
+      await page.waitForFunction((n) => window.log?.length === n, places + 1); // 식당 위치 + 현재 위치
       await page.getByRole('button', { name: /학생회관 식당 지도에서 표시/ }).first().click();
       assert.equal(await page.evaluate(() => window.panned && window.label), '[데모] 학생회관 식당');
       await page.evaluate(() => window.navermap_authFailure());
       await page.getByText('네이버 지도 인증에 실패했어요').waitFor();
     }),
-    check('지도: 스크립트를 못 불러오면 배치도로 바꾼다', {}, async (page, ctx) => {
+    check('지도: 네이버 지도를 못 불러오면 OpenStreetMap 지도로 바꾼다', {}, async (page, ctx) => {
       await ctx.route('https://oapi.map.naver.com/**', (r) => r.abort());
       await page.goto(dev);
       await page.getByText('네이버 지도를 불러오지 못했어요').waitFor();
       await page.locator('.pin').first().waitFor();
     }),
+    check('지도: 표식을 누르면 그 건물의 가게를 보여주고, 타일 오류를 알린다', { time: null }, async (page, ctx) => {
+      await ctx.route('https://tile.openstreetmap.org/**', (r) => r.abort());
+      await page.goto('http://localhost:4313/');
+      await page.getByText('지도 그림을 불러오지 못했어요').waitFor();
+      await page.getByRole('link', { name: 'OpenStreetMap' }).last().waitFor();
+      await page.locator('.pin', { hasText: /\d/ }).last().dispatchEvent('click');
+      const shop = page.locator('.map-label button').last();
+      const name = await shop.innerText();
+      await shop.click();
+      assert.ok((await page.locator('.menu-card[data-selected="true"]').first().innerText()).includes(name));
+    }),
+    ...[1280, 390].map((width) =>
+      check(`실제 데이터: 폭 ${width}px 배포본에 서울여대 안팎 식당이 나온다`, { viewport: { width, height: 900 }, deviceScaleFactor: 2, position: real.campus.center }, async (page) => {
+        const items = real.restaurants.reduce((n, r) => n + Math.max(1, r.menus.length), 0);
+        await page.goto('http://localhost:4313/');
+        await page.locator('.menu-card').first().waitFor();
+        assert.equal(await page.locator('.demo-banner').count(), 0);
+        assert.match(await page.locator('h1').innerText(), /서울여자대학교/);
+        assert.equal(await page.locator('.menu-card').count(), items);
+        assert.ok(await chip(page, '별점순').isDisabled());
+        await noOverflow(page);
+        await page.getByText('데이터 출처와 한계').click();
+        await page.getByText('이미 문을 닫은 곳이 있을 수 있어요').waitFor();
+        await page.getByText('데이터 출처와 한계').click();
+        await page.screenshot({ path: `${out}/real-${width}.png` });
+        await chip(page, '가까운 순').click();
+        const distances = (await cards(page)).map((c) => (Number.isNaN(c.distance) ? Infinity : c.distance));
+        ascending(distances);
+        assert.ok(distances.filter(Number.isFinite).every((d) => d <= 1000));
+        await page.getByText('상세 설정').click();
+        await page.getByLabel(/최대 가격/).fill('3000');
+        const cheap = await cards(page);
+        assert.ok(cheap.length > 0 && cheap.every((c) => c.price <= 3000));
+        await noOverflow(page);
+      }),
+    ),
     check('데이터 서버 오류를 알리고 다시 불러온다', {}, async (page) => {
       await page.route('**/api/restaurants', (r) => r.fulfill({ status: 500, body: '{}' }));
       await page.goto(app);

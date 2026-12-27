@@ -23,7 +23,8 @@ export interface MenuQuery {
 export const EMPTY_QUERY: MenuQuery = { types: [], areas: [], maxPrice: null, sorts: [] };
 
 export interface MenuItem {
-  menu: Menu;
+  /** 확인한 메뉴가 없는 식당은 null */
+  menu: Menu | null;
   restaurant: Restaurant;
   /** 직선거리(m). 위치나 좌표가 없으면 null */
   distanceM: number | null;
@@ -35,7 +36,9 @@ export const isValidMaxPrice = (value: number) =>
 export function toMenuItems(restaurants: Restaurant[], origin: Coordinates | null): MenuItem[] {
   return restaurants.flatMap((restaurant) => {
     const distanceM = origin && restaurant.location ? straightDistanceM(origin, restaurant.location) : null;
-    return restaurant.menus.map((menu) => ({ menu, restaurant, distanceM }));
+    // 메뉴를 모르는 식당도 목록에서 사라지지 않도록 한 줄로 남긴다.
+    const menus = restaurant.menus.length > 0 ? restaurant.menus : [null];
+    return menus.map((menu) => ({ menu, restaurant, distanceM }));
   });
 }
 
@@ -46,7 +49,7 @@ function compareNullable(a: number | null, b: number | null, direction: 1 | -1):
 }
 
 const COMPARATORS: Record<SortKey, (a: MenuItem, b: MenuItem) => number> = {
-  price: (a, b) => a.menu.price - b.menu.price,
+  price: (a, b) => compareNullable(a.menu?.price ?? null, b.menu?.price ?? null, 1),
   distance: (a, b) => compareNullable(a.distanceM, b.distanceM, 1),
   rating: (a, b) => compareNullable(a.restaurant.rating, b.restaurant.rating, -1),
 };
@@ -57,7 +60,7 @@ export function queryMenus(items: MenuItem[], query: MenuQuery): MenuItem[] {
       ({ menu, restaurant }) =>
         (query.types.length === 0 || query.types.includes(restaurant.type)) &&
         (query.areas.length === 0 || query.areas.includes(restaurant.area)) &&
-        (query.maxPrice === null || menu.price <= query.maxPrice),
+        (query.maxPrice === null || (menu !== null && menu.price <= query.maxPrice)),
     )
     .sort((a, b) => {
       for (const key of query.sorts) {

@@ -1,635 +1,2337 @@
 {
   "meta": {
-    "isDemo": true,
-    "source": "개발용으로 지어낸 예시 데이터. 실제 가게가 아님",
-    "updatedAt": "2026-12-27"
+    "isDemo": false,
+    "source": "서울여자대학교 2026학년도 2학기 교내복지시설 안내(2026.08.31), 서울 열린데이터광장 노원구 인허가 정보(2026-12-26 기준)",
+    "updatedAt": "2026-12-27",
+    "notice": "교내는 학교 공지(2026.08.31), 교외는 2026.12.26 기준 인허가 자료에 영업 중으로 등록된 곳이에요. 폐업 신고가 늦어 이미 문을 닫은 곳이 있을 수 있어요. 메뉴와 가격은 본사 발표를 확인한 일부 프랜차이즈만 있고, 별점과 현재 영업시간은 믿을 만한 공개 자료가 없어 비워 두었어요.",
+    "sources": [
+      {
+        "name": "서울여자대학교 2026학년도 2학기 교내복지시설 안내(2026.08.31)",
+        "url": "https://www.swu.ac.kr/bbs/swu/68/138239/artclView.do"
+      },
+      {
+        "name": "서울시 노원구 일반음식점 인허가 정보",
+        "url": "https://data.seoul.go.kr/dataList/OA-18662/S/1/datasetView.do"
+      },
+      {
+        "name": "서울시 노원구 휴게음식점 인허가 정보",
+        "url": "https://data.seoul.go.kr/dataList/OA-18687/S/1/datasetView.do"
+      },
+      {
+        "name": "서울시 노원구 제과점영업 인허가 정보",
+        "url": "https://data.seoul.go.kr/dataList/OA-18412/S/1/datasetView.do"
+      },
+      {
+        "name": "교내 건물 위치: OpenStreetMap 기여자",
+        "url": "https://www.openstreetmap.org/copyright"
+      }
+    ]
   },
   "campus": {
-    "name": "데모 캠퍼스",
+    "name": "서울여자대학교",
     "center": {
-      "lat": 37.5665,
-      "lng": 126.978
-    }
+      "lat": 37.627773,
+      "lng": 127.090488
+    },
+    "radiusM": 1000
   },
   "restaurants": [
     {
-      "id": "hall",
-      "name": "[데모] 학생회관 식당",
+      "id": "swu-faculty",
+      "name": "교직원식당",
       "type": "restaurant",
       "area": "inside",
-      "rating": 3.9,
+      "rating": null,
       "location": {
-        "lat": 37.567309,
-        "lng": 126.976979
+        "lat": 37.626205,
+        "lng": 127.093095
       },
-      "hours": {
-        "timezone": "Asia/Seoul",
-        "weekly": {
-          "sun": [],
-          "mon": [
-            {
-              "open": "11:00",
-              "close": "14:00"
-            },
-            {
-              "open": "17:00",
-              "close": "19:00"
-            }
-          ],
-          "tue": [
-            {
-              "open": "11:00",
-              "close": "14:00"
-            },
-            {
-              "open": "17:00",
-              "close": "19:00"
-            }
-          ],
-          "wed": [
-            {
-              "open": "11:00",
-              "close": "14:00"
-            },
-            {
-              "open": "17:00",
-              "close": "19:00"
-            }
-          ],
-          "thu": [
-            {
-              "open": "11:00",
-              "close": "14:00"
-            },
-            {
-              "open": "17:00",
-              "close": "19:00"
-            }
-          ],
-          "fri": [
-            {
-              "open": "11:00",
-              "close": "14:00"
-            },
-            {
-              "open": "17:00",
-              "close": "19:00"
-            }
-          ],
-          "sat": [
-            {
-              "open": "11:00",
-              "close": "14:00"
-            }
-          ]
-        },
-        "closedDates": [
-          "2027-01-01"
-        ]
-      },
-      "menus": [
-        {
-          "id": "hall-1",
-          "name": "오늘의 백반",
-          "price": 5500
-        },
-        {
-          "id": "hall-2",
-          "name": "돈가스 정식",
-          "price": 6500
-        },
-        {
-          "id": "hall-3",
-          "name": "김치볶음밥",
-          "price": 5000
-        }
-      ]
+      "hours": null,
+      "category": "구내식당",
+      "address": "서울여자대학교 50주년기념관 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 11:30~13:30. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
     },
     {
-      "id": "library-cafe",
-      "name": "[데모] 도서관 1층 카페",
+      "id": "swu-gamtan",
+      "name": "감탄떡볶이",
+      "type": "restaurant",
+      "area": "inside",
+      "rating": null,
+      "location": {
+        "lat": 37.626205,
+        "lng": 127.093095
+      },
+      "hours": null,
+      "category": "분식",
+      "address": "서울여자대학교 50주년기념관 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 10:00~18:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
+    },
+    {
+      "id": "swu-onigiri",
+      "name": "오니기리와이규동",
+      "type": "restaurant",
+      "area": "inside",
+      "rating": null,
+      "location": {
+        "lat": 37.626205,
+        "lng": 127.093095
+      },
+      "hours": null,
+      "category": "일식",
+      "address": "서울여자대학교 50주년기념관 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 10:30~18:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
+    },
+    {
+      "id": "swu-tlj",
+      "name": "뚜레쥬르",
       "type": "cafe",
       "area": "inside",
-      "rating": 4.2,
+      "rating": null,
       "location": {
-        "lat": 37.567489,
-        "lng": 126.979475
+        "lat": 37.626205,
+        "lng": 127.093095
       },
-      "hours": {
-        "timezone": "Asia/Seoul",
-        "weekly": {
-          "sun": [
-            {
-              "open": "10:00",
-              "close": "18:00"
-            }
-          ],
-          "mon": [
-            {
-              "open": "08:00",
-              "close": "22:00"
-            }
-          ],
-          "tue": [
-            {
-              "open": "08:00",
-              "close": "22:00"
-            }
-          ],
-          "wed": [
-            {
-              "open": "08:00",
-              "close": "22:00"
-            }
-          ],
-          "thu": [
-            {
-              "open": "08:00",
-              "close": "22:00"
-            }
-          ],
-          "fri": [
-            {
-              "open": "08:00",
-              "close": "22:00"
-            }
-          ],
-          "sat": [
-            {
-              "open": "10:00",
-              "close": "18:00"
-            }
-          ]
-        }
-      },
-      "menus": [
-        {
-          "id": "library-cafe-1",
-          "name": "아메리카노",
-          "price": 2000
-        },
-        {
-          "id": "library-cafe-2",
-          "name": "카페라떼",
-          "price": 3000
-        },
-        {
-          "id": "library-cafe-3",
-          "name": "소금빵",
-          "price": 2800
-        }
-      ]
+      "hours": null,
+      "category": "제과점",
+      "address": "서울여자대학교 50주년기념관 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 07:00~18:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
     },
     {
-      "id": "engineering",
-      "name": "[데모] 공학관 분식",
+      "id": "swu-cafe-ing",
+      "name": "카페 ING",
+      "type": "cafe",
+      "area": "inside",
+      "rating": null,
+      "location": {
+        "lat": 37.626205,
+        "lng": 127.093095
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "서울여자대학교 50주년기념관 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 08:00~19:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
+    },
+    {
+      "id": "swu-dictionary",
+      "name": "카페딕셔너리",
+      "type": "cafe",
+      "area": "inside",
+      "rating": null,
+      "location": {
+        "lat": 37.628304,
+        "lng": 127.091249
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "서울여자대학교 중앙도서관 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 08:00~19:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
+    },
+    {
+      "id": "swu-ettang",
+      "name": "에땅",
       "type": "restaurant",
       "area": "inside",
-      "rating": 4.0,
+      "rating": null,
       "location": {
-        "lat": 37.565691,
-        "lng": 126.980383
+        "lat": 37.628644,
+        "lng": 127.090595
       },
-      "hours": {
-        "timezone": "Asia/Seoul",
-        "weekly": {
-          "sun": [],
-          "mon": [
-            {
-              "open": "10:00",
-              "close": "20:30"
-            }
-          ],
-          "tue": [
-            {
-              "open": "10:00",
-              "close": "20:30"
-            }
-          ],
-          "wed": [
-            {
-              "open": "10:00",
-              "close": "20:30"
-            }
-          ],
-          "thu": [
-            {
-              "open": "10:00",
-              "close": "20:30"
-            }
-          ],
-          "fri": [
-            {
-              "open": "10:00",
-              "close": "20:30"
-            }
-          ],
-          "sat": []
-        }
-      },
-      "menus": [
-        {
-          "id": "engineering-1",
-          "name": "참치김밥",
-          "price": 4000
-        },
-        {
-          "id": "engineering-2",
-          "name": "라면",
-          "price": 3500
-        },
-        {
-          "id": "engineering-3",
-          "name": "떡볶이",
-          "price": 4500
-        }
-      ]
+      "hours": null,
+      "category": "일반조리판매",
+      "address": "서울여자대학교 학생누리관 B1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 08:30~17:30. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
     },
     {
-      "id": "gate-soup",
-      "name": "[데모] 정문 국밥",
+      "id": "swu-poini",
+      "name": "포아이니 (구시아 푸드코트)",
       "type": "restaurant",
-      "area": "outside",
-      "rating": 4.5,
+      "area": "inside",
+      "rating": null,
       "location": {
-        "lat": 37.564252,
-        "lng": 126.974256
+        "lat": 37.628644,
+        "lng": 127.090595
       },
-      "hours": {
-        "timezone": "Asia/Seoul",
-        "weekly": {
-          "sun": [
-            {
-              "open": "00:00",
-              "close": "24:00"
-            }
-          ],
-          "mon": [
-            {
-              "open": "00:00",
-              "close": "24:00"
-            }
-          ],
-          "tue": [
-            {
-              "open": "00:00",
-              "close": "24:00"
-            }
-          ],
-          "wed": [
-            {
-              "open": "00:00",
-              "close": "24:00"
-            }
-          ],
-          "thu": [
-            {
-              "open": "00:00",
-              "close": "24:00"
-            }
-          ],
-          "fri": [
-            {
-              "open": "00:00",
-              "close": "24:00"
-            }
-          ],
-          "sat": [
-            {
-              "open": "00:00",
-              "close": "24:00"
-            }
-          ]
-        }
-      },
-      "menus": [
-        {
-          "id": "gate-soup-1",
-          "name": "돼지국밥",
-          "price": 9000
-        },
-        {
-          "id": "gate-soup-2",
-          "name": "순대국",
-          "price": 9500
-        },
-        {
-          "id": "gate-soup-3",
-          "name": "수육 한 접시",
-          "price": 25000
-        }
-      ]
+      "hours": null,
+      "category": "푸드코트",
+      "address": "서울여자대학교 학생누리관 B1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 10:00~19:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
     },
     {
-      "id": "alley-noodle",
-      "name": "[데모] 골목 칼국수",
+      "id": "swu-tokyoya",
+      "name": "도쿄야 (구시아 푸드코트)",
       "type": "restaurant",
-      "area": "outside",
-      "rating": 4.5,
+      "area": "inside",
+      "rating": null,
       "location": {
-        "lat": 37.567849,
-        "lng": 126.973235
+        "lat": 37.628644,
+        "lng": 127.090595
       },
-      "hours": {
-        "timezone": "Asia/Seoul",
-        "weekly": {
-          "sun": [],
-          "mon": [
-            {
-              "open": "11:00",
-              "close": "15:00"
-            },
-            {
-              "open": "17:00",
-              "close": "21:00"
-            }
-          ],
-          "tue": [
-            {
-              "open": "11:00",
-              "close": "15:00"
-            },
-            {
-              "open": "17:00",
-              "close": "21:00"
-            }
-          ],
-          "wed": [
-            {
-              "open": "11:00",
-              "close": "15:00"
-            },
-            {
-              "open": "17:00",
-              "close": "21:00"
-            }
-          ],
-          "thu": [
-            {
-              "open": "11:00",
-              "close": "15:00"
-            },
-            {
-              "open": "17:00",
-              "close": "21:00"
-            }
-          ],
-          "fri": [
-            {
-              "open": "11:00",
-              "close": "15:00"
-            },
-            {
-              "open": "17:00",
-              "close": "21:00"
-            }
-          ],
-          "sat": [
-            {
-              "open": "11:00",
-              "close": "20:00"
-            }
-          ]
-        }
-      },
-      "menus": [
-        {
-          "id": "alley-noodle-1",
-          "name": "바지락칼국수",
-          "price": 9000
-        },
-        {
-          "id": "alley-noodle-2",
-          "name": "만두 한 판",
-          "price": 7000
-        }
-      ]
+      "hours": null,
+      "category": "푸드코트",
+      "address": "서울여자대학교 학생누리관 B1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 10:00~19:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
     },
     {
-      "id": "night-chicken",
-      "name": "[데모] 야식 치킨",
+      "id": "swu-bibigogo",
+      "name": "비비고고 (구시아 푸드코트)",
       "type": "restaurant",
-      "area": "outside",
-      "rating": 4.1,
+      "area": "inside",
+      "rating": null,
       "location": {
-        "lat": 37.563802,
-        "lng": 126.982311
+        "lat": 37.628644,
+        "lng": 127.090595
       },
-      "hours": {
-        "timezone": "Asia/Seoul",
-        "weekly": {
-          "sun": [
-            {
-              "open": "16:00",
-              "close": "02:00"
-            }
-          ],
-          "mon": [
-            {
-              "open": "16:00",
-              "close": "02:00"
-            }
-          ],
-          "tue": [
-            {
-              "open": "16:00",
-              "close": "02:00"
-            }
-          ],
-          "wed": [
-            {
-              "open": "16:00",
-              "close": "02:00"
-            }
-          ],
-          "thu": [
-            {
-              "open": "16:00",
-              "close": "02:00"
-            }
-          ],
-          "fri": [
-            {
-              "open": "16:00",
-              "close": "02:00"
-            }
-          ],
-          "sat": [
-            {
-              "open": "16:00",
-              "close": "02:00"
-            }
-          ]
-        }
-      },
-      "menus": [
-        {
-          "id": "night-chicken-1",
-          "name": "후라이드 한 마리",
-          "price": 18000
-        },
-        {
-          "id": "night-chicken-2",
-          "name": "1인 치킨 도시락",
-          "price": 8500
-        }
-      ]
+      "hours": null,
+      "category": "푸드코트",
+      "address": "서울여자대학교 학생누리관 B1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 10:00~19:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
     },
     {
-      "id": "corner-roastery",
-      "name": "[데모] 모퉁이 로스터리",
+      "id": "swu-katsu",
+      "name": "경성카츠 (구시아 푸드코트)",
+      "type": "restaurant",
+      "area": "inside",
+      "rating": null,
+      "location": {
+        "lat": 37.628644,
+        "lng": 127.090595
+      },
+      "hours": null,
+      "category": "푸드코트",
+      "address": "서울여자대학교 학생누리관 B1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 10:00~19:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
+    },
+    {
+      "id": "swu-quiznos",
+      "name": "퀴즈노스",
+      "type": "restaurant",
+      "area": "inside",
+      "rating": null,
+      "location": {
+        "lat": 37.628644,
+        "lng": 127.090595
+      },
+      "hours": null,
+      "category": "샌드위치",
+      "address": "서울여자대학교 학생누리관 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 08:00~18:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
+    },
+    {
+      "id": "swu-gongcha",
+      "name": "공차",
       "type": "cafe",
-      "area": "outside",
-      "rating": 4.7,
+      "area": "inside",
+      "rating": null,
       "location": {
-        "lat": 37.569018,
-        "lng": 126.981404
+        "lat": 37.628644,
+        "lng": 127.090595
       },
-      "hours": {
-        "timezone": "Asia/Seoul",
-        "weekly": {
-          "sun": [],
-          "mon": [
-            {
-              "open": "09:00",
-              "close": "21:00"
-            }
-          ],
-          "tue": [
-            {
-              "open": "09:00",
-              "close": "21:00"
-            }
-          ],
-          "wed": [
-            {
-              "open": "09:00",
-              "close": "21:00"
-            }
-          ],
-          "thu": [
-            {
-              "open": "09:00",
-              "close": "21:00"
-            }
-          ],
-          "fri": [
-            {
-              "open": "09:00",
-              "close": "21:00"
-            }
-          ],
-          "sat": [
-            {
-              "open": "11:00",
-              "close": "21:00"
-            }
-          ]
-        }
+      "hours": null,
+      "category": "커피숍",
+      "address": "서울여자대학교 학생누리관 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 08:00~18:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
+    },
+    {
+      "id": "swu-compose",
+      "name": "컴포즈커피",
+      "type": "cafe",
+      "area": "inside",
+      "rating": null,
+      "location": {
+        "lat": 37.628644,
+        "lng": 127.090595
       },
+      "hours": null,
+      "category": "커피숍",
+      "address": "서울여자대학교 학생누리관 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 08:00~18:00. 방학 중 운영시간은 확인하지 못했어요.",
       "menus": [
         {
-          "id": "corner-roastery-1",
-          "name": "핸드드립 커피",
-          "price": 6000
+          "id": "swu-compose-m1",
+          "name": "아이스 아메리카노",
+          "price": 1800,
+          "priceNote": "본사 발표 2025.02",
+          "sourceUrl": "https://www.4th.kr/news/articleView.html?idxno=2078271"
         },
         {
-          "id": "corner-roastery-2",
-          "name": "바닐라라떼",
-          "price": 5500
-        },
-        {
-          "id": "corner-roastery-3",
-          "name": "치즈케이크",
-          "price": 7000
+          "id": "swu-compose-m2",
+          "name": "디카페인 아이스 아메리카노",
+          "price": 2800,
+          "priceNote": "본사 발표 2025.02",
+          "sourceUrl": "https://www.4th.kr/news/articleView.html?idxno=2078271"
         }
       ]
     },
     {
-      "id": "new-salad",
-      "name": "[데모] 새로 생긴 샐러드",
+      "id": "swu-chubap",
+      "name": "츄밥",
+      "type": "restaurant",
+      "area": "inside",
+      "rating": null,
+      "location": {
+        "lat": 37.628644,
+        "lng": 127.090595
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "서울여자대학교 학생누리관 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 10:00~17:30. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
+    },
+    {
+      "id": "swu-dosirak",
+      "name": "더큰도시락",
+      "type": "restaurant",
+      "area": "inside",
+      "rating": null,
+      "location": {
+        "lat": 37.628644,
+        "lng": 127.090595
+      },
+      "hours": null,
+      "category": "도시락",
+      "address": "서울여자대학교 학생누리관 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 10:00~18:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
+    },
+    {
+      "id": "swu-burger-ing",
+      "name": "버거ING",
+      "type": "restaurant",
+      "area": "inside",
+      "rating": null,
+      "location": {
+        "lat": 37.628644,
+        "lng": 127.090595
+      },
+      "hours": null,
+      "category": "패스트푸드",
+      "address": "서울여자대학교 학생누리관 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 10:00~18:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
+    },
+    {
+      "id": "swu-dorm",
+      "name": "기숙사식당",
+      "type": "restaurant",
+      "area": "inside",
+      "rating": null,
+      "location": {
+        "lat": 37.628474,
+        "lng": 127.088771
+      },
+      "hours": null,
+      "category": "구내식당",
+      "address": "서울여자대학교 샬롬하우스 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 07:30~09:00, 11:00~13:30, 17:10~18:30. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
+    },
+    {
+      "id": "swu-pandorothy",
+      "name": "카페 팬도로시",
+      "type": "cafe",
+      "area": "inside",
+      "rating": null,
+      "location": null,
+      "hours": null,
+      "category": "커피숍",
+      "address": "서울여자대학교 대강당 B1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 08:30~19:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2024-00396",
+      "name": "에이든데이(Aiden day)",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624961,
+        "lng": 127.090194
+      },
+      "hours": null,
+      "category": "경양식",
+      "address": "노원구 화랑로51가길 21-19",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2018-00157",
+      "name": "진식탁",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626833,
+        "lng": 127.093947
+      },
+      "hours": null,
+      "category": "기타",
+      "address": "노원구 화랑로53길 20, 2동 지상1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2001-07967",
+      "name": "김가네김밥서울여대점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624991,
+        "lng": 127.089079
+      },
+      "hours": null,
+      "category": "분식",
+      "address": "노원구 화랑로51길 38, 밀레니엄타워 1층 106호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2024-00519",
+      "name": "스와레",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624991,
+        "lng": 127.089079
+      },
+      "hours": null,
+      "category": "일식",
+      "address": "노원구 화랑로51길 38, 밀레니엄타워 1층 108호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2001-07995",
+      "name": "애플민트",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624991,
+        "lng": 127.089079
+      },
+      "hours": null,
+      "category": "분식",
+      "address": "노원구 화랑로51길 38, 102호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2015-00232",
+      "name": "쥬씨&차얌 서울여대점",
       "type": "cafe",
       "area": "outside",
       "rating": null,
       "location": {
-        "lat": 37.563262,
-        "lng": 126.978681
+        "lat": 37.624991,
+        "lng": 127.089079
       },
       "hours": null,
+      "category": "기타",
+      "address": "노원구 화랑로51길 38, 109호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2019-00210",
+      "name": "타이인플레이트",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624991,
+        "lng": 127.089079
+      },
+      "hours": null,
+      "category": "외국음식전문점(인도,태국등)",
+      "address": "노원구 화랑로51길 38, 밀레니엄타워 110호",
+      "menus": []
+    },
+    {
+      "id": "3100000-121-2009-00028",
+      "name": "파리바게뜨 공릉화랑",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624991,
+        "lng": 127.089079
+      },
+      "hours": null,
+      "category": "제과점",
+      "address": "노원구 화랑로51길 38",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2019-00118",
+      "name": "잭팟",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626622,
+        "lng": 127.094059
+      },
+      "hours": null,
+      "category": "기타",
+      "address": "노원구 화랑로53길 14, 1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-1987-02557",
+      "name": "테르미니",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626463,
+        "lng": 127.094123
+      },
+      "hours": null,
+      "category": "경양식",
+      "address": "노원구 화랑로53길 12",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2023-00089",
+      "name": "멜로우카츠",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624712,
+        "lng": 127.089458
+      },
+      "hours": null,
+      "category": "일식",
+      "address": "노원구 화랑로51나길 8, 203호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2019-00006",
+      "name": "라비다커피 서울여대점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624634,
+        "lng": 127.089241
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 화랑로51길 34, 102호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2013-00105",
+      "name": "달달한카페",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626478,
+        "lng": 127.094338
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 화랑로55길 7, 1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2010-00139",
+      "name": "카페시벳(cafe civet)",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.6244,
+        "lng": 127.089669
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 화랑로51가길 3-20, 1층 101호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2025-00086",
+      "name": "도이 떡볶이",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624419,
+        "lng": 127.08936
+      },
+      "hours": null,
+      "category": "일반조리판매",
+      "address": "노원구 화랑로51길 28, 105호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2019-00220",
+      "name": "쥐비(GB)스토어 카페",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624419,
+        "lng": 127.08936
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 화랑로51길 28, 1층 104호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2025-00301",
+      "name": "맷돌순두부",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624234,
+        "lng": 127.0895
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 화랑로51길 24, 1층 101호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2023-00111",
+      "name": "백봉돈까스",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624234,
+        "lng": 127.0895
+      },
+      "hours": null,
+      "category": "경양식",
+      "address": "노원구 화랑로51길 24, 104, 105호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2022-00117",
+      "name": "메가엠지씨커피 서울여대점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624097,
+        "lng": 127.089613
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 화랑로51길 20, 공릉동 진성빌딩 1층 103호",
       "menus": [
         {
-          "id": "new-salad-1",
-          "name": "닭가슴살 샐러드",
-          "price": 8900
+          "id": "3100000-104-2022-00117-m1",
+          "name": "아메리카노 (HOT)",
+          "price": 1700,
+          "priceNote": "본사 발표 2025.03",
+          "sourceUrl": "https://www.seoulfn.com/news/articleView.html?idxno=552877"
         },
         {
-          "id": "new-salad-2",
-          "name": "과일 스무디",
-          "price": 6000
+          "id": "3100000-104-2022-00117-m2",
+          "name": "아이스 아메리카노",
+          "price": 2000,
+          "priceNote": "본사 발표 2025.03",
+          "sourceUrl": "https://www.seoulfn.com/news/articleView.html?idxno=552877"
+        },
+        {
+          "id": "3100000-104-2022-00117-m3",
+          "name": "메가리카노",
+          "price": 3300,
+          "priceNote": "본사 발표 2025.03",
+          "sourceUrl": "https://www.seoulfn.com/news/articleView.html?idxno=552877"
+        },
+        {
+          "id": "3100000-104-2022-00117-m4",
+          "name": "할메가커피",
+          "price": 2300,
+          "priceNote": "본사 발표 2026.06",
+          "sourceUrl": "https://mobile.busan.com/view/busan/view.php?code=2026060411104938377"
+        },
+        {
+          "id": "3100000-104-2022-00117-m5",
+          "name": "왕할메가커피",
+          "price": 3400,
+          "priceNote": "본사 발표 2026.06",
+          "sourceUrl": "https://mobile.busan.com/view/busan/view.php?code=2026060411104938377"
+        },
+        {
+          "id": "3100000-104-2022-00117-m6",
+          "name": "할메가미숫커피",
+          "price": 3100,
+          "priceNote": "본사 발표 2026.06",
+          "sourceUrl": "https://mobile.busan.com/view/busan/view.php?code=2026060411104938377"
         }
       ]
     },
     {
-      "id": "garden-tea",
-      "name": "[데모] 정원 찻집",
-      "type": "cafe",
-      "area": "inside",
-      "rating": 4.4,
-      "location": null,
-      "hours": {
-        "timezone": "Asia/Seoul",
-        "weekly": {
-          "sun": null,
-          "mon": [
-            {
-              "open": "10:00",
-              "close": "19:00"
-            }
-          ],
-          "tue": [
-            {
-              "open": "10:00",
-              "close": "19:00"
-            }
-          ],
-          "wed": [
-            {
-              "open": "10:00",
-              "close": "19:00"
-            }
-          ],
-          "thu": [
-            {
-              "open": "10:00",
-              "close": "19:00"
-            }
-          ],
-          "fri": [
-            {
-              "open": "10:00",
-              "close": "19:00"
-            }
-          ],
-          "sat": [
-            {
-              "open": "11:00",
-              "close": "17:00"
-            }
-          ]
-        }
+      "id": "3100000-101-2024-00481",
+      "name": "아일림",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.623995,
+        "lng": 127.089699
       },
+      "hours": null,
+      "category": "기타",
+      "address": "노원구 화랑로51길 18, 지상1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2025-00200",
+      "name": "익스프레스노원 바이 미라쥬",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624491,
+        "lng": 127.093103
+      },
+      "hours": null,
+      "category": "기타 휴게음식점",
+      "address": "노원구 화랑로 608, 화랑대철도공원 내",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2021-00165",
+      "name": "카페 기차가 있는 풍경",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624491,
+        "lng": 127.093103
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 화랑로 608, 1,2층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-1999-06323",
+      "name": "귀빈",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624606,
+        "lng": 127.087607
+      },
+      "hours": null,
+      "category": "중국식",
+      "address": "노원구 화랑로51길 81",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2001-07559",
+      "name": "소라",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624606,
+        "lng": 127.087607
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 화랑로51길 81, 상가동 104호",
+      "menus": []
+    },
+    {
+      "id": "3100000-121-2001-07849",
+      "name": "뚜르몽드과자점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.625411,
+        "lng": 127.085785
+      },
+      "hours": null,
+      "category": "제과점",
+      "address": "노원구 노원로 43",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2001-07785",
+      "name": "깡통집",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.623613,
+        "lng": 127.088533
+      },
+      "hours": null,
+      "category": "분식",
+      "address": "노원구 화랑로51길 17",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-1996-07782",
+      "name": "해안",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.625862,
+        "lng": 127.085317
+      },
+      "hours": null,
+      "category": "분식",
+      "address": "노원구 공릉로42길 107, 지하층 1호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2025-00217",
+      "name": "매머드커피 공릉점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626375,
+        "lng": 127.083049
+      },
+      "hours": null,
+      "category": "기타",
+      "address": "노원구 공릉로34길 86, 상가동 1층 108호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2023-00387",
+      "name": "홍마라탕",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626375,
+        "lng": 127.083049
+      },
+      "hours": null,
+      "category": "중국식",
+      "address": "노원구 공릉로34길 86, 지하1층 104호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2019-00018",
+      "name": "메가엠지씨커피 화랑대역점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.622192,
+        "lng": 127.086393
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 노원로1길 9, 103호",
       "menus": [
         {
-          "id": "garden-tea-1",
-          "name": "유자차",
-          "price": 4000
+          "id": "3100000-104-2019-00018-m1",
+          "name": "아메리카노 (HOT)",
+          "price": 1700,
+          "priceNote": "본사 발표 2025.03",
+          "sourceUrl": "https://www.seoulfn.com/news/articleView.html?idxno=552877"
         },
         {
-          "id": "garden-tea-2",
-          "name": "호두과자",
-          "price": 3000
+          "id": "3100000-104-2019-00018-m2",
+          "name": "아이스 아메리카노",
+          "price": 2000,
+          "priceNote": "본사 발표 2025.03",
+          "sourceUrl": "https://www.seoulfn.com/news/articleView.html?idxno=552877"
+        },
+        {
+          "id": "3100000-104-2019-00018-m3",
+          "name": "메가리카노",
+          "price": 3300,
+          "priceNote": "본사 발표 2025.03",
+          "sourceUrl": "https://www.seoulfn.com/news/articleView.html?idxno=552877"
+        },
+        {
+          "id": "3100000-104-2019-00018-m4",
+          "name": "할메가커피",
+          "price": 2300,
+          "priceNote": "본사 발표 2026.06",
+          "sourceUrl": "https://mobile.busan.com/view/busan/view.php?code=2026060411104938377"
+        },
+        {
+          "id": "3100000-104-2019-00018-m5",
+          "name": "왕할메가커피",
+          "price": 3400,
+          "priceNote": "본사 발표 2026.06",
+          "sourceUrl": "https://mobile.busan.com/view/busan/view.php?code=2026060411104938377"
+        },
+        {
+          "id": "3100000-104-2019-00018-m6",
+          "name": "할메가미숫커피",
+          "price": 3100,
+          "priceNote": "본사 발표 2026.06",
+          "sourceUrl": "https://mobile.busan.com/view/busan/view.php?code=2026060411104938377"
         }
       ]
+    },
+    {
+      "id": "3100000-101-2003-00521",
+      "name": "화랑포차",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.622192,
+        "lng": 127.086393
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 노원로1길 9",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2021-00125",
+      "name": "아라마크(주) 원자력병원 외래식당점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.628398,
+        "lng": 127.08227
+      },
+      "hours": null,
+      "category": "김밥(도시락)",
+      "address": "노원구 노원로 75, 한국원자력의학원 지상8층",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2017-00040",
+      "name": "카페잇원자력병원2호점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.628398,
+        "lng": 127.08227
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 노원로 75, 2층",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2017-00004",
+      "name": "카페잇원자력병원점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.628398,
+        "lng": 127.08227
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 노원로 75, 1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2021-00084",
+      "name": "버거킹화랑대역점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621986,
+        "lng": 127.086621
+      },
+      "hours": null,
+      "category": "패스트푸드",
+      "address": "노원구 노원로 3, 우토파크프라자 제지1층 B01호",
+      "menus": [
+        {
+          "id": "3100000-104-2021-00084-m1",
+          "name": "와퍼",
+          "price": 7400,
+          "priceNote": "본사 발표 2026.02",
+          "sourceUrl": "https://www.mt.co.kr/living/2026/02/10/2026021008352012626"
+        },
+        {
+          "id": "3100000-104-2021-00084-m2",
+          "name": "와퍼 주니어",
+          "price": 5000,
+          "priceNote": "본사 발표 2026.02",
+          "sourceUrl": "https://www.mt.co.kr/living/2026/02/10/2026021008352012626"
+        },
+        {
+          "id": "3100000-104-2021-00084-m3",
+          "name": "프렌치프라이",
+          "price": 2300,
+          "priceNote": "본사 발표 2026.02",
+          "sourceUrl": "https://www.mt.co.kr/living/2026/02/10/2026021008352012626"
+        }
+      ]
+    },
+    {
+      "id": "3100000-101-2015-00297",
+      "name": "수연 멸치국수",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621986,
+        "lng": 127.086621
+      },
+      "hours": null,
+      "category": "분식",
+      "address": "노원구 노원로 3, 1층 102호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2012-00254",
+      "name": "에슬로우",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621986,
+        "lng": 127.086621
+      },
+      "hours": null,
+      "category": "기타",
+      "address": "노원구 노원로 3, 1층 103호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2021-00305",
+      "name": "와코타코",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621986,
+        "lng": 127.086621
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 노원로 3, 우토파크프라자 1층 104호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2011-00116",
+      "name": "이디야커피 서울여대점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621986,
+        "lng": 127.086621
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 노원로 3, 1층 105호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2018-00290",
+      "name": "족발3시30분 화랑대역점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621986,
+        "lng": 127.086621
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 노원로 3, 우토파크프라자 지층 2호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2006-00104",
+      "name": "남원추어탕",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626933,
+        "lng": 127.081944
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로46길 28, 107호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2020-00167",
+      "name": "또봉이 통닭 원자력병원점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626933,
+        "lng": 127.081944
+      },
+      "hours": null,
+      "category": "분식",
+      "address": "노원구 공릉로46길 32, 상가동 1층 110-1호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2021-00311",
+      "name": "마이브라더스",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626933,
+        "lng": 127.081944
+      },
+      "hours": null,
+      "category": "기타",
+      "address": "노원구 공릉로46길 28, 상가동 101호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2001-07734",
+      "name": "상기복집",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626933,
+        "lng": 127.081944
+      },
+      "hours": null,
+      "category": "복어취급",
+      "address": "노원구 공릉로46길 28, 209호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2024-00172",
+      "name": "우리김밥",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626933,
+        "lng": 127.081944
+      },
+      "hours": null,
+      "category": "기타 휴게음식점",
+      "address": "노원구 공릉로46길 28, 상가동 지하1층 103호 일부호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2012-00086",
+      "name": "숲",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621078,
+        "lng": 127.088565
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 화랑로 556, 상가동 108, 109호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2022-00109",
+      "name": "아이갓에브리씽 한국전력인재개발원점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.633405,
+        "lng": 127.084861
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 노원로 130, 한국전력공사 인재개발원 후생관 지상2층",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2025-00213",
+      "name": "태릉",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.623499,
+        "lng": 127.083188
+      },
+      "hours": null,
+      "category": "기타 휴게음식점",
+      "address": "노원구 공릉로34길 62, 상가동 1층 105호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2017-00075",
+      "name": "스카이푸드",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621449,
+        "lng": 127.085149
+      },
+      "hours": null,
+      "category": "기타",
+      "address": "노원구 노원로1길 21, 제상가동 1층 102호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2009-00298",
+      "name": "화랑대곱창",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621449,
+        "lng": 127.085149
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 노원로1길 21",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2023-00210",
+      "name": "곱창순이",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.6257,
+        "lng": 127.081034
+      },
+      "hours": null,
+      "category": "기타",
+      "address": "노원구 공릉로34길 105, 1층 101호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2025-00010",
+      "name": "호백반점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624961,
+        "lng": 127.081034
+      },
+      "hours": null,
+      "category": "중국식",
+      "address": "노원구 공릉로42길 13-14, 상가동 2층 201호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2018-00219",
+      "name": "공릉풍천숯불민물장어",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626007,
+        "lng": 127.080626
+      },
+      "hours": null,
+      "category": "식육(숯불구이)",
+      "address": "노원구 공릉로34길 118, 공릉삼익2차아파트상가 201동 101호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-1981-00014",
+      "name": "장미삼계탕",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626007,
+        "lng": 127.080626
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로34길 118, 상가 201동 202, 203호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2016-00223",
+      "name": "푸라닭 공릉점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626007,
+        "lng": 127.080626
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로34길 118, 201동 106호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2012-00235",
+      "name": "스파렉스식당",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.628088,
+        "lng": 127.080309
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로46길 19",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2024-00045",
+      "name": "유키가츠 & 텐동 노원점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.628088,
+        "lng": 127.080309
+      },
+      "hours": null,
+      "category": "일식",
+      "address": "노원구 공릉로46길 23, 한보아파트 상가동 2층 202호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2023-00223",
+      "name": "달고 오묘한",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62247,
+        "lng": 127.082481
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 공릉로38길 58, 1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2020-00053",
+      "name": "카페45",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.623942,
+        "lng": 127.081198
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 공릉로34길 45, 상가동 1층 103호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2004-00228",
+      "name": "엄마손김밥",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.625518,
+        "lng": 127.080356
+      },
+      "hours": null,
+      "category": "분식",
+      "address": "노원구 공릉로34길 121",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2017-00190",
+      "name": "다락방",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.627099,
+        "lng": 127.079923
+      },
+      "hours": null,
+      "category": "호프/통닭",
+      "address": "노원구 공릉로46길 18, 102호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2026-00095",
+      "name": "반반한 김밥",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.627099,
+        "lng": 127.079923
+      },
+      "hours": null,
+      "category": "기타 휴게음식점",
+      "address": "노원구 공릉로46길 18, 106호",
+      "menus": []
+    },
+    {
+      "id": "3100000-121-2026-00020",
+      "name": "하이도우",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.627099,
+        "lng": 127.079923
+      },
+      "hours": null,
+      "category": "제과점",
+      "address": "노원구 공릉로46길 18, 1층 103호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2000-07206",
+      "name": "한양식당",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.627452,
+        "lng": 127.079742
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로46길 15, 1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-1990-00369",
+      "name": "홍어식당",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.625645,
+        "lng": 127.080074
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로 176",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2015-00053",
+      "name": "청소년휴카페꽃다방",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621587,
+        "lng": 127.083066
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 노원로1나길 10",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2025-00059",
+      "name": "더설 공릉직영점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.625302,
+        "lng": 127.080052
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 공릉로 172, 반야빌딩 1층 102호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2025-00190",
+      "name": "숨쉬기 좋은 공간, 숨숨",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.625005,
+        "lng": 127.080072
+      },
+      "hours": null,
+      "category": "일반조리판매",
+      "address": "노원구 공릉로 168, 3층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2017-00203",
+      "name": "지코바치킨 공릉점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.625005,
+        "lng": 127.080072
+      },
+      "hours": null,
+      "category": "기타",
+      "address": "노원구 공릉로 168",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2026-00189",
+      "name": "꿈의김밥",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626879,
+        "lng": 127.079495
+      },
+      "hours": null,
+      "category": "일반조리판매",
+      "address": "노원구 공릉로46길 6, 현대프라자 1층 105호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2022-00155",
+      "name": "로이드 커피",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626879,
+        "lng": 127.079495
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 공릉로46길 6, 현대프라자 1층 102호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2021-00389",
+      "name": "리틀하노이 공릉점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626879,
+        "lng": 127.079495
+      },
+      "hours": null,
+      "category": "외국음식전문점(인도,태국등)",
+      "address": "노원구 공릉로46길 6, 현대프라자 제1층 103호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2009-00193",
+      "name": "무한리필 육채파",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626879,
+        "lng": 127.079495
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로46길 6, 111호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2026-00004",
+      "name": "본도시락 공릉점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626879,
+        "lng": 127.079495
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로46길 6, 현대프라자 1층 103호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2020-00273",
+      "name": "본죽&비빔밥 공릉원자력병원점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626879,
+        "lng": 127.079495
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로46길 6, 현대프라자 1층 101호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2026-00255",
+      "name": "왓더버거 공릉점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626879,
+        "lng": 127.079495
+      },
+      "hours": null,
+      "category": "외국음식전문점(인도,태국등)",
+      "address": "노원구 공릉로46길 6, 현대프라자 107호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2025-00002",
+      "name": "초원 홍두깨 손칼국수",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626879,
+        "lng": 127.079495
+      },
+      "hours": null,
+      "category": "분식",
+      "address": "노원구 공릉로46길 6, 현대프라자 1층 110호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2013-00264",
+      "name": "오빠네 선술집",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.623491,
+        "lng": 127.080846
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로38길 23-6",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2025-00174",
+      "name": "대성가마솥설렁탕",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.627328,
+        "lng": 127.079437
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로46길 9",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2016-00315",
+      "name": "순삭곱창 공릉점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.627328,
+        "lng": 127.079437
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로46길 9, 301호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2008-00214",
+      "name": "신우정",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.627328,
+        "lng": 127.079437
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로46길 9",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2024-00318",
+      "name": "오볶94",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626503,
+        "lng": 127.079524
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로 186, 새벽교회 1,2층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2005-00078",
+      "name": "공릉회수산",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.625818,
+        "lng": 127.079636
+      },
+      "hours": null,
+      "category": "일식",
+      "address": "노원구 공릉로 179, 2층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2018-00305",
+      "name": "등촌샤브칼국수 공릉점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.625818,
+        "lng": 127.079636
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로 179",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2019-00142",
+      "name": "스마일명품찹쌀꽈배기",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.626666,
+        "lng": 127.079442
+      },
+      "hours": null,
+      "category": "기타 휴게음식점",
+      "address": "노원구 공릉로 188, 1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2001-07323",
+      "name": "공릉 한식뷔페",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.623324,
+        "lng": 127.080854
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로38길 23-4",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2004-00046",
+      "name": "김밥나라",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "일반조리판매",
+      "address": "노원구 노원로1길 67",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2011-00077",
+      "name": "배스킨라빈스 화랑대역점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "아이스크림",
+      "address": "노원구 노원로1길 67",
+      "menus": []
+    },
+    {
+      "id": "3100000-121-2025-00020",
+      "name": "베이커리코너 에브리데이 공릉동점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "제과점",
+      "address": "노원구 노원로1길 67, 대덕프라자",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2013-00136",
+      "name": "봉구스밥버거",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "패스트푸드",
+      "address": "노원구 노원로1길 67",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2021-00236",
+      "name": "샐러리아 화랑대역점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "기타 휴게음식점",
+      "address": "노원구 노원로1길 67, 대덕프라자 1층 108호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2004-00284",
+      "name": "송학정",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 노원로1길 67, 하이렉스파 내 5층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2004-00129",
+      "name": "스시오사카",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "분식",
+      "address": "노원구 노원로1길 67, 1층 115호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2012-00289",
+      "name": "안성희 순대국&해장국",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 노원로1길 67",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2004-00216",
+      "name": "이삭토스트 서울여대점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "분식",
+      "address": "노원구 노원로1길 67",
+      "menus": []
+    },
+    {
+      "id": "3100000-121-2026-00012",
+      "name": "이지 화이트 브레드",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "제과점",
+      "address": "노원구 노원로1길 67, 대덕프라자 1층 109-1호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2013-00047",
+      "name": "죠스떡볶이화랑대역점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "일반조리판매",
+      "address": "노원구 노원로1길 67",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2006-00369",
+      "name": "치킨 마루",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "호프/통닭",
+      "address": "노원구 노원로1길 67",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2009-00010",
+      "name": "키웨스트 화랑대역점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 노원로1길 67, 1~2층 117,208호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2007-00240",
+      "name": "프랭크버거 화랑대역점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "분식",
+      "address": "노원구 노원로1길 67",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2007-00241",
+      "name": "피자스쿨화랑대역점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "패스트푸드",
+      "address": "노원구 노원로1길 67",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2024-00360",
+      "name": "하늘이야기 화랑대역점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "호프/통닭",
+      "address": "노원구 노원로1길 67, 대덕프라자 지상1층 107호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2006-00052",
+      "name": "화랑대역점 본죽&비빔밥cafe",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "기타 휴게음식점",
+      "address": "노원구 노원로1길 67",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2024-00116",
+      "name": "화포식당 화랑대역점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62081,
+        "lng": 127.083602
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 노원로1길 67, 대덕프라자 지상2층 203호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2003-00339",
+      "name": "청담삼겹살",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624669,
+        "lng": 127.079999
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로 166, 1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2006-00229",
+      "name": "황토닭갈비",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624669,
+        "lng": 127.079999
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로 166",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2026-00295",
+      "name": "다온식당",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.625351,
+        "lng": 127.079706
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로 173, 1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2018-00091",
+      "name": "세븐돈까스",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.625351,
+        "lng": 127.079706
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로 173, 1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2014-00244",
+      "name": "화랑전",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621409,
+        "lng": 127.082654
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 노원로1나길 11, 1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-121-2024-00024",
+      "name": "던(Dawn)",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621699,
+        "lng": 127.082287
+      },
+      "hours": null,
+      "category": "제과점",
+      "address": "노원구 공릉로32길 56, 102호",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2018-00030",
+      "name": "돌체스파지오 화랑대점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621699,
+        "lng": 127.082287
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 공릉로32길 56, 1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2025-00203",
+      "name": "오늘통닭&해품달",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621147,
+        "lng": 127.082994
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 노원로1나길 3, 1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2021-00134",
+      "name": "가마치통닭 공릉점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.622967,
+        "lng": 127.081021
+      },
+      "hours": null,
+      "category": "호프/통닭",
+      "address": "노원구 공릉로34길 34, 서광빌딩 1층 101호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2024-00129",
+      "name": "공릉뚜껑집",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.622967,
+        "lng": 127.081021
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로34길 34, 서광빌딩 1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2024-00055",
+      "name": "돌화(火)격 닭강정 공릉점",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621048,
+        "lng": 127.083088
+      },
+      "hours": null,
+      "category": "호프/통닭",
+      "address": "노원구 노원로1길 74, 1층 좌측 103호",
+      "menus": []
+    },
+    {
+      "id": "3100000-121-2007-00013",
+      "name": "파리바게뜨(화랑대역점)",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.621048,
+        "lng": 127.083088
+      },
+      "hours": null,
+      "category": "제과점",
+      "address": "노원구 노원로1길 74",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2026-00303",
+      "name": "화라공방 마라탕",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62154,
+        "lng": 127.082426
+      },
+      "hours": null,
+      "category": "중국식",
+      "address": "노원구 노원로1나길 15, 상진빌리지 1층 101호",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2021-00151",
+      "name": "솔직하다",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.62427,
+        "lng": 127.080103
+      },
+      "hours": null,
+      "category": "일식",
+      "address": "노원구 공릉로42길 6-1, 지상1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2007-00084",
+      "name": "후타고",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.624533,
+        "lng": 127.079935
+      },
+      "hours": null,
+      "category": "횟집",
+      "address": "노원구 공릉로 164",
+      "menus": []
+    },
+    {
+      "id": "3100000-101-2018-00110",
+      "name": "주세프명인",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.623276,
+        "lng": 127.080675
+      },
+      "hours": null,
+      "category": "중국식",
+      "address": "노원구 공릉로38길 21, 1층",
+      "menus": []
+    },
+    {
+      "id": "3100000-104-2022-00002",
+      "name": "메가엠지씨커피 원자력병원점",
+      "type": "cafe",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.627181,
+        "lng": 127.079166
+      },
+      "hours": null,
+      "category": "커피숍",
+      "address": "노원구 공릉로46길 3, 제1층 102호",
+      "menus": [
+        {
+          "id": "3100000-104-2022-00002-m1",
+          "name": "아메리카노 (HOT)",
+          "price": 1700,
+          "priceNote": "본사 발표 2025.03",
+          "sourceUrl": "https://www.seoulfn.com/news/articleView.html?idxno=552877"
+        },
+        {
+          "id": "3100000-104-2022-00002-m2",
+          "name": "아이스 아메리카노",
+          "price": 2000,
+          "priceNote": "본사 발표 2025.03",
+          "sourceUrl": "https://www.seoulfn.com/news/articleView.html?idxno=552877"
+        },
+        {
+          "id": "3100000-104-2022-00002-m3",
+          "name": "메가리카노",
+          "price": 3300,
+          "priceNote": "본사 발표 2025.03",
+          "sourceUrl": "https://www.seoulfn.com/news/articleView.html?idxno=552877"
+        },
+        {
+          "id": "3100000-104-2022-00002-m4",
+          "name": "할메가커피",
+          "price": 2300,
+          "priceNote": "본사 발표 2026.06",
+          "sourceUrl": "https://mobile.busan.com/view/busan/view.php?code=2026060411104938377"
+        },
+        {
+          "id": "3100000-104-2022-00002-m5",
+          "name": "왕할메가커피",
+          "price": 3400,
+          "priceNote": "본사 발표 2026.06",
+          "sourceUrl": "https://mobile.busan.com/view/busan/view.php?code=2026060411104938377"
+        },
+        {
+          "id": "3100000-104-2022-00002-m6",
+          "name": "할메가미숫커피",
+          "price": 3100,
+          "priceNote": "본사 발표 2026.06",
+          "sourceUrl": "https://mobile.busan.com/view/busan/view.php?code=2026060411104938377"
+        }
+      ]
+    },
+    {
+      "id": "3100000-101-2025-00400",
+      "name": "장원",
+      "type": "restaurant",
+      "area": "outside",
+      "rating": null,
+      "location": {
+        "lat": 37.627181,
+        "lng": 127.079166
+      },
+      "hours": null,
+      "category": "한식",
+      "address": "노원구 공릉로46길 3, 지하1층 B102호",
+      "menus": []
     }
   ]
 }

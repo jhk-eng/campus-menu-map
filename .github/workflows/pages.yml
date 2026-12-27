@@ -29,7 +29,7 @@ jobs:
       - run: npm test
       - run: npm run build:static
         env:
-          # 공개용 Client ID. 저장소의 Actions Variables에 넣는다. 없으면 데모 배치도가 표시된다.
+          # 공개용 Client ID. 저장소의 Actions Variables에 넣는다. 없으면 OpenStreetMap 지도가 표시된다.
           VITE_NAVER_MAP_KEY_ID: ${{ vars.VITE_NAVER_MAP_KEY_ID }}
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -3,6 +3,7 @@ import { DirectionsDialog, type DirectionsTarget } from '../components/Direction
 import { FilterPanel } from '../components/FilterPanel';
 import { LocationBar } from '../components/LocationBar';
 import { MenuCard } from '../components/MenuCard';
+import { DataNotice } from '../components/DataNotice';
 import { NaverMap } from '../components/NaverMap';
 import { useLocation } from '../hooks/useLocation';
 import { useNow } from '../hooks/useNow';
@@ -13,7 +14,7 @@ import type { Catalog } from '../types/Restaurant';
 export type OriginKind = 'current' | 'default';
 
 export function HomePage({ catalog }: { catalog: Catalog }) {
-  const { campus, restaurants } = catalog;
+  const { campus, restaurants, meta } = catalog;
   const { state: location, request } = useLocation();
   const [useDefault, setUseDefault] = useState(false);
   const [query, setQuery] = useState<MenuQuery>(EMPTY_QUERY);
@@ -28,6 +29,9 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
 
   const items = useMemo(() => toMenuItems(restaurants, origin), [restaurants, origin]);
   const results = useMemo(() => queryMenus(items, query), [items, query]);
+  const menuCount = results.filter((item) => item.menu).length;
+  const unknownCount = results.length - menuCount;
+  const hasRatings = useMemo(() => restaurants.some((r) => r.rating !== null), [restaurants]);
   const statuses = useMemo(
     () => new Map(restaurants.map((r) => [r.id, getOpeningStatus(r.hours, now)])),
     [restaurants, now],
@@ -49,6 +53,7 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
     <div className="home">
       <div className="home-controls">
         <h1>{campus.name} 주변 메뉴</h1>
+        <DataNotice meta={meta} radiusM={campus.radiusM} />
         <LocationBar
           state={location}
           originKind={originKind}
@@ -56,7 +61,7 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
           onRequest={request}
           onUseDefault={() => setUseDefault(true)}
         />
-        <FilterPanel query={query} onChange={setQuery} canSortByDistance={origin !== null} />
+        <FilterPanel query={query} onChange={setQuery} canSortByDistance={origin !== null} canSortByRating={hasRatings} />
       </div>
 
       <section className="home-map" aria-label="식당 위치">
@@ -76,7 +81,9 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
       </section>
 
       <section className="home-results" aria-label="메뉴 목록">
-        <p className="result-count" role="status">메뉴 {results.length}개</p>
+        <p className="result-count" role="status">
+          메뉴 {menuCount}개{unknownCount > 0 && `, 메뉴 정보 없는 곳 ${unknownCount}곳`}
+        </p>
         {results.length === 0 ? (
           <div className="notice">
             <p>조건에 맞는 메뉴가 없어요. 최대 가격을 올리거나 필터를 줄여보세요.</p>
@@ -88,7 +95,7 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
           <ul className="menu-list">
             {results.map((item) => (
               <MenuCard
-                key={item.menu.id}
+                key={`${item.restaurant.id}/${item.menu?.id ?? ''}`}
                 item={item}
                 status={statuses.get(item.restaurant.id)!}
                 originKind={originKind}

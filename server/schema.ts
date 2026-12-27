@@ -5,6 +5,7 @@ const id = z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/, '영문 소문자, 숫�
 const openTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'HH:MM 형식이어야 해요');
 const closeTime = z.union([openTime, z.literal('24:00')]);
 
+const httpsUrl = z.url({ protocol: /^https$/ });
 const coordinates = z.object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) });
 
 const timeRange = z
@@ -27,14 +28,22 @@ export const menusSchema: z.ZodType<Menu[]> = z
       id,
       name: z.string().trim().min(1, '메뉴명을 적어주세요').max(60),
       price: z.number().int('가격은 원 단위 정수여야 해요').min(0).max(1_000_000),
+      priceNote: z.string().trim().min(1).max(60).optional(),
+      sourceUrl: httpsUrl.optional(),
     }),
   )
   .max(200)
   .refine((menus) => new Set(menus.map((m) => m.id)).size === menus.length, '메뉴 id가 겹쳐요');
 
 export const catalogSchema: z.ZodType<Catalog> = z.object({
-  meta: z.object({ isDemo: z.boolean(), source: z.string().min(1), updatedAt: z.iso.date() }),
-  campus: z.object({ name: z.string().min(1), center: coordinates }),
+  meta: z.object({
+    isDemo: z.boolean(),
+    source: z.string().min(1),
+    updatedAt: z.iso.date(),
+    notice: z.string().min(1).optional(),
+    sources: z.array(z.object({ name: z.string().min(1), url: httpsUrl })).optional(),
+  }),
+  campus: z.object({ name: z.string().min(1), center: coordinates, radiusM: z.number().positive().optional() }),
   restaurants: z
     .array(
       z.object({
@@ -51,6 +60,9 @@ export const catalogSchema: z.ZodType<Catalog> = z.object({
             closedDates: z.array(z.iso.date()).optional(),
           })
           .nullable(),
+        hoursNote: z.string().min(1).max(200).optional(),
+        category: z.string().min(1).max(40).optional(),
+        address: z.string().min(1).max(120).optional(),
         menus: menusSchema,
       }),
     )

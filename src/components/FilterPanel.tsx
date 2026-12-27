@@ -11,6 +11,7 @@ interface Props {
   query: MenuQuery;
   onChange: (query: MenuQuery) => void;
   canSortByDistance: boolean;
+  canSortByRating: boolean;
 }
 
 const toggle = <T,>(list: T[], value: T) =>
@@ -29,9 +30,9 @@ function Chip({ pressed, disabled, onClick, children }: {
   );
 }
 
-export function FilterPanel({ query, onChange, canSortByDistance }: Props) {
+export function FilterPanel({ query, onChange, canSortByDistance, canSortByRating }: Props) {
   const { types, areas, sorts, maxPrice } = query;
-  const isBlocked = (key: SortKey) => key === 'distance' && !canSortByDistance;
+  const isBlocked = (key: SortKey) => (key === 'distance' && !canSortByDistance) || (key === 'rating' && !canSortByRating);
   const activeSorts = sorts.filter((key) => !isBlocked(key));
 
   return (
@@ -71,6 +72,7 @@ export function FilterPanel({ query, onChange, canSortByDistance }: Props) {
           {activeSorts.length > 1 &&
             `우선순위: ${activeSorts.map((key, i) => `${i + 1}. ${SORT_LABELS[key]}`).join(' → ')}. 앞 기준 값이 같을 때만 다음 기준으로 비교해요.`}
           {!canSortByDistance && ' 가까운 순은 위치를 알 수 없어 쓸 수 없어요.'}
+          {!canSortByRating && ' 별점 정보가 없어 별점순은 쓸 수 없어요.'}
         </p>
       </fieldset>
 
@@ -129,7 +131,7 @@ function MaxPriceField({ value, onChange }: { value: number | null; onChange: (v
         {invalid
           ? '1,000원 단위로 적어주세요. 지금은 가격 제한이 적용되지 않았어요.'
           : value !== null
-            ? `${value.toLocaleString()}원 이하 메뉴만 보여요.`
+            ? `${value.toLocaleString()}원 이하 메뉴만 보여요. 가격을 모르는 곳은 빠져요.`
             : '적은 금액 이하의 메뉴만 보여줘요.'}
       </p>
     </div>

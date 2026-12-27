@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { OriginKind } from '../pages/HomePage';
 import { HAS_MAP_KEY, loadNaverMap, onMapAuthFailure } from '../services/NaverMapLoader';
 import type { Catalog, Coordinates, Restaurant } from '../types/Restaurant';
-import { DemoMap } from './DemoMap';
+import { groupByLocation, placeLabel, placeTitle } from './mapPlaces';
+import { OsmMap } from './OsmMap';
 
 export interface MapProps {
   campus: Catalog['campus'];
@@ -13,12 +14,10 @@ export interface MapProps {
   onSelect: (id: string) => void;
 }
 
-/** 키가 있으면 네이버 지도, 없거나 실패하면 데모 배치도를 보여준다. */
+/** 키가 있으면 네이버 지도, 없거나 실패하면 OpenStreetMap 지도를 보여준다. */
 export function NaverMap(props: MapProps) {
   const [ready, setReady] = useState(false);
-  const [failure, setFailure] = useState(
-    HAS_MAP_KEY ? '' : '네이버 지도 키가 설정되지 않아 실제 지도 대신 표시해요.',
-  );
+  const [failure, setFailure] = useState('');
 
   useEffect(() => {
     if (!HAS_MAP_KEY) return;
@@ -36,7 +35,7 @@ export function NaverMap(props: MapProps) {
     };
   }, []);
 
-  if (failure) return <DemoMap {...props} reason={failure} />;
+  if (!HAS_MAP_KEY || failure) return <OsmMap {...props} reason={failure} />;
   if (!ready) return <div className="map-frame map-loading" role="status">지도를 불러오는 중…</div>;
   return <LiveMap {...props} />;
 }
@@ -46,6 +45,8 @@ const toLatLng = ({ lat, lng }: Coordinates) => new naver.maps.LatLng(lat, lng);
 function LiveMap({ campus, restaurants, origin, originKind, selectedId, onSelect }: MapProps) {
   const element = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<naver.maps.Map | null>(null);
+  const places = useMemo(() => groupByLocation(restaurants), [restaurants]);
+  const [openPlace, setOpenPlace] = useState<Coordinates | null>(null);
   const select = useRef(onSelect);
   useEffect(() => {
     select.current = onSelect;
@@ -60,14 +61,13 @@ function LiveMap({ campus, restaurants, origin, originKind, selectedId, onSelect
 
   useEffect(() => {
     if (!map) return;
-    const markers = restaurants.flatMap((restaurant) => {
-      if (!restaurant.location) return [];
-      const marker = new naver.maps.Marker({ map, position: toLatLng(restaurant.location), title: restaurant.name });
-      naver.maps.Event.addListener(marker, 'click', () => select.current(restaurant.id));
-      return [marker];
+    const markers = places.map((place) => {
+      const marker = new naver.maps.Marker({ map, position: toLatLng(place.location), title: placeTitle(place) });
+      naver.maps.Event.addListener(marker, 'click', () => setOpenPlace(place.location));
+      return marker;
     });
     return () => markers.forEach((marker) => marker.setMap(null));
-  }, [map, restaurants]);
+  }, [map, places]);
 
   useEffect(() => {
     if (!map || !origin) return;
@@ -81,18 +81,18 @@ function LiveMap({ campus, restaurants, origin, originKind, selectedId, onSelect
   }, [map, origin, originKind]);
 
   useEffect(() => {
-    const restaurant = restaurants.find((r) => r.id === selectedId);
-    if (!map || !restaurant?.location) return;
-    const position = toLatLng(restaurant.location);
-    // 이름을 HTML 문자열이 아닌 텍스트로 넣어 스크립트 삽입을 막는다.
-    const content = document.createElement('div');
-    content.className = 'map-label';
-    content.textContent = restaurant.name;
-    const info = new naver.maps.InfoWindow({ content });
+    setOpenPlace(restaurants.find((r) => r.id === selectedId)?.location ?? null);
+  }, [restaurants, selectedId]);
+
+  useEffect(() => {
+    const place = places.find((p) => p.location.lat === openPlace?.lat && p.location.lng === openPlace.lng);
+    if (!map || !place) return;
+    const position = toLatLng(place.location);
+    const info = new naver.maps.InfoWindow({ content: placeLabel(place, selectedId, (id) => select.current(id)) });
     info.open(map, position);
     map.panTo(position);
     return () => info.close();
-  }, [map, restaurants, selectedId]);
+  }, [map, places, openPlace, selectedId]);
 
   return <div ref={element} className="map-frame" />;
 }

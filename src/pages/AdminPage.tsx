@@ -103,7 +103,7 @@ function MenuEditor({ token, restaurant, onSaved }: { token: string; restaurant:
         return (
           <div className="menu-row" key={menu.id}>
             <input aria-label="메뉴명" required maxLength={60} value={menu.name} onChange={(e) => patch({ name: e.target.value })} />
-            <input aria-label="가격(원)" type="number" required min={0} max={1_000_000} step={1} value={Number.isNaN(menu.price) ? '' : menu.price} onChange={(e) => patch({ price: e.target.valueAsNumber })} />
+            <input aria-label="가격(원)" type="number" required min={0} max={1_000_000} step={1} value={Number.isNaN(menu.price) ? '' : menu.price} onChange={(e) => patch({ price: e.target.valueAsNumber, priceNote: undefined, sourceUrl: undefined })} />
             <button type="button" className="button small" onClick={() => update(menus.filter((_, i) => i !== index))}>삭제</button>
           </div>
         );

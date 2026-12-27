@@ -43,6 +43,10 @@ export function desktopWebUrl(destination: Destination, origin: Coordinates | nu
   return `https://map.naver.com/p/directions/${start}/${point(destination)}/-/walk`;
 }
 
+/** 네이버 지도 장소 검색. 메뉴나 영업시간을 직접 확인할 때 쓴다. */
+export const searchUrl = (keyword: string) =>
+  `https://map.naver.com/p/search/${encodeURIComponent(keyword.replaceAll('/', ' ').trim())}`;
+
 /** 앱이 없어도 열리는 네이버 모바일 웹 길찾기 */
 export function mobileWebUrl({ name, location }: Destination): string {
   const params = new URLSearchParams({

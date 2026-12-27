@@ -27,7 +27,7 @@ const valid = { category: '식당 추가', message: '후문 앞에 새 식당이
 
 beforeEach(async () => {
   dir = await mkdtemp(path.join(tmpdir(), 'menu-map-'));
-  await cp('data/restaurants.json', path.join(dir, 'restaurants.json'));
+  await cp('tests/fixtures/demo-restaurants.json', path.join(dir, 'restaurants.json'));
   await start(TOKEN);
 });
 afterEach(async () => {

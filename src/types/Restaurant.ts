@@ -29,6 +29,10 @@ export interface Menu {
   name: string;
   /** 원 단위 */
   price: number;
+  /** 가격의 근거와 시점. 예: "본사 발표 2026.02" */
+  priceNote?: string;
+  /** 가격 근거를 확인할 수 있는 https 주소 */
+  sourceUrl?: string;
 }
 
 export interface Restaurant {
@@ -42,6 +46,12 @@ export interface Restaurant {
   location: Coordinates | null;
   /** 정보가 없으면 null */
   hours: OpeningHours | null;
+  /** 영업 여부 판단에는 쓰지 않는 참고 안내 */
+  hoursNote?: string;
+  /** 인허가 업태 등 업종 이름 */
+  category?: string;
+  address?: string;
+  /** 확인한 메뉴가 없으면 빈 배열. 목록에는 식당만 표시한다 */
   menus: Menu[];
 }
 
@@ -51,7 +61,10 @@ export interface Catalog {
     isDemo: boolean;
     source: string;
     updatedAt: string;
+    /** 데이터의 한계를 알리는 문장 */
+    notice?: string;
+    sources?: { name: string; url: string }[];
   };
-  campus: { name: string; center: Coordinates };
+  campus: { name: string; center: Coordinates; /** 다루는 범위(m) */ radiusM?: number };
   restaurants: Restaurant[];
 }

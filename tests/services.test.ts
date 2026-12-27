@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import data from '../data/restaurants.json';
+import realData from '../data/restaurants.json';
+import data from './fixtures/demo-restaurants.json';
 import { catalogSchema } from '../server/schema';
-import { appUrl, desktopWebUrl, detectPlatform, mobileWebUrl, toWebMercator } from '../src/services/DirectionsService';
+import { appUrl, desktopWebUrl, detectPlatform, mobileWebUrl, searchUrl, toWebMercator } from '../src/services/DirectionsService';
+import { groupByLocation } from '../src/components/mapPlaces';
 import { straightDistanceM } from '../src/services/DistanceService';
 import { EMPTY_QUERY, isValidMaxPrice, queryMenus, toMenuItems, type MenuQuery } from '../src/services/MenuQueryService';
 import { describeOpeningStatus, getOpeningStatus } from '../src/services/OpeningHoursService';
@@ -83,22 +85,22 @@ describe('필터와 정렬', () => {
 
   it('여러 필터를 함께 적용한다', () => {
     const result = run({ types: ['cafe'], areas: ['inside'], maxPrice: 3000 });
-    expect(result.map((i) => i.menu.name).sort()).toEqual(['소금빵', '아메리카노', '카페라떼', '호두과자'].sort());
+    expect(result.map((i) => i.menu?.name).sort()).toEqual(['소금빵', '아메리카노', '카페라떼', '호두과자'].sort());
   });
   it('같은 묶음의 두 값을 모두 고르면 전체와 같다', () => {
     expect(run({ types: ['cafe', 'restaurant'], areas: ['inside', 'outside'] })).toHaveLength(items.length);
   });
   it('최대 가격은 경계값을 포함하고 순서를 바꾸지 않는다', () => {
     const result = run({ maxPrice: 9000 });
-    expect(Math.max(...result.map((i) => i.menu.price))).toBe(9000);
-    expect(result).toEqual(items.filter((i) => i.menu.price <= 9000));
+    expect(Math.max(...result.map((i) => i.menu!.price))).toBe(9000);
+    expect(result).toEqual(items.filter((i) => i.menu!.price <= 9000));
   });
   it('1,000원 단위만 허용한다', () => {
     expect([0, 500, 1500, 1000.5, NaN].map(isValidMaxPrice)).not.toContain(true);
     expect([1000, 12000].every(isValidMaxPrice)).toBe(true);
   });
   it('가격, 거리, 별점 정렬', () => {
-    const prices = run({ sorts: ['price'] }).map((i) => i.menu.price);
+    const prices = run({ sorts: ['price'] }).map((i) => i.menu!.price);
     expect(prices).toEqual([...prices].sort((a, b) => a - b));
     const distances = run({ sorts: ['distance'] }).map((i) => i.distanceM ?? Infinity);
     expect(distances).toEqual([...distances].sort((a, b) => a - b));
@@ -109,7 +111,49 @@ describe('필터와 정렬', () => {
   });
   it('앞 기준이 같을 때만 다음 기준으로 비교한다', () => {
     const result = run({ sorts: ['rating', 'price'] }).filter((i) => i.restaurant.rating === 4.5);
-    expect(result.map((i) => i.menu.price)).toEqual([7000, 9000, 9000, 9500, 25000]);
+    expect(result.map((i) => i.menu!.price)).toEqual([7000, 9000, 9000, 9500, 25000]);
+  });
+});
+
+describe('메뉴 정보가 없는 식당', () => {
+  const [first, ...rest] = catalog.restaurants;
+  const items = toMenuItems([{ ...first, menus: [] }, ...rest], catalog.campus.center);
+  const run = (query: Partial<MenuQuery>) => queryMenus(items, { ...EMPTY_QUERY, ...query });
+
+  it('식당 한 줄로 목록에 남는다', () => {
+    expect(run({}).filter((i) => i.restaurant.id === first.id)).toMatchObject([{ menu: null }]);
+  });
+  it('가격순에서는 맨 뒤로, 최대 가격을 정하면 빠진다', () => {
+    expect(run({ sorts: ['price'] }).at(-1)?.menu).toBeNull();
+    expect(run({ maxPrice: 1_000_000 }).some((i) => i.menu === null)).toBe(false);
+  });
+});
+
+describe('실제 데이터', () => {
+  const real = catalogSchema.parse(realData);
+  const inside = real.restaurants.filter((r) => r.area === 'inside');
+  const outside = real.restaurants.filter((r) => r.area === 'outside');
+
+  it('서울여대 안팎의 실제 식당이고 출처와 한계를 밝힌다', () => {
+    expect(real.meta.isDemo).toBe(false);
+    expect(real.meta.notice).toBeTruthy();
+    expect(real.meta.sources?.length).toBeGreaterThan(0);
+    expect(real.campus.name).toBe('서울여자대학교');
+    expect(inside.length).toBeGreaterThan(0);
+    expect(outside.length).toBeGreaterThan(0);
+    expect(real.restaurants.some((r) => r.name.includes('데모'))).toBe(false);
+  });
+  it('교외 식당은 모두 좌표가 있고 1km 안에 있다', () => {
+    const far = outside.filter((r) => !r.location || straightDistanceM(real.campus.center, r.location) > 1000);
+    expect(far).toEqual([]);
+  });
+  it('가격에는 근거와 출처가 있다', () => {
+    expect(real.restaurants.flatMap((r) => r.menus).filter((m) => !m.priceNote || !m.sourceUrl)).toEqual([]);
+  });
+  it('좌표가 같은 식당은 지도 표식 하나로 묶고 빠뜨리지 않는다', () => {
+    const places = groupByLocation(real.restaurants);
+    expect(places.flatMap((p) => p.restaurants)).toHaveLength(real.restaurants.filter((r) => r.location).length);
+    expect(new Set(places.map((p) => `${p.location.lat},${p.location.lng}`)).size).toBe(places.length);
   });
 });
 
@@ -131,6 +175,9 @@ describe('길찾기 URL', () => {
     const android = appUrl(destination, 'android', 'https://a.example');
     expect(android).toContain('package=com.nhn.android.nmap;');
     expect(android).toContain(`S.browser_fallback_url=${encodeURIComponent(mobileWebUrl(destination))};end`);
+  });
+  it('장소 검색', () => {
+    expect(decodeURIComponent(searchUrl('서울여대 카페/빵'))).toBe('https://map.naver.com/p/search/서울여대 카페 빵');
   });
   it('플랫폼 구분', () => {
     expect(detectPlatform({ userAgent: 'Mozilla/5.0 (Linux; Android 15)', maxTouchPoints: 5 })).toBe('android');
