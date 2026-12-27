@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-static/
+coverage/
+e2e/output/
+
+# 환경 변수와 로컬 비밀키
+.env
+.env.*
+!.env.example
+!.env.static
+*.pem
+*.key
+
+# 사용자가 보낸 문의(개인정보 포함 가능)
+data/inquiries.json
+*.tmp
