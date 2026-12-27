@@ -29,6 +29,16 @@ npm run dev
 
 `dist-static/`도 정적 웹 서버에 올려야 합니다. `index.html`을 더블클릭해 `file://`로 열면 브라우저가 스크립트를 막습니다. 위치 기능은 HTTPS나 localhost에서만 동작합니다.
 
+## 배포 (GitHub Pages)
+
+주소: <https://jhk-eng.github.io/campus-menu-map/>
+
+`main`에 푸시하면 `.github/workflows/pages.yml`이 테스트를 거쳐 정적 버전을 배포합니다. 저장소의 **Settings > Pages > Build and deployment > Source**는 **GitHub Actions**여야 합니다. "Deploy from a branch"로 두면 빌드하지 않은 소스가 함께 올라가 빈 화면이 나올 수 있습니다.
+
+- Pages에는 서버가 없습니다. 메뉴 탐색, 위치, 길찾기는 동작하지만 **문의는 전송되지 않는 데모 폼**이고 관리자 화면은 없습니다. 문의를 실제로 받으려면 `npm start`를 실행하고 디스크가 유지되는 Node.js 호스팅이 필요합니다.
+- 실제 지도를 쓰려면 **Settings > Secrets and variables > Actions > Variables**에 `VITE_NAVER_MAP_KEY_ID`를 추가하고 워크플로를 다시 실행합니다. 네이버 콘솔의 Web 서비스 URL에는 `https://jhk-eng.github.io`를 등록합니다.
+- 메뉴 데이터는 번들에 포함되므로 `data/restaurants.json`을 고쳐 푸시해야 반영됩니다.
+
 ## 기능
 
 - **메뉴 카드**: 메뉴명, 가격, 식당, 유형, 별점, 캠퍼스 안팎, 직선거리, 영업 상태, 길찾기 버튼
@@ -111,6 +121,7 @@ Client ID는 브라우저에 보이는 공개용 값이라 도메인 제한이 �
 | `server/store.ts`, `schema.ts` | JSON 파일 저장 / 데이터 검증 |
 | `scripts/validate-data.ts` | 데이터 검사 명령 |
 | `tests/`, `e2e/verify.mjs` | 단위·서버 테스트 / 브라우저 검증 |
+| `.github/workflows/pages.yml` | GitHub Pages 자동 배포 |
 | `docs/RESEARCH.md` | 참고 저장소와 공식 문서 조사 기록 |
 
 ## 제한사항
