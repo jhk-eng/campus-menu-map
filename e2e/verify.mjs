@@ -327,19 +327,18 @@ try {
         ascending(side); // 위에서부터 식당, 거리, 지도 버튼
         assert.equal(await first.locator('.menu-side .menu-place').innerText(), shown.r.name);
         const rest = page.locator('.unknown-places');
-        assert.ok(!(await rest.locator('.place-row').first().isVisible()));
-        await rest.locator('summary').click();
-        assert.equal(await rest.locator('.place-row').count(), unknown);
-        await noOverflow(page);
-        await rest.locator('summary').scrollIntoViewIfNeeded();
-        await page.mouse.wheel(0, 500);
-        await page.waitForTimeout(200);
-        await page.screenshot({ path: `${out}/real-${width}-places.png` });
-        await rest.locator('summary').click();
+        assert.equal(await rest.count(), unknown ? 1 : 0); // 메뉴를 모르는 식당이 없으면 묶음도 없다
+        if (unknown) {
+          assert.ok(!(await rest.locator('.place-row').first().isVisible()));
+          await rest.locator('summary').click();
+          assert.equal(await rest.locator('.place-row').count(), unknown);
+          await noOverflow(page);
+          await rest.locator('summary').click();
+        }
         assert.ok(await chip(page, '별점순').isDisabled());
         await noOverflow(page);
         await page.getByText('데이터 출처와 한계').click();
-        await page.getByText('이미 문을 닫은 곳이 있을 수 있어요').waitFor();
+        await page.getByText(real.meta.notice).waitFor();
         await page.getByText('데이터 출처와 한계').click();
         await page.locator('.menu-card').nth(2).scrollIntoViewIfNeeded();
         await page.screenshot({ path: `${out}/real-${width}.png` });

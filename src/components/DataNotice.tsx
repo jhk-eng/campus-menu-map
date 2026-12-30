@@ -7,7 +7,7 @@ export function DataNotice({ meta, radiusM }: { meta: Catalog['meta']; radiusM?:
     <div className="data-notice">
       <p>
         {radiusM && `캠퍼스 대표 지점에서 직선거리 ${radiusM.toLocaleString()}m 안의 식당과 카페입니다. `}
-        메뉴와 가격은 일부만 있고, <strong>매장마다 다를 수 있어요.</strong>
+        메뉴와 가격은 <strong>실제 매장과 다를 수 있어요.</strong>
       </p>
       <details>
         <summary>데이터 출처와 한계</summary>

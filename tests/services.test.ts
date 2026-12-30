@@ -131,7 +131,6 @@ describe('메뉴 정보가 없는 식당', () => {
 
 describe('실제 데이터', () => {
   const real = catalogSchema.parse(realData);
-  const inside = real.restaurants.filter((r) => r.area === 'inside');
   const outside = real.restaurants.filter((r) => r.area === 'outside');
 
   it('서울여대 안팎의 실제 식당이고 출처와 한계를 밝힌다', () => {
@@ -139,8 +138,7 @@ describe('실제 데이터', () => {
     expect(real.meta.notice).toBeTruthy();
     expect(real.meta.sources?.length).toBeGreaterThan(0);
     expect(real.campus.name).toBe('서울여자대학교');
-    expect(inside.length).toBeGreaterThan(0);
-    expect(outside.length).toBeGreaterThan(0);
+    expect(real.restaurants.length).toBeGreaterThan(0);
     expect(real.restaurants.some((r) => r.name.includes('데모'))).toBe(false);
   });
   it('교외 식당은 모두 좌표가 있고 1km 안에 있다', () => {

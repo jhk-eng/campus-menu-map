@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """공개 자료로 data/restaurants.json을 다시 만든다. (필요: pip install pyproj)
 
-사용법: python3 scripts/build_catalog.py <인허가 CSV 폴더>
+사용법: python3 scripts/build_catalog.py               구시아 푸드코트만 (지금 쓰는 데이터)
+        python3 scripts/build_catalog.py <CSV 폴더>    교내와 교외 1km 전체
 CSV는 서울 열린데이터광장에서 받은 OA-18662(일반음식점), OA-18687(휴게음식점),
 OA-18412(제과점영업) 노원구 파일이며 이름을 <데이터셋 번호>.csv로 둔다.
 다시 만들면 관리자 화면에서 고친 메뉴는 사라진다.
@@ -178,35 +179,49 @@ def off_campus(folder):
 
 
 def main():
-    outside, as_of = off_campus(Path(sys.argv[1]))
+    # CSV 폴더가 없으면 구시아 푸드코트만, 있으면 교내와 교외 전체를 만든다.
+    everything = len(sys.argv) > 1
+    outside, as_of = off_campus(Path(sys.argv[1])) if everything else ([], None)
     inside = [
         entry(rid, name, kind, 'inside', BUILDINGS[building], category, f'서울여자대학교 {building} {floor}',
               f'2026학년도 2학기 학교 안내: {hours}. 방학 중 운영시간은 확인하지 못했어요.', menus_for(rid, name))
         for rid, name, kind, category, building, floor, hours in CAMPUS
+        if everything or '구시아 푸드코트' in name
     ]
+    source = f'서울여자대학교 {SCHOOL_NOTICE}, 네이버 지도 메뉴(2026.12)'
+    if everything:
+        source += f', 서울 열린데이터광장 노원구 인허가 정보({as_of} 기준)'
+        notice = (
+            f'교내는 학교 공지(2026.08.31), 교외는 {as_of.replace("-", ".")} 기준 인허가 자료에 영업 중으로 등록된 곳이에요. '
+            '폐업 신고가 늦어 이미 문을 닫은 곳이 있을 수 있어요. '
+            '메뉴와 가격은 학생누리관 구시아 푸드코트(네이버 지도 메뉴, 2026.12)와 본사 발표를 확인한 일부 프랜차이즈만 있고, '
+        )
+    else:
+        notice = (
+            '지금은 서울여자대학교 학생누리관의 구시아 푸드코트 4개 코너만 보여줘요. '
+            '메뉴와 가격은 2026년 12월 네이버 지도 메뉴를 옮긴 것이라 매장과 다를 수 있어요. '
+        )
     catalog = {
         'meta': {
             'isDemo': False,
-            'source': f'서울여자대학교 {SCHOOL_NOTICE}, 서울 열린데이터광장 노원구 인허가 정보({as_of} 기준)',
+            'source': source,
             'updatedAt': date.today().isoformat(),
-            'notice': (
-                f'교내는 학교 공지(2026.08.31), 교외는 {as_of.replace("-", ".")} 기준 인허가 자료에 영업 중으로 등록된 곳이에요. '
-                '폐업 신고가 늦어 이미 문을 닫은 곳이 있을 수 있어요. '
-                '메뉴와 가격은 학생누리관 구시아 푸드코트(네이버 지도 메뉴, 2026.12)와 본사 발표를 확인한 일부 프랜차이즈만 있고, 별점과 현재 영업시간은 믿을 만한 공개 자료가 없어 비워 두었어요.'
-            ),
+            'notice': notice + '별점과 현재 영업시간은 믿을 만한 공개 자료가 없어 비워 두었어요.',
             'sources': [
                 {'name': f'서울여자대학교 {SCHOOL_NOTICE}', 'url': 'https://www.swu.ac.kr/bbs/swu/68/138239/artclView.do'},
-                *({'name': name, 'url': f'https://data.seoul.go.kr/dataList/{key}/S/1/datasetView.do'} for key, name in DATASETS.items()),
+                {'name': '구시아 푸드코트 메뉴: 네이버 지도(2026.12)', 'url': GUSIA[1]},
+                *({'name': name, 'url': f'https://data.seoul.go.kr/dataList/{key}/S/1/datasetView.do'}
+                  for key, name in DATASETS.items() if everything),
                 {'name': '교내 건물 위치: OpenStreetMap 기여자', 'url': 'https://www.openstreetmap.org/copyright'},
             ],
         },
-        'campus': {'name': '서울여자대학교', 'center': CENTER, 'radiusM': RADIUS_M},
+        'campus': {'name': '서울여자대학교', 'center': CENTER, **({'radiusM': RADIUS_M} if everything else {})},
         'restaurants': inside + outside,
     }
     target = Path(__file__).resolve().parent.parent / 'data' / 'restaurants.json'
     target.parent.mkdir(exist_ok=True)
     target.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(f'교내 {len(inside)}곳, 교외 {len(outside)}곳, 인허가 기준일 {as_of}')
+    print(f'교내 {len(inside)}곳, 교외 {len(outside)}곳')
 
 
 if __name__ == '__main__':
