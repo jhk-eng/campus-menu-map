@@ -1,13 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { DirectionsDialog, type DirectionsTarget } from '../components/DirectionsDialog';
 import { FilterPanel } from '../components/FilterPanel';
 import { LocationBar } from '../components/LocationBar';
-import { MenuCard } from '../components/MenuCard';
+import { MenuCard, PlaceRow } from '../components/MenuCard';
 import { DataNotice } from '../components/DataNotice';
 import { NaverMap } from '../components/NaverMap';
 import { useLocation } from '../hooks/useLocation';
 import { useNow } from '../hooks/useNow';
-import { EMPTY_QUERY, queryMenus, toMenuItems, type MenuQuery } from '../services/MenuQueryService';
+import { EMPTY_QUERY, queryMenus, toMenuItems, type MenuItem, type MenuQuery } from '../services/MenuQueryService';
 import { getOpeningStatus } from '../services/OpeningHoursService';
 import type { Catalog } from '../types/Restaurant';
 
@@ -21,6 +21,9 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [directions, setDirections] = useState<DirectionsTarget | null>(null);
   const [mapOpen, setMapOpen] = useState(() => window.matchMedia('(min-width: 900px)').matches);
+  const [unknownOpen, setUnknownOpen] = useState(false);
+  // 같은 식당을 다시 눌러도 이동하도록 매번 새 객체를 넣는다.
+  const [scrollTarget, setScrollTarget] = useState<{ id: string } | null>(null);
   const now = useNow();
 
   const current = location.status === 'granted' ? location.coords : null;
@@ -29,8 +32,8 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
 
   const items = useMemo(() => toMenuItems(restaurants, origin), [restaurants, origin]);
   const results = useMemo(() => queryMenus(items, query), [items, query]);
-  const menuCount = results.filter((item) => item.menu).length;
-  const unknownCount = results.length - menuCount;
+  const menus = results.filter((item) => item.menu);
+  const unknown = results.filter((item) => !item.menu);
   const hasRatings = useMemo(() => restaurants.some((r) => r.rating !== null), [restaurants]);
   const statuses = useMemo(
     () => new Map(restaurants.map((r) => [r.id, getOpeningStatus(r.hours, now)])),
@@ -43,11 +46,28 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
 
   const selectOnMap = (id: string) => {
     setSelectedId(id);
+    if (unknown.some((item) => item.restaurant.id === id)) setUnknownOpen(true);
+    setScrollTarget({ id });
+  };
+
+  // 접힌 목록이 펼쳐진 뒤에 이동하도록 화면이 바뀐 다음 스크롤한다.
+  useEffect(() => {
+    if (!scrollTarget) return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document
-      .querySelector(`[data-restaurant="${CSS.escape(id)}"]`)
+      .querySelector(`[data-restaurant="${CSS.escape(scrollTarget.id)}"]`)
       ?.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
-  };
+  }, [scrollTarget]);
+
+  const cardProps = (item: MenuItem) => ({
+    item,
+    status: statuses.get(item.restaurant.id)!,
+    originKind,
+    currentLocation: current,
+    selected: item.restaurant.id === selectedId,
+    onSelect: () => setSelectedId(item.restaurant.id),
+    onOpenApp: setDirections,
+  });
 
   return (
     <div className="home">
@@ -81,31 +101,27 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
       </section>
 
       <section className="home-results" aria-label="메뉴 목록">
-        <p className="result-count" role="status">
-          메뉴 {menuCount}개{unknownCount > 0 && `, 메뉴 정보 없는 곳 ${unknownCount}곳`}
-        </p>
-        {results.length === 0 ? (
+        <p className="result-count" role="status">메뉴 {menus.length}개</p>
+        {results.length === 0 && (
           <div className="notice">
             <p>조건에 맞는 메뉴가 없어요. 최대 가격을 올리거나 필터를 줄여보세요.</p>
             <button className="button" onClick={() => setQuery({ ...EMPTY_QUERY, sorts: query.sorts })}>
               필터 모두 해제
             </button>
           </div>
-        ) : (
+        )}
+        {menus.length > 0 && (
           <ul className="menu-list">
-            {results.map((item) => (
-              <MenuCard
-                key={`${item.restaurant.id}/${item.menu?.id ?? ''}`}
-                item={item}
-                status={statuses.get(item.restaurant.id)!}
-                originKind={originKind}
-                currentLocation={current}
-                selected={item.restaurant.id === selectedId}
-                onSelect={() => setSelectedId(item.restaurant.id)}
-                onOpenApp={setDirections}
-              />
-            ))}
+            {menus.map((item) => <MenuCard key={`${item.restaurant.id}/${item.menu!.id}`} {...cardProps(item)} />)}
           </ul>
+        )}
+        {unknown.length > 0 && (
+          <details className="unknown-places" open={unknownOpen} onToggle={(event) => setUnknownOpen(event.currentTarget.open)}>
+            <summary>메뉴를 아직 모르는 식당 {unknown.length}곳</summary>
+            <ul>
+              {unknown.map((item) => <PlaceRow key={item.restaurant.id} {...cardProps(item)} />)}
+            </ul>
+          </details>
         )}
       </section>
 

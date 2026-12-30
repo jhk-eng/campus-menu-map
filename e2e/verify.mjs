@@ -308,21 +308,40 @@ try {
       const shop = page.locator('.map-label button').last();
       const name = await shop.innerText();
       await shop.click();
-      assert.ok((await page.locator('.menu-card[data-selected="true"]').first().innerText()).includes(name));
+      assert.ok((await page.locator('[data-restaurant][data-selected="true"]').first().innerText()).includes(name));
     }),
     ...[1280, 390].map((width) =>
       check(`실제 데이터: 폭 ${width}px 배포본에 서울여대 안팎 식당이 나온다`, { viewport: { width, height: 900 }, deviceScaleFactor: 2, position: real.campus.center }, async (page) => {
-        const items = real.restaurants.reduce((n, r) => n + Math.max(1, r.menus.length), 0);
+        const menus = real.restaurants.flatMap((r) => r.menus).length;
+        const unknown = real.restaurants.filter((r) => r.menus.length === 0).length;
         await page.goto('http://localhost:4313/');
         await page.locator('.menu-card').first().waitFor();
         assert.equal(await page.locator('.demo-banner').count(), 0);
         assert.match(await page.locator('h1').innerText(), /서울여자대학교/);
-        assert.equal(await page.locator('.menu-card').count(), items);
+        assert.equal(await page.locator('.menu-card').count(), menus);
+        const first = page.locator('.menu-card').first();
+        const shown = real.restaurants.flatMap((r) => r.menus.map((m) => ({ r, m })))[0];
+        assert.equal(await first.locator('.menu-main h2').innerText(), shown.m.name);
+        assert.ok(!(await first.locator('.menu-main').innerText()).includes(shown.r.name));
+        const side = await first.locator('.menu-side > *').evaluateAll((l) => l.map((e) => e.getBoundingClientRect().top));
+        ascending(side); // 위에서부터 식당, 거리, 지도 버튼
+        assert.equal(await first.locator('.menu-side .menu-place').innerText(), shown.r.name);
+        const rest = page.locator('.unknown-places');
+        assert.ok(!(await rest.locator('.place-row').first().isVisible()));
+        await rest.locator('summary').click();
+        assert.equal(await rest.locator('.place-row').count(), unknown);
+        await noOverflow(page);
+        await rest.locator('summary').scrollIntoViewIfNeeded();
+        await page.mouse.wheel(0, 500);
+        await page.waitForTimeout(200);
+        await page.screenshot({ path: `${out}/real-${width}-places.png` });
+        await rest.locator('summary').click();
         assert.ok(await chip(page, '별점순').isDisabled());
         await noOverflow(page);
         await page.getByText('데이터 출처와 한계').click();
         await page.getByText('이미 문을 닫은 곳이 있을 수 있어요').waitFor();
         await page.getByText('데이터 출처와 한계').click();
+        await page.locator('.menu-card').nth(2).scrollIntoViewIfNeeded();
         await page.screenshot({ path: `${out}/real-${width}.png` });
         await chip(page, '가까운 순').click();
         const distances = (await cards(page)).map((c) => (Number.isNaN(c.distance) ? Infinity : c.distance));

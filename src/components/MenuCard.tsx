@@ -17,59 +17,90 @@ interface Props {
   onOpenApp: (target: DirectionsTarget) => void;
 }
 
+/** 메뉴가 중심인 카드. 식당 이름과 거리는 오른쪽 지도 버튼 위에 작게 둔다. */
 export function MenuCard({ item, status, originKind, currentLocation, selected, onSelect, onOpenApp }: Props) {
-  const { menu, restaurant, distanceM } = item;
+  const { menu, restaurant } = item;
+  if (!menu) return null;
   const { label, detail } = describeOpeningStatus(status);
-  const PlaceName = menu ? 'p' : 'h2';
 
   return (
     <li className="menu-card" data-restaurant={restaurant.id} data-selected={selected}>
       <div className="menu-main">
-        {menu && <h2>{menu.name}</h2>}
-        <PlaceName className={menu ? 'menu-place' : undefined}>
-          <button className="link" onClick={onSelect} aria-label={`${restaurant.name} 지도에서 표시`}>{restaurant.name}</button>
-        </PlaceName>
-        <ul className="facts">
-          <li>{restaurant.type === 'cafe' ? '카페' : '식당'}{restaurant.category && ` · ${restaurant.category}`}</li>
-          <li>{restaurant.area === 'inside' ? '캠퍼스 안' : '캠퍼스 밖'}</li>
-          <li>{restaurant.rating === null ? '별점 없음' : <><span aria-hidden="true">★</span><span className="sr-only">별점</span> {restaurant.rating.toFixed(1)}</>}</li>
-        </ul>
+        <h2>{menu.name}</h2>
+        <p className="price-line">
+          <span className="price">{menu.price.toLocaleString()}<span>원</span></span>
+          {menu.priceNote && (
+            <span className="hint">
+              {menu.sourceUrl
+                ? <a href={menu.sourceUrl} target="_blank" rel="noopener" aria-label={`${menu.name} 가격 출처: ${menu.priceNote}`}>{menu.priceNote}</a>
+                : menu.priceNote}
+            </span>
+          )}
+        </p>
+        <p className="rating">{restaurant.rating === null ? '별점 없음' : <><span aria-hidden="true">★</span><span className="sr-only">별점</span> {restaurant.rating.toFixed(1)}</>}</p>
         <p className="menu-status">
           <span className="status" data-kind={status.kind}>{label}</span>
           {detail && <span className="status-detail">{detail}</span>}
         </p>
         {status.kind === 'unknown' && restaurant.hoursNote && <p className="hint">{restaurant.hoursNote}</p>}
-        {restaurant.address && <p className="hint">{restaurant.address}</p>}
-        {!menu && (
-          <p className="hint">
-            <a href={searchUrl(`${campusKeyword(restaurant)} ${restaurant.name}`)} target="_blank" rel="noopener" aria-label={`${restaurant.name} 네이버 지도에서 검색`}>네이버 지도에서 검색</a>
-          </p>
-        )}
+        <Facts restaurant={restaurant} />
       </div>
       <div className="menu-side">
-        {menu ? (
-          <p className="price">{menu.price.toLocaleString()}<span>원</span></p>
-        ) : (
-          <p className="price-unknown">메뉴·가격<br />정보 없음</p>
-        )}
-        {menu?.priceNote && (
-          <p className="hint">
-            {menu.sourceUrl
-              ? <a href={menu.sourceUrl} target="_blank" rel="noopener" aria-label={`${menu.name} 가격 출처: ${menu.priceNote}`}>{menu.priceNote}</a>
-              : menu.priceNote}
-          </p>
-        )}
-        <p className="distance">
-          {distanceM !== null ? (
-            <>
-              {originKind === 'default' && <span className="distance-basis">기본 위치 기준</span>}
-              직선거리 {distanceM.toLocaleString()}m
-            </>
-          ) : restaurant.location ? '거리 알 수 없음' : '위치 정보 없음'}
+        <p className="menu-place">
+          <button className="link" onClick={onSelect} aria-label={`${restaurant.name} 지도에서 표시`}>{restaurant.name}</button>
         </p>
+        <Distance item={item} originKind={originKind} />
         <DirectionsButton item={item} currentLocation={currentLocation} onOpenApp={onOpenApp} />
       </div>
     </li>
+  );
+}
+
+/** 확인한 메뉴가 없는 식당 한 줄 */
+export function PlaceRow({ item, status, originKind, currentLocation, selected, onSelect, onOpenApp }: Props) {
+  const { restaurant } = item;
+  const { label, detail } = describeOpeningStatus(status);
+  return (
+    <li className="place-row" data-restaurant={restaurant.id} data-selected={selected}>
+      <div>
+        <p className="menu-place">
+          <button className="link" onClick={onSelect} aria-label={`${restaurant.name} 지도에서 표시`}>{restaurant.name}</button>
+        </p>
+        <Facts restaurant={restaurant} />
+        <p className="hint">{label}{detail && ` ${detail}`}</p>
+        {status.kind === 'unknown' && restaurant.hoursNote && <p className="hint">{restaurant.hoursNote}</p>}
+        {restaurant.address && <p className="hint">{restaurant.address}</p>}
+        <p className="hint">
+          <a href={searchUrl(`${campusKeyword(restaurant)} ${restaurant.name}`)} target="_blank" rel="noopener" aria-label={`${restaurant.name} 네이버 지도에서 검색`}>네이버 지도에서 검색</a>
+        </p>
+      </div>
+      <div className="menu-side">
+        <Distance item={item} originKind={originKind} />
+        <DirectionsButton item={item} currentLocation={currentLocation} onOpenApp={onOpenApp} />
+      </div>
+    </li>
+  );
+}
+
+function Facts({ restaurant }: Pick<MenuItem, 'restaurant'>) {
+  return (
+    <ul className="facts">
+      <li>{restaurant.type === 'cafe' ? '카페' : '식당'}{restaurant.category && ` · ${restaurant.category}`}</li>
+      <li>{restaurant.area === 'inside' ? '캠퍼스 안' : '캠퍼스 밖'}</li>
+    </ul>
+  );
+}
+
+function Distance({ item: { restaurant, distanceM }, originKind }: Pick<Props, 'item' | 'originKind'>) {
+  return (
+    <p className="distance">
+      {distanceM !== null ? (
+        <>
+          {originKind === 'default' && <span className="distance-basis">기본 위치 기준</span>}
+          직선거리 {distanceM.toLocaleString()}m
+        </>
+      ) : restaurant.location ? '거리 알 수 없음' : '위치 정보 없음'}
+    </p>
   );
 }
 
