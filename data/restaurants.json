@@ -1,9 +1,9 @@
 {
   "meta": {
     "isDemo": false,
-    "source": "서울여자대학교 2026학년도 2학기 교내복지시설 안내(2026.08.31), 네이버 지도 메뉴(2026.12)",
+    "source": "서울여자대학교 2026학년도 2학기 교내복지시설 안내(2026.08.31), 네이버 지도 메뉴(구시아 2026.12, 더큰도시락 2026.03)",
     "updatedAt": "2026-12-30",
-    "notice": "지금은 서울여자대학교 학생누리관의 구시아 푸드코트 4개 코너만 보여줘요. 메뉴와 가격은 2026년 12월 네이버 지도 메뉴를 옮긴 것이라 매장과 다를 수 있어요. 별점과 현재 영업시간은 믿을 만한 공개 자료가 없어 비워 두었어요.",
+    "notice": "지금은 서울여자대학교 학생누리관의 구시아 푸드코트 4개 코너와 더큰도시락만 보여줘요. 메뉴와 가격은 네이버 지도 메뉴(구시아는 2026년 12월 확인, 더큰도시락은 2026년 3월 2일 업데이트)를 옮긴 것이라 매장과 다를 수 있어요. 별점과 현재 영업시간은 믿을 만한 공개 자료가 없어 비워 두었어요.",
     "sources": [
       {
         "name": "서울여자대학교 2026학년도 2학기 교내복지시설 안내(2026.08.31)",
@@ -12,6 +12,10 @@
       {
         "name": "구시아 푸드코트 메뉴: 네이버 지도(2026.12)",
         "url": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
+      },
+      {
+        "name": "더큰도시락 메뉴: 네이버 지도(2026.03.02 업데이트)",
+        "url": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
       },
       {
         "name": "교내 건물 위치: OpenStreetMap 기여자",
@@ -652,6 +656,317 @@
           "price": 5900,
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
+        },
+        {
+          "id": "swu-katsu-m16",
+          "name": "얼큰우동",
+          "price": 5400,
+          "priceNote": "네이버 지도 메뉴 2026.12",
+          "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
+        },
+        {
+          "id": "swu-katsu-m17",
+          "name": "새우튀김카레우동",
+          "price": 6900,
+          "priceNote": "네이버 지도 메뉴 2026.12",
+          "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
+        },
+        {
+          "id": "swu-katsu-m18",
+          "name": "통등심돈카츠+미니 냉모밀 set",
+          "price": 9900,
+          "priceNote": "네이버 지도 메뉴 2026.12",
+          "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
+        },
+        {
+          "id": "swu-katsu-m19",
+          "name": "통등심돈카츠+미니 우동 set",
+          "price": 9900,
+          "priceNote": "네이버 지도 메뉴 2026.12",
+          "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
+        },
+        {
+          "id": "swu-katsu-m20",
+          "name": "통등심돈카츠+미니얼큰우동",
+          "price": 9900,
+          "priceNote": "네이버 지도 메뉴 2026.12",
+          "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
+        }
+      ]
+    },
+    {
+      "id": "swu-dosirak",
+      "name": "더큰도시락",
+      "type": "restaurant",
+      "area": "inside",
+      "rating": null,
+      "location": {
+        "lat": 37.628644,
+        "lng": 127.090595
+      },
+      "hours": null,
+      "category": "도시락",
+      "address": "서울여자대학교 학생누리관 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 10:00~18:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": [
+        {
+          "id": "swu-dosirak-m1",
+          "name": "더큰정식",
+          "price": 8400,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m2",
+          "name": "버섯소불고기비빔밥",
+          "price": 5900,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m3",
+          "name": "오채참치비빔밥",
+          "price": 5900,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m4",
+          "name": "삼겹살고추장비빔밥",
+          "price": 6900,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m5",
+          "name": "삼겹살김치볶음밥",
+          "price": 7200,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m6",
+          "name": "눈꽃치즈삼겹김치볶음밥",
+          "price": 8100,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m7",
+          "name": "눈꽃치즈김치볶음밥",
+          "price": 5600,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m8",
+          "name": "대왕김치볶음밥",
+          "price": 5400,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m9",
+          "name": "대왕치킨마요",
+          "price": 6000,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m10",
+          "name": "대왕참치마요",
+          "price": 5800,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m11",
+          "name": "대왕스팸마요",
+          "price": 6900,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m12",
+          "name": "대왕참치마요 + 스팸김치찌개",
+          "price": 9300,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m13",
+          "name": "대왕치킨마요 + 스팸김치찌개",
+          "price": 9300,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m14",
+          "name": "삼겹살추가도시락",
+          "price": 10000,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m15",
+          "name": "삼겹살도시락",
+          "price": 6800,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m16",
+          "name": "버섯소불고기도시락",
+          "price": 6300,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m17",
+          "name": "제육볶음도시락",
+          "price": 5700,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m18",
+          "name": "양념치킨도시락",
+          "price": 6200,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m19",
+          "name": "양돈도시락",
+          "price": 7800,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m20",
+          "name": "제치도시락",
+          "price": 7300,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m21",
+          "name": "돈까스돈부리덮밥",
+          "price": 4800,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m22",
+          "name": "믹스동(돈까스+새우)",
+          "price": 5800,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m23",
+          "name": "규동",
+          "price": 5000,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m24",
+          "name": "카레라이스",
+          "price": 5200,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m25",
+          "name": "돈가스카레",
+          "price": 7200,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m26",
+          "name": "치킨카레",
+          "price": 7000,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m27",
+          "name": "뼈다귀해장국",
+          "price": 7500,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m28",
+          "name": "육개장",
+          "price": 7000,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m29",
+          "name": "소떡소떡",
+          "price": 2500,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m30",
+          "name": "케이준감자튀김",
+          "price": 2000,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m31",
+          "name": "고로케",
+          "price": 2000,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m32",
+          "name": "떡꼬치",
+          "price": 1500,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m33",
+          "name": "군만두",
+          "price": 1500,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m34",
+          "name": "세트메뉴(소떡소떡+케이준+콜라)",
+          "price": 3000,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m35",
+          "name": "닭다리 한조각",
+          "price": 3200,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m36",
+          "name": "미니치킨박스",
+          "price": 7500,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
+        },
+        {
+          "id": "swu-dosirak-m37",
+          "name": "미니새우박스",
+          "price": 6000,
+          "priceNote": "네이버 지도 메뉴 2026.03",
+          "sourceUrl": "https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90"
         }
       ]
     }

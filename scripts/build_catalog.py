@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """공개 자료로 data/restaurants.json을 다시 만든다. (필요: pip install pyproj)
 
-사용법: python3 scripts/build_catalog.py               구시아 푸드코트만 (지금 쓰는 데이터)
+사용법: python3 scripts/build_catalog.py               메뉴 캡처를 받은 식당만 (지금 쓰는 데이터)
         python3 scripts/build_catalog.py <CSV 폴더>    교내와 교외 1km 전체
 CSV는 서울 열린데이터광장에서 받은 OA-18662(일반음식점), OA-18687(휴게음식점),
 OA-18412(제과점영업) 노원구 파일이며 이름을 <데이터셋 번호>.csv로 둔다.
@@ -125,9 +125,29 @@ GUSIA_MENUS = {
         '통등심돈카츠': 7400, '매운돈카츠': 7900, '샐러드치킨카츠': 8900, '샐러드돈카츠': 8900, '고구마치즈돈카츠': 8400,
         '치즈돈카츠': 8900, '수제치즈카츠': 9400, '왕돈카츠': 8900, '카레라이스': 5400, '돈카츠(1/2)카레라이스': 7400,
         '치킨카레라이스': 6900, '꼬치어묵우동': 4900, '새우튀김우동': 5400, '어튀냉모밀': 5400, '어튀비빔모밀': 5900,
+        '얼큰우동': 5400, '새우튀김카레우동': 6900, '통등심돈카츠+미니 냉모밀 set': 9900, '통등심돈카츠+미니 우동 set': 9900,
+        '통등심돈카츠+미니얼큰우동': 9900,
     },
 }
 PRICES.update({corner: [(name, price, GUSIA) for name, price in menus.items()] for corner, menus in GUSIA_MENUS.items()})
+
+# 네이버 지도의 '더큰도시락 서울여대점' 메뉴 화면 캡처(팀 제공). 화면에 '최근 업데이트 26.03.02'로 적혀 있다.
+DOSIRAK = ('네이버 지도 메뉴 2026.03', 'https://map.naver.com/p/search/%EB%8D%94%ED%81%B0%EB%8F%84%EC%8B%9C%EB%9D%BD%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80%EC%A0%90')
+DOSIRAK_MENUS = {
+    '더큰정식': 8400, '버섯소불고기비빔밥': 5900, '오채참치비빔밥': 5900, '삼겹살고추장비빔밥': 6900,
+    '삼겹살김치볶음밥': 7200, '눈꽃치즈삼겹김치볶음밥': 8100, '눈꽃치즈김치볶음밥': 5600, '대왕김치볶음밥': 5400,
+    '대왕치킨마요': 6000, '대왕참치마요': 5800, '대왕스팸마요': 6900,
+    '대왕참치마요 + 스팸김치찌개': 9300, '대왕치킨마요 + 스팸김치찌개': 9300,
+    '삼겹살추가도시락': 10000, '삼겹살도시락': 6800, '버섯소불고기도시락': 6300, '제육볶음도시락': 5700,
+    '양념치킨도시락': 6200, '양돈도시락': 7800, '제치도시락': 7300,
+    '돈까스돈부리덮밥': 4800, '믹스동(돈까스+새우)': 5800, '규동': 5000,
+    '카레라이스': 5200, '돈가스카레': 7200, '치킨카레': 7000, '뼈다귀해장국': 7500, '육개장': 7000,
+    '소떡소떡': 2500, '케이준감자튀김': 2000, '고로케': 2000, '떡꼬치': 1500, '군만두': 1500,
+    '세트메뉴(소떡소떡+케이준+콜라)': 3000, '닭다리 한조각': 3200, '미니치킨박스': 7500, '미니새우박스': 6000,
+}
+PRICES['더큰도시락'] = [(name, price, DOSIRAK) for name, price in DOSIRAK_MENUS.items()]
+# 메뉴 캡처를 받은 곳. CSV 없이 실행하면 이 식당만 만든다.
+CAPTURED = (*GUSIA_MENUS, '더큰도시락')
 
 
 def menus_for(restaurant_id, name):
@@ -179,27 +199,27 @@ def off_campus(folder):
 
 
 def main():
-    # CSV 폴더가 없으면 구시아 푸드코트만, 있으면 교내와 교외 전체를 만든다.
+    # CSV 폴더가 없으면 메뉴 캡처를 받은 식당만, 있으면 교내와 교외 전체를 만든다.
     everything = len(sys.argv) > 1
     outside, as_of = off_campus(Path(sys.argv[1])) if everything else ([], None)
     inside = [
         entry(rid, name, kind, 'inside', BUILDINGS[building], category, f'서울여자대학교 {building} {floor}',
               f'2026학년도 2학기 학교 안내: {hours}. 방학 중 운영시간은 확인하지 못했어요.', menus_for(rid, name))
         for rid, name, kind, category, building, floor, hours in CAMPUS
-        if everything or '구시아 푸드코트' in name
+        if everything or name.startswith(CAPTURED)
     ]
-    source = f'서울여자대학교 {SCHOOL_NOTICE}, 네이버 지도 메뉴(2026.12)'
+    source = f'서울여자대학교 {SCHOOL_NOTICE}, 네이버 지도 메뉴(구시아 2026.12, 더큰도시락 2026.03)'
     if everything:
         source += f', 서울 열린데이터광장 노원구 인허가 정보({as_of} 기준)'
         notice = (
             f'교내는 학교 공지(2026.08.31), 교외는 {as_of.replace("-", ".")} 기준 인허가 자료에 영업 중으로 등록된 곳이에요. '
             '폐업 신고가 늦어 이미 문을 닫은 곳이 있을 수 있어요. '
-            '메뉴와 가격은 학생누리관 구시아 푸드코트(네이버 지도 메뉴, 2026.12)와 본사 발표를 확인한 일부 프랜차이즈만 있고, '
+            '메뉴와 가격은 학생누리관 구시아 푸드코트(네이버 지도 메뉴, 2026.12), 더큰도시락(네이버 지도 메뉴, 2026.03)과 본사 발표를 확인한 일부 프랜차이즈만 있고, '
         )
     else:
         notice = (
-            '지금은 서울여자대학교 학생누리관의 구시아 푸드코트 4개 코너만 보여줘요. '
-            '메뉴와 가격은 2026년 12월 네이버 지도 메뉴를 옮긴 것이라 매장과 다를 수 있어요. '
+            '지금은 서울여자대학교 학생누리관의 구시아 푸드코트 4개 코너와 더큰도시락만 보여줘요. '
+            '메뉴와 가격은 네이버 지도 메뉴(구시아는 2026년 12월 확인, 더큰도시락은 2026년 3월 2일 업데이트)를 옮긴 것이라 매장과 다를 수 있어요. '
         )
     catalog = {
         'meta': {
@@ -210,6 +230,7 @@ def main():
             'sources': [
                 {'name': f'서울여자대학교 {SCHOOL_NOTICE}', 'url': 'https://www.swu.ac.kr/bbs/swu/68/138239/artclView.do'},
                 {'name': '구시아 푸드코트 메뉴: 네이버 지도(2026.12)', 'url': GUSIA[1]},
+                {'name': '더큰도시락 메뉴: 네이버 지도(2026.03.02 업데이트)', 'url': DOSIRAK[1]},
                 *({'name': name, 'url': f'https://data.seoul.go.kr/dataList/{key}/S/1/datasetView.do'}
                   for key, name in DATASETS.items() if everything),
                 {'name': '교내 건물 위치: OpenStreetMap 기여자', 'url': 'https://www.openstreetmap.org/copyright'},
