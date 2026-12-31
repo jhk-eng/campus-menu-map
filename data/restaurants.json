@@ -837,27 +837,6 @@
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
-        {
-          "id": "swu-bibigogo-m12",
-          "name": "콜라",
-          "price": 2000,
-          "priceNote": "네이버 지도 메뉴 2026.12",
-          "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
-        },
-        {
-          "id": "swu-bibigogo-m13",
-          "name": "환타",
-          "price": 2000,
-          "priceNote": "네이버 지도 메뉴 2026.12",
-          "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
-        },
-        {
-          "id": "swu-bibigogo-m14",
-          "name": "스프라이트",
-          "price": 2000,
-          "priceNote": "네이버 지도 메뉴 2026.12",
-          "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
-        }
       ]
     },
     {
