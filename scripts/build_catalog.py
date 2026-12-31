@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """공개 자료로 data/restaurants.json을 다시 만든다. (필요: pip install pyproj)
 
-사용법: python3 scripts/build_catalog.py               메뉴 캡처를 받은 식당만 (지금 쓰는 데이터)
+사용법: python3 scripts/build_catalog.py               메뉴 자료를 받은 식당만 (지금 쓰는 데이터)
         python3 scripts/build_catalog.py <CSV 폴더>    교내와 교외 1km 전체
 CSV는 서울 열린데이터광장에서 받은 OA-18662(일반음식점), OA-18687(휴게음식점),
 OA-18412(제과점영업) 노원구 파일이며 이름을 <데이터셋 번호>.csv로 둔다.
@@ -146,14 +146,39 @@ DOSIRAK_MENUS = {
     '세트메뉴(소떡소떡+케이준+콜라)': 3000, '닭다리 한조각': 3200, '미니치킨박스': 7500, '미니새우박스': 6000,
 }
 PRICES['더큰도시락'] = [(name, price, DOSIRAK) for name, price in DOSIRAK_MENUS.items()]
-# 메뉴 캡처를 받은 곳. CSV 없이 실행하면 이 식당만 만든다.
-CAPTURED = (*GUSIA_MENUS, '더큰도시락')
+
+# 오니기리와이규동 매장 키오스크 사진(팀 제공)을 보고 옮긴 가격. 웹 출처가 없어 링크는 비운다.
+KIOSK = ('매장 키오스크 2026.12', None)
+KIOSK_SOLD_OUT = ('매장 키오스크 2026.12, 촬영 때 품절', None)
+ONIGIRI_BOWLS = {
+    '규동': 5900, '계란규동': 6300, '보쌈 규동': 7000, '갈릭규동': 7000, '트리플치즈규동': 7500, '규카레동': 7500,
+    '화끈규동(매운맛)': 7000, '화끈부타동(매운맛)': 7500, '부타마요동(매운맛)': 7500, '불닭마요동(매운맛)': 6500,
+    '치킨마요동': 6300, '스팸마요동': 6500, '불스팸마요동': 6500, '오징어덮밥': 7500, '차슈데리동': 7300,
+    '치킨데리동': 7300, '해물돈부리': 7500, '차돌박이짬뽕밥': 7000, '얼큰해물짬뽕밥': 7000, '육개장': 8000, '소불고기덮밥': 8000,
+}
+ONIGIRI_SETS = {
+    '규동': 7700, '계란규동': 8100, '보쌈 규동': 8800, '갈릭규동': 8800, '트리플치즈규동': 9300, '규카레동': 9300,
+    '화끈규동(매운맛)': 8800, '화끈부타동(매운맛)': 9300, '부타마요동(매운맛)': 9300, '불닭마요동(매운맛)': 8300,
+    '치킨마요동': 8100, '스팸마요동': 8300, '불스팸마요동': 8300, '오징어덮밥': 9300, '차슈데리동': 9100,
+    '치킨데리동': 9100, '해물돈부리': 9300, '차돌박이짬뽕밥': 8800, '얼큰해물짬뽕밥': 8800, '육개장': 9800, '소불고기덮밥': 9800,
+}
+ONIGIRI_NOODLES = {
+    '사누끼우동': 4000, '꼬치어묵우동': 5400, '해물야끼우동': 6900, '치즈야끼우동': 7200, '얼큰해물짬뽕': 7000,
+    '차돌박이짬뽕': 7000, '육개장우동': 8000, '냉모밀': 6000, '냉우동': 6000,
+}
+SOLD_OUT = {'보쌈 규동', '보쌈 규동 + 반우동', '냉모밀', '냉우동'}
+PRICES['오니기리와이규동'] = [
+    (name, price, KIOSK_SOLD_OUT if name in SOLD_OUT else KIOSK)
+    for name, price in {**ONIGIRI_BOWLS, **{f'{name} + 반우동': price for name, price in ONIGIRI_SETS.items()}, **ONIGIRI_NOODLES}.items()
+]
+# 메뉴 캡처나 사진을 받은 곳. CSV 없이 실행하면 이 식당만 만든다.
+CAPTURED = (*GUSIA_MENUS, '더큰도시락', '오니기리와이규동')
 
 
 def menus_for(restaurant_id, name):
     items = next((v for brand, v in PRICES.items() if name.startswith(brand)), [])
     return [
-        {'id': f'{restaurant_id}-m{i}', 'name': menu, 'price': price, 'priceNote': note, 'sourceUrl': url}
+        {'id': f'{restaurant_id}-m{i}', 'name': menu, 'price': price, 'priceNote': note, **({'sourceUrl': url} if url else {})}
         for i, (menu, price, (note, url)) in enumerate(items, 1)
     ]
 
@@ -199,7 +224,7 @@ def off_campus(folder):
 
 
 def main():
-    # CSV 폴더가 없으면 메뉴 캡처를 받은 식당만, 있으면 교내와 교외 전체를 만든다.
+    # CSV 폴더가 없으면 메뉴 자료를 받은 식당만, 있으면 교내와 교외 전체를 만든다.
     everything = len(sys.argv) > 1
     outside, as_of = off_campus(Path(sys.argv[1])) if everything else ([], None)
     inside = [
@@ -208,18 +233,18 @@ def main():
         for rid, name, kind, category, building, floor, hours in CAMPUS
         if everything or name.startswith(CAPTURED)
     ]
-    source = f'서울여자대학교 {SCHOOL_NOTICE}, 네이버 지도 메뉴(구시아 2026.12, 더큰도시락 2026.03)'
+    source = f'서울여자대학교 {SCHOOL_NOTICE}, 네이버 지도 메뉴(구시아 2026.12, 더큰도시락 2026.03), 오니기리와이규동 매장 키오스크(2026.12)'
     if everything:
         source += f', 서울 열린데이터광장 노원구 인허가 정보({as_of} 기준)'
         notice = (
             f'교내는 학교 공지(2026.08.31), 교외는 {as_of.replace("-", ".")} 기준 인허가 자료에 영업 중으로 등록된 곳이에요. '
             '폐업 신고가 늦어 이미 문을 닫은 곳이 있을 수 있어요. '
-            '메뉴와 가격은 학생누리관 구시아 푸드코트(네이버 지도 메뉴, 2026.12), 더큰도시락(네이버 지도 메뉴, 2026.03)과 본사 발표를 확인한 일부 프랜차이즈만 있고, '
+            '메뉴와 가격은 학생누리관 구시아 푸드코트(네이버 지도 메뉴, 2026.12), 더큰도시락(네이버 지도 메뉴, 2026.03), 오니기리와이규동(매장 키오스크, 2026.12)과 본사 발표를 확인한 일부 프랜차이즈만 있고, '
         )
     else:
         notice = (
-            '지금은 서울여자대학교 학생누리관의 구시아 푸드코트 4개 코너와 더큰도시락만 보여줘요. '
-            '메뉴와 가격은 네이버 지도 메뉴(구시아는 2026년 12월 확인, 더큰도시락은 2026년 3월 2일 업데이트)를 옮긴 것이라 매장과 다를 수 있어요. '
+            '지금은 서울여자대학교 학생누리관의 구시아 푸드코트 4개 코너와 더큰도시락, 50주년기념관의 오니기리와이규동만 보여줘요. '
+            '오니기리와이규동의 메뉴와 가격은 2026년 12월에 받은 매장 키오스크 사진을, 나머지는 네이버 지도 메뉴(구시아는 2026년 12월 확인, 더큰도시락은 2026년 3월 2일 업데이트)를 옮겼어요. 지금 매장과 다를 수 있어요. '
         )
     catalog = {
         'meta': {

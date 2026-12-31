@@ -145,8 +145,8 @@ describe('실제 데이터', () => {
     const far = outside.filter((r) => !r.location || straightDistanceM(real.campus.center, r.location) > 1000);
     expect(far).toEqual([]);
   });
-  it('가격에는 근거와 출처가 있다', () => {
-    expect(real.restaurants.flatMap((r) => r.menus).filter((m) => !m.priceNote || !m.sourceUrl)).toEqual([]);
+  it('가격에는 근거가 있고, 매장에서 확인한 값이 아니면 출처 링크도 있다', () => {
+    expect(real.restaurants.flatMap((r) => r.menus).filter((m) => !m.priceNote || (!m.sourceUrl && !m.priceNote.startsWith('매장 ')))).toEqual([]);
   });
   it('좌표가 같은 식당은 지도 표식 하나로 묶고 빠뜨리지 않는다', () => {
     const places = groupByLocation(real.restaurants);

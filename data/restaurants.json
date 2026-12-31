@@ -1,9 +1,9 @@
 {
   "meta": {
     "isDemo": false,
-    "source": "서울여자대학교 2026학년도 2학기 교내복지시설 안내(2026.08.31), 네이버 지도 메뉴(구시아 2026.12, 더큰도시락 2026.03)",
-    "updatedAt": "2026-12-30",
-    "notice": "지금은 서울여자대학교 학생누리관의 구시아 푸드코트 4개 코너와 더큰도시락만 보여줘요. 메뉴와 가격은 네이버 지도 메뉴(구시아는 2026년 12월 확인, 더큰도시락은 2026년 3월 2일 업데이트)를 옮긴 것이라 매장과 다를 수 있어요. 별점과 현재 영업시간은 믿을 만한 공개 자료가 없어 비워 두었어요.",
+    "source": "서울여자대학교 2026학년도 2학기 교내복지시설 안내(2026.08.31), 네이버 지도 메뉴(구시아 2026.12, 더큰도시락 2026.03), 오니기리와이규동 매장 키오스크(2026.12)",
+    "updatedAt": "2026-12-31",
+    "notice": "지금은 서울여자대학교 학생누리관의 구시아 푸드코트 4개 코너와 더큰도시락, 50주년기념관의 오니기리와이규동만 보여줘요. 오니기리와이규동의 메뉴와 가격은 2026년 12월에 받은 매장 키오스크 사진을, 나머지는 네이버 지도 메뉴(구시아는 2026년 12월 확인, 더큰도시락은 2026년 3월 2일 업데이트)를 옮겼어요. 지금 매장과 다를 수 있어요. 별점과 현재 영업시간은 믿을 만한 공개 자료가 없어 비워 두었어요.",
     "sources": [
       {
         "name": "서울여자대학교 2026학년도 2학기 교내복지시설 안내(2026.08.31)",
@@ -31,6 +31,329 @@
     }
   },
   "restaurants": [
+    {
+      "id": "swu-onigiri",
+      "name": "오니기리와이규동",
+      "type": "restaurant",
+      "area": "inside",
+      "rating": null,
+      "location": {
+        "lat": 37.626205,
+        "lng": 127.093095
+      },
+      "hours": null,
+      "category": "일식",
+      "address": "서울여자대학교 50주년기념관 1층",
+      "hoursNote": "2026학년도 2학기 학교 안내: 10:30~18:00. 방학 중 운영시간은 확인하지 못했어요.",
+      "menus": [
+        {
+          "id": "swu-onigiri-m1",
+          "name": "규동",
+          "price": 5900,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m2",
+          "name": "계란규동",
+          "price": 6300,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m3",
+          "name": "보쌈 규동",
+          "price": 7000,
+          "priceNote": "매장 키오스크 2026.12, 촬영 때 품절"
+        },
+        {
+          "id": "swu-onigiri-m4",
+          "name": "갈릭규동",
+          "price": 7000,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m5",
+          "name": "트리플치즈규동",
+          "price": 7500,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m6",
+          "name": "규카레동",
+          "price": 7500,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m7",
+          "name": "화끈규동(매운맛)",
+          "price": 7000,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m8",
+          "name": "화끈부타동(매운맛)",
+          "price": 7500,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m9",
+          "name": "부타마요동(매운맛)",
+          "price": 7500,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m10",
+          "name": "불닭마요동(매운맛)",
+          "price": 6500,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m11",
+          "name": "치킨마요동",
+          "price": 6300,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m12",
+          "name": "스팸마요동",
+          "price": 6500,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m13",
+          "name": "불스팸마요동",
+          "price": 6500,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m14",
+          "name": "오징어덮밥",
+          "price": 7500,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m15",
+          "name": "차슈데리동",
+          "price": 7300,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m16",
+          "name": "치킨데리동",
+          "price": 7300,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m17",
+          "name": "해물돈부리",
+          "price": 7500,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m18",
+          "name": "차돌박이짬뽕밥",
+          "price": 7000,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m19",
+          "name": "얼큰해물짬뽕밥",
+          "price": 7000,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m20",
+          "name": "육개장",
+          "price": 8000,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m21",
+          "name": "소불고기덮밥",
+          "price": 8000,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m22",
+          "name": "규동 + 반우동",
+          "price": 7700,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m23",
+          "name": "계란규동 + 반우동",
+          "price": 8100,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m24",
+          "name": "보쌈 규동 + 반우동",
+          "price": 8800,
+          "priceNote": "매장 키오스크 2026.12, 촬영 때 품절"
+        },
+        {
+          "id": "swu-onigiri-m25",
+          "name": "갈릭규동 + 반우동",
+          "price": 8800,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m26",
+          "name": "트리플치즈규동 + 반우동",
+          "price": 9300,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m27",
+          "name": "규카레동 + 반우동",
+          "price": 9300,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m28",
+          "name": "화끈규동(매운맛) + 반우동",
+          "price": 8800,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m29",
+          "name": "화끈부타동(매운맛) + 반우동",
+          "price": 9300,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m30",
+          "name": "부타마요동(매운맛) + 반우동",
+          "price": 9300,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m31",
+          "name": "불닭마요동(매운맛) + 반우동",
+          "price": 8300,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m32",
+          "name": "치킨마요동 + 반우동",
+          "price": 8100,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m33",
+          "name": "스팸마요동 + 반우동",
+          "price": 8300,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m34",
+          "name": "불스팸마요동 + 반우동",
+          "price": 8300,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m35",
+          "name": "오징어덮밥 + 반우동",
+          "price": 9300,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m36",
+          "name": "차슈데리동 + 반우동",
+          "price": 9100,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m37",
+          "name": "치킨데리동 + 반우동",
+          "price": 9100,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m38",
+          "name": "해물돈부리 + 반우동",
+          "price": 9300,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m39",
+          "name": "차돌박이짬뽕밥 + 반우동",
+          "price": 8800,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m40",
+          "name": "얼큰해물짬뽕밥 + 반우동",
+          "price": 8800,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m41",
+          "name": "육개장 + 반우동",
+          "price": 9800,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m42",
+          "name": "소불고기덮밥 + 반우동",
+          "price": 9800,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m43",
+          "name": "사누끼우동",
+          "price": 4000,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m44",
+          "name": "꼬치어묵우동",
+          "price": 5400,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m45",
+          "name": "해물야끼우동",
+          "price": 6900,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m46",
+          "name": "치즈야끼우동",
+          "price": 7200,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m47",
+          "name": "얼큰해물짬뽕",
+          "price": 7000,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m48",
+          "name": "차돌박이짬뽕",
+          "price": 7000,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m49",
+          "name": "육개장우동",
+          "price": 8000,
+          "priceNote": "매장 키오스크 2026.12"
+        },
+        {
+          "id": "swu-onigiri-m50",
+          "name": "냉모밀",
+          "price": 6000,
+          "priceNote": "매장 키오스크 2026.12, 촬영 때 품절"
+        },
+        {
+          "id": "swu-onigiri-m51",
+          "name": "냉우동",
+          "price": 6000,
+          "priceNote": "매장 키오스크 2026.12, 촬영 때 품절"
+        }
+      ]
+    },
     {
       "id": "swu-poini",
       "name": "포아이니 (구시아 푸드코트)",
