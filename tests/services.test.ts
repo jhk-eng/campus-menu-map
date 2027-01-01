@@ -87,6 +87,17 @@ describe('필터와 정렬', () => {
     const result = run({ types: ['cafe'], areas: ['inside'], maxPrice: 3000 });
     expect(result.map((i) => i.menu?.name).sort()).toEqual(['소금빵', '아메리카노', '카페라떼', '호두과자'].sort());
   });
+  it('검색어가 들어간 메뉴를 띄어쓰기와 대소문자에 상관없이 모두 찾는다', () => {
+    const names = (keyword: string) => run({ keyword }).map((i) => i.menu?.name);
+    expect(names('라떼')).toEqual(['카페라떼', '바닐라라떼']);
+    expect(names(' 돈가스정식 ')).toEqual(['돈가스 정식']);
+    expect(names('돈 가 스')).toEqual(['돈가스 정식']);
+    expect(names('없는메뉴')).toEqual([]);
+    expect(names('   ')).toHaveLength(items.length);
+    expect(run({ keyword: '라떼', areas: ['inside'] }).map((i) => i.menu?.name)).toEqual(['카페라떼']);
+    const named = toMenuItems([{ ...catalog.restaurants[0], menus: [{ id: 'a', name: 'SO~HOT 함바그', price: 1000 }] }], null);
+    expect(queryMenus(named, { ...EMPTY_QUERY, keyword: 'so~hot함' })).toHaveLength(1);
+  });
   it('같은 묶음의 두 값을 모두 고르면 전체와 같다', () => {
     expect(run({ types: ['cafe', 'restaurant'], areas: ['inside', 'outside'] })).toHaveLength(items.length);
   });
@@ -122,6 +133,9 @@ describe('메뉴 정보가 없는 식당', () => {
 
   it('식당 한 줄로 목록에 남는다', () => {
     expect(run({}).filter((i) => i.restaurant.id === first.id)).toMatchObject([{ menu: null }]);
+  });
+  it('메뉴를 검색하면 빠진다', () => {
+    expect(run({ keyword: '라떼' }).some((i) => i.menu === null)).toBe(false);
   });
   it('가격순에서는 맨 뒤로, 최대 가격을 정하면 빠진다', () => {
     expect(run({ sorts: ['price'] }).at(-1)?.menu).toBeNull();

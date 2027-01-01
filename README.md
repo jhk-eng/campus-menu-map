@@ -43,6 +43,7 @@ npm run dev
 
 - **메뉴 카드**: 메뉴명, 가격, 식당, 유형, 별점, 캠퍼스 안팎, 직선거리, 영업 상태, 길찾기 버튼. 왼쪽에 메뉴명·가격·별점·운영정보를, 오른쪽 지도 버튼 위에 식당과 거리를 작게 둡니다. 메뉴를 모르는 식당은 목록 아래 "메뉴를 아직 모르는 식당"에 접어 두고 네이버 지도 검색 링크를 붙입니다.
 - **지도**: 같은 건물의 가게는 숫자가 적힌 표식 하나로 묶고, 누르면 목록이 나옵니다.
+- **메뉴 검색**: 메뉴명에 검색어가 들어 있으면 모두 보여줍니다. 띄어쓰기와 영문 대소문자는 무시하고, 필터·정렬과 함께 쓸 수 있습니다. 식당 이름은 검색하지 않습니다.
 - **필터**: 유형과 캠퍼스 안팎은 여러 개를 함께 고를 수 있습니다. 같은 묶음 안에서는 "또는", 묶음끼리는 "그리고"로 적용합니다. 아무것도 고르지 않으면 전체입니다.
 - **최대 가격**: 상세 설정에서 1,000원 단위로 정하고, 그 금액 이하만 보여줍니다. 가격을 모르는 곳은 빠집니다. 1,000원 단위가 아니면 적용하지 않고 이유를 알립니다.
 - **정렬**: 가격 저렴순, 가까운 순, 별점순을 누른 순서가 우선순위입니다. 버튼의 번호와 문장으로 표시하고, 앞 기준 값이 같을 때만 다음 기준으로 비교합니다. 가격, 별점, 거리가 없는 항목은 뒤로 갑니다. 지금은 별점 데이터가 없어 별점순이 꺼져 있습니다.
@@ -129,14 +130,14 @@ pip install pyproj && python3 scripts/build_catalog.py <CSV 폴더>
 | `src/services/RestaurantService.ts` | 메뉴 데이터 로딩 |
 | `src/services/DistanceService.ts` | 직선거리 계산 |
 | `src/services/OpeningHoursService.ts` | 영업 여부와 남은 시간 |
-| `src/services/MenuQueryService.ts` | 필터와 정렬 |
+| `src/services/MenuQueryService.ts` | 검색, 필터와 정렬 |
 | `src/services/DirectionsService.ts` | 네이버 지도 길찾기 링크 |
 | `src/services/NaverMapLoader.ts` | 지도 SDK 로드와 인증 실패 감지 |
 | `src/services/InquiryService.ts`, `AdminService.ts` | 문의 전송 / 관리자 API 호출 |
 | `src/hooks/useLocation.ts`, `useNow.ts` | 위치 상태 / 15초마다 갱신되는 현재 시각 |
 | `src/pages/HomePage.tsx`, `MyPage.tsx`, `AdminPage.tsx` | 메뉴 찾기 / 나의 페이지 / 관리자 |
 | `src/components/LocationBar.tsx` | 위치 상태 안내 |
-| `src/components/FilterPanel.tsx`, `MenuCard.tsx` | 필터·정렬·최대 가격 / 메뉴 카드 |
+| `src/components/FilterPanel.tsx`, `MenuCard.tsx` | 검색·필터·정렬·최대 가격 / 메뉴 카드 |
 | `src/components/NaverMap.tsx`, `OsmMap.tsx`, `mapPlaces.ts` | 네이버 지도 / 키가 없을 때의 OpenStreetMap 지도 / 같은 건물 묶기 |
 | `src/components/DataNotice.tsx` | 데이터 출처와 한계 안내 |
 | `src/components/DirectionsDialog.tsx`, `InquiryForm.tsx` | 모바일 길찾기 안내 / 문의 폼 |

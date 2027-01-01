@@ -11,6 +11,8 @@ export const SORT_LABELS: Record<SortKey, string> = {
 export const PRICE_STEP = 1000;
 
 export interface MenuQuery {
+  /** 메뉴명에 들어 있는 글자. 띄어쓰기는 무시하고, 비어 있으면 전체 */
+  keyword: string;
   /** 비어 있으면 전체 */
   types: RestaurantType[];
   /** 비어 있으면 전체 */
@@ -20,7 +22,7 @@ export interface MenuQuery {
   sorts: SortKey[];
 }
 
-export const EMPTY_QUERY: MenuQuery = { types: [], areas: [], maxPrice: null, sorts: [] };
+export const EMPTY_QUERY: MenuQuery = { keyword: '', types: [], areas: [], maxPrice: null, sorts: [] };
 
 export interface MenuItem {
   /** 확인한 메뉴가 없는 식당은 null */
@@ -32,6 +34,9 @@ export interface MenuItem {
 
 export const isValidMaxPrice = (value: number) =>
   Number.isInteger(value) && value >= PRICE_STEP && value % PRICE_STEP === 0;
+
+/** 띄어쓰기와 영문 대소문자를 구분하지 않고 비교하기 위한 형태 */
+export const normalizeKeyword = (text: string) => text.normalize('NFC').replace(/\s+/g, '').toLowerCase();
 
 export function toMenuItems(restaurants: Restaurant[], origin: Coordinates | null): MenuItem[] {
   return restaurants.flatMap((restaurant) => {
@@ -55,9 +60,11 @@ const COMPARATORS: Record<SortKey, (a: MenuItem, b: MenuItem) => number> = {
 };
 
 export function queryMenus(items: MenuItem[], query: MenuQuery): MenuItem[] {
+  const keyword = normalizeKeyword(query.keyword);
   return items
     .filter(
       ({ menu, restaurant }) =>
+        (keyword === '' || (menu !== null && normalizeKeyword(menu.name).includes(keyword))) &&
         (query.types.length === 0 || query.types.includes(restaurant.type)) &&
         (query.areas.length === 0 || query.areas.includes(restaurant.area)) &&
         (query.maxPrice === null || (menu !== null && menu.price <= query.maxPrice)),

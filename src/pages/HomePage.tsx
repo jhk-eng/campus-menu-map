@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { DirectionsDialog, type DirectionsTarget } from '../components/DirectionsDialog';
 import { FilterPanel } from '../components/FilterPanel';
 import { LocationBar } from '../components/LocationBar';
@@ -24,6 +24,8 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
   const [unknownOpen, setUnknownOpen] = useState(false);
   // 같은 식당을 다시 눌러도 이동하도록 매번 새 객체를 넣는다.
   const [scrollTarget, setScrollTarget] = useState<{ id: string } | null>(null);
+  const resultsRef = useRef<HTMLElement>(null);
+  const keyword = query.keyword.trim();
   const now = useNow();
 
   const current = location.status === 'granted' ? location.coords : null;
@@ -81,7 +83,13 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
           onRequest={request}
           onUseDefault={() => setUseDefault(true)}
         />
-        <FilterPanel query={query} onChange={setQuery} canSortByDistance={origin !== null} canSortByRating={hasRatings} />
+        <FilterPanel
+          query={query}
+          onChange={setQuery}
+          onSearchSubmit={() => resultsRef.current?.scrollIntoView({ block: 'start' })}
+          canSortByDistance={origin !== null}
+          canSortByRating={hasRatings}
+        />
       </div>
 
       <section className="home-map" aria-label="식당 위치">
@@ -100,13 +108,17 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
         )}
       </section>
 
-      <section className="home-results" aria-label="메뉴 목록">
-        <p className="result-count" role="status">메뉴 {menus.length}개</p>
+      <section className="home-results" ref={resultsRef} aria-label="메뉴 목록">
+        <p className="result-count" role="status">{keyword && `‘${keyword}’ 검색 결과: `}메뉴 {menus.length}개</p>
         {results.length === 0 && (
           <div className="notice">
-            <p>조건에 맞는 메뉴가 없어요. 최대 가격을 올리거나 필터를 줄여보세요.</p>
+            <p>
+              {keyword
+                ? `메뉴 이름에서 ‘${keyword}’ 검색 결과가 없어요. 더 짧은 단어로 찾거나 필터를 줄여보세요.`
+                : '조건에 맞는 메뉴가 없어요. 최대 가격을 올리거나 필터를 줄여보세요.'}
+            </p>
             <button className="button" onClick={() => setQuery({ ...EMPTY_QUERY, sorts: query.sorts })}>
-              필터 모두 해제
+              {keyword ? '검색어와 필터 지우기' : '필터 모두 해제'}
             </button>
           </div>
         )}

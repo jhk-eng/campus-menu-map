@@ -122,6 +122,29 @@ try {
       assert.equal(list.length, 5);
       assert.ok(list.every((c) => c.facts.includes('카페') && c.facts.includes('캠퍼스 밖')));
     }),
+    check('메뉴 검색: 띄어쓰기를 무시하고 단어가 들어간 메뉴를 모두 보여준다', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }, async (page) => {
+      await page.goto(app);
+      const names = () => page.locator('.menu-card h2').allInnerTexts();
+      const input = page.getByLabel('메뉴 검색');
+      await input.fill('라떼');
+      assert.deepEqual(await names(), ['카페라떼', '바닐라라떼']);
+      await page.getByText('‘라떼’ 검색 결과: 메뉴 2개').waitFor();
+      await input.fill('돈 가스정식');
+      assert.deepEqual(await names(), ['돈가스 정식']);
+      await input.press('Enter');
+      const box = await page.locator('.menu-card').first().boundingBox();
+      assert.ok(box.y >= 0 && box.y + box.height <= 844, '검색 결과가 화면 안에 보여야 함');
+      assert.ok(!(await input.evaluate((e) => e === document.activeElement)));
+      await input.fill('없는메뉴');
+      assert.equal((await names()).length, 0);
+      await noOverflow(page);
+      await page.getByRole('button', { name: '검색어와 필터 지우기' }).click();
+      assert.equal(await input.inputValue(), '');
+      assert.equal((await names()).length, 23);
+      await input.fill('라떼');
+      await page.evaluate(() => scrollTo(0, 0));
+      await page.screenshot({ path: `${out}/search.png` });
+    }),
     check('3. 최대 가격은 1,000원 단위이고 그 이하만 보인다', {}, async (page) => {
       await page.goto(app);
       await page.getByText('상세 설정').click();

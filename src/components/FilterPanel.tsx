@@ -10,6 +10,7 @@ import {
 interface Props {
   query: MenuQuery;
   onChange: (query: MenuQuery) => void;
+  onSearchSubmit: () => void;
   canSortByDistance: boolean;
   canSortByRating: boolean;
 }
@@ -30,13 +31,35 @@ function Chip({ pressed, disabled, onClick, children }: {
   );
 }
 
-export function FilterPanel({ query, onChange, canSortByDistance, canSortByRating }: Props) {
-  const { types, areas, sorts, maxPrice } = query;
+export function FilterPanel({ query, onChange, onSearchSubmit, canSortByDistance, canSortByRating }: Props) {
+  const { keyword, types, areas, sorts, maxPrice } = query;
   const isBlocked = (key: SortKey) => (key === 'distance' && !canSortByDistance) || (key === 'rating' && !canSortByRating);
   const activeSorts = sorts.filter((key) => !isBlocked(key));
 
   return (
     <div className="filters">
+      <form
+        role="search"
+        onSubmit={(event) => {
+          // 결과는 입력하는 동안 이미 바뀐다. 검색 키를 누르면 휴대폰 자판을 닫고 결과로 이동한다.
+          event.preventDefault();
+          (document.activeElement as HTMLElement | null)?.blur();
+          onSearchSubmit();
+        }}
+      >
+        <label htmlFor="menu-search">메뉴 검색</label>
+        <input
+          id="menu-search"
+          type="search"
+          enterKeyHint="search"
+          autoComplete="off"
+          maxLength={60}
+          placeholder="예: 쌀국수, 돈카츠"
+          value={keyword}
+          onChange={(event) => onChange({ ...query, keyword: event.target.value })}
+        />
+      </form>
+
       <fieldset>
         <legend>필터</legend>
         <div className="chips">
