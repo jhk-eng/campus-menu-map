@@ -5,10 +5,8 @@ import { LocationBar } from '../components/LocationBar';
 import { MenuCard, PlaceRow } from '../components/MenuCard';
 import { DataNotice } from '../components/DataNotice';
 import { NaverMap } from '../components/NaverMap';
-import { PlaceDistance } from '../components/PlaceDistance';
 import { useLocation } from '../hooks/useLocation';
 import { useNow } from '../hooks/useNow';
-import { useSavedPlace } from '../hooks/useSavedPlace';
 import { EMPTY_QUERY, queryMenus, toMenuItems, type MenuItem, type MenuQuery } from '../services/MenuQueryService';
 import { getOpeningStatus } from '../services/OpeningHoursService';
 import type { Catalog } from '../types/Restaurant';
@@ -17,8 +15,7 @@ export type OriginKind = 'current' | 'default';
 
 export function HomePage({ catalog }: { catalog: Catalog }) {
   const { campus, restaurants, meta } = catalog;
-  const [placeId, setPlaceId] = useSavedPlace(restaurants.map((r) => r.id));
-  const { state: location, request } = useLocation(placeId !== '');
+  const { state: location, request } = useLocation();
   const [useDefault, setUseDefault] = useState(false);
   const [query, setQuery] = useState<MenuQuery>(EMPTY_QUERY);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -72,6 +69,8 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
     status: statuses.get(item.restaurant.id)!,
     originKind,
     currentLocation: current,
+    locating: location.status === 'requesting',
+    onRequestLocation: request,
     selected: item.restaurant.id === selectedId,
     onSelect: () => setSelectedId(item.restaurant.id),
     onOpenApp: setDirections,
@@ -89,7 +88,6 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
           onRequest={request}
           onUseDefault={() => setUseDefault(true)}
         />
-        <PlaceDistance restaurants={restaurants} selectedId={placeId} onSelect={setPlaceId} location={location} onRequest={request} />
         <FilterPanel
           query={query}
           onChange={setQuery}

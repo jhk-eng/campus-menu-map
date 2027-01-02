@@ -15,7 +15,9 @@ export function LocationBar({ state, originKind, campusName, onRequest, onUseDef
   return (
     <div className="location-bar" data-status={state.status}>
       <div role="status">
-        {originKind === 'current' && <p>현재 위치 기준 직선거리로 표시하고 있어요.</p>}
+        {state.status === 'granted' && (
+          <p>현재 위치 기준 직선거리로 표시하고 있어요. 이동하면 자동으로 바뀌어요. <span className="hint">위치 오차 약 {Math.ceil(state.accuracyM).toLocaleString()}m</span></p>
+        )}
         {requesting && <p>현재 위치를 확인하고 있어요. 브라우저의 위치 권한 요청을 확인해주세요.</p>}
         {state.status === 'failed' && (
           <p>

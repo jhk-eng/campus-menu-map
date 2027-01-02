@@ -12,13 +12,16 @@ interface Props {
   originKind: OriginKind | null;
   /** 실제 현재 위치. 기본 위치는 길찾기 출발지로 넘기지 않는다. */
   currentLocation: Coordinates | null;
+  /** 현재 위치를 확인하는 중 */
+  locating: boolean;
+  onRequestLocation: () => void;
   selected: boolean;
   onSelect: () => void;
   onOpenApp: (target: DirectionsTarget) => void;
 }
 
 /** 메뉴가 중심인 카드. 식당 이름과 거리는 오른쪽 지도 버튼 위에 작게 둔다. */
-export function MenuCard({ item, status, originKind, currentLocation, selected, onSelect, onOpenApp }: Props) {
+export function MenuCard({ item, status, originKind, currentLocation, locating, onRequestLocation, selected, onSelect, onOpenApp }: Props) {
   const { menu, restaurant } = item;
   if (!menu) return null;
   const { label, detail } = describeOpeningStatus(status);
@@ -49,7 +52,7 @@ export function MenuCard({ item, status, originKind, currentLocation, selected, 
         <p className="menu-place">
           <button className="link" onClick={onSelect} aria-label={`${restaurant.name} 지도에서 표시`}>{restaurant.name}</button>
         </p>
-        <Distance item={item} originKind={originKind} />
+        <Distance item={item} originKind={originKind} locating={locating} onRequestLocation={onRequestLocation} />
         <DirectionsButton item={item} currentLocation={currentLocation} onOpenApp={onOpenApp} />
       </div>
     </li>
@@ -57,7 +60,7 @@ export function MenuCard({ item, status, originKind, currentLocation, selected, 
 }
 
 /** 확인한 메뉴가 없는 식당 한 줄 */
-export function PlaceRow({ item, status, originKind, currentLocation, selected, onSelect, onOpenApp }: Props) {
+export function PlaceRow({ item, status, originKind, currentLocation, locating, onRequestLocation, selected, onSelect, onOpenApp }: Props) {
   const { restaurant } = item;
   const { label, detail } = describeOpeningStatus(status);
   return (
@@ -75,7 +78,7 @@ export function PlaceRow({ item, status, originKind, currentLocation, selected, 
         </p>
       </div>
       <div className="menu-side">
-        <Distance item={item} originKind={originKind} />
+        <Distance item={item} originKind={originKind} locating={locating} onRequestLocation={onRequestLocation} />
         <DirectionsButton item={item} currentLocation={currentLocation} onOpenApp={onOpenApp} />
       </div>
     </li>
@@ -91,15 +94,21 @@ function Facts({ restaurant }: Pick<MenuItem, 'restaurant'>) {
   );
 }
 
-function Distance({ item: { restaurant, distanceM }, originKind }: Pick<Props, 'item' | 'originKind'>) {
+function Distance({ item: { restaurant, distanceM }, originKind, locating, onRequestLocation }: Pick<Props, 'item' | 'originKind' | 'locating' | 'onRequestLocation'>) {
+  if (!restaurant.location) return <p className="distance">위치 정보 없음</p>;
+  if (distanceM !== null) {
+    return (
+      <p className="distance">
+        <span className="distance-basis">{originKind === 'default' ? '기본 위치 기준' : '내 위치에서'}</span>
+        직선거리 <strong>{distanceM.toLocaleString()}m</strong>
+      </p>
+    );
+  }
+  if (locating) return <p className="distance">내 위치 확인 중</p>;
   return (
     <p className="distance">
-      {distanceM !== null ? (
-        <>
-          {originKind === 'default' && <span className="distance-basis">기본 위치 기준</span>}
-          직선거리 {distanceM.toLocaleString()}m
-        </>
-      ) : restaurant.location ? '거리 알 수 없음' : '위치 정보 없음'}
+      거리 알 수 없음
+      <button className="link" onClick={onRequestLocation} aria-label={`내 위치를 허용하고 ${restaurant.name}까지 거리 보기`}>위치 허용하기</button>
     </p>
   );
 }

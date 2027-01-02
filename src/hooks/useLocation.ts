@@ -8,10 +8,10 @@ export type LocationState =
   | { status: 'failed'; reason: LocationFailure };
 
 /** 이보다 적게 움직이면 GPS 흔들림으로 보고 화면을 바꾸지 않는다. */
-const MIN_MOVE_M = 5;
+const MIN_MOVE_M = 10;
 
-/** watch가 켜져 있으면 위치가 허용된 동안 이동을 따라간다. */
-export function useLocation(watch: boolean) {
+/** 권한을 요청하고, 허용된 동안 이동을 따라간다. */
+export function useLocation() {
   const [state, setState] = useState<LocationState>({ status: 'requesting' });
   const latest = useRef(0);
 
@@ -29,7 +29,7 @@ export function useLocation(watch: boolean) {
 
   useEffect(request, [request]);
 
-  const watching = watch && state.status === 'granted';
+  const watching = state.status === 'granted';
   useEffect(() => {
     if (!watching) return;
     return watchLocation(
