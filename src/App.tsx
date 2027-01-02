@@ -55,7 +55,7 @@ export function App() {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="#/">학식 밖 한 끼</a>
+        <a className="brand" href="#/">학메추</a>
         <nav aria-label="주요 메뉴">
           <a href="#/" aria-current={!onMyPage && route !== '/admin' ? 'page' : undefined}>메뉴 찾기</a>
           <a href="#/my" aria-current={onMyPage ? 'page' : undefined}>나의 페이지</a>
