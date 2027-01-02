@@ -47,6 +47,7 @@ npm run dev
 - **필터**: 유형과 캠퍼스 안팎은 여러 개를 함께 고를 수 있습니다. 같은 묶음 안에서는 "또는", 묶음끼리는 "그리고"로 적용합니다. 아무것도 고르지 않으면 전체입니다.
 - **최대 가격**: 상세 설정에서 1,000원 단위로 정하고, 그 금액 이하만 보여줍니다. 가격을 모르는 곳은 빠집니다. 1,000원 단위가 아니면 적용하지 않고 이유를 알립니다.
 - **정렬**: 가격 저렴순, 가까운 순, 별점순을 누른 순서가 우선순위입니다. 버튼의 번호와 문장으로 표시하고, 앞 기준 값이 같을 때만 다음 기준으로 비교합니다. 가격, 별점, 거리가 없는 항목은 뒤로 갑니다. 지금은 별점 데이터가 없어 별점순이 꺼져 있습니다.
+- **내 위치에서 식당까지 거리**: 등록된 식당을 하나 고르면 현재 위치에서 잰 직선거리를 크게 보여주고, 이동하면 따라 바뀝니다. 고른 식당은 그 브라우저에만 저장하고, 사용자 위치는 저장하거나 서버로 보내지 않습니다.
 - **거리**: 현재 위치에서 잰 **직선거리**입니다. 걷는 거리가 아닙니다. 위치를 못 쓰면 거리와 가까운 순을 끄고, "기본 위치 사용"을 누르면 "기본 위치 기준"이라고 표시합니다.
 - **길찾기**: 경로를 직접 계산하지 않고 네이버 지도 도보 길찾기로 연결합니다. PC는 웹을 새 탭으로 열고, 모바일은 앱을 호출하면서 웹 링크를 함께 보여줍니다. PC에서 위치를 허용했다면 현재 좌표가 출발지로 네이버에 전달됩니다.
 - **나의 페이지 > 문의하기**: 서버의 `data/inquiries.json`에 저장되고 관리자 화면에서 읽습니다. 이메일이나 메신저 알림은 없습니다.
@@ -134,9 +135,9 @@ pip install pyproj && python3 scripts/build_catalog.py <CSV 폴더>
 | `src/services/DirectionsService.ts` | 네이버 지도 길찾기 링크 |
 | `src/services/NaverMapLoader.ts` | 지도 SDK 로드와 인증 실패 감지 |
 | `src/services/InquiryService.ts`, `AdminService.ts` | 문의 전송 / 관리자 API 호출 |
-| `src/hooks/useLocation.ts`, `useNow.ts` | 위치 상태 / 15초마다 갱신되는 현재 시각 |
+| `src/hooks/useLocation.ts`, `useNow.ts`, `useSavedPlace.ts` | 위치 상태 / 15초마다 갱신되는 현재 시각 / 거리를 볼 식당 기억 |
 | `src/pages/HomePage.tsx`, `MyPage.tsx`, `AdminPage.tsx` | 메뉴 찾기 / 나의 페이지 / 관리자 |
-| `src/components/LocationBar.tsx` | 위치 상태 안내 |
+| `src/components/LocationBar.tsx`, `PlaceDistance.tsx` | 위치 상태 안내 / 고른 식당까지의 거리 |
 | `src/components/FilterPanel.tsx`, `MenuCard.tsx` | 검색·필터·정렬·최대 가격 / 메뉴 카드 |
 | `src/components/NaverMap.tsx`, `OsmMap.tsx`, `mapPlaces.ts` | 네이버 지도 / 키가 없을 때의 OpenStreetMap 지도 / 같은 건물 묶기 |
 | `src/components/DataNotice.tsx` | 데이터 출처와 한계 안내 |

@@ -17,14 +17,38 @@ export const LOCATION_FAILURE_TEXT: Record<LocationFailure, string> = {
   timeout: '위치 확인 시간이 초과되었어요.',
 };
 
-export function getCurrentLocation(): Promise<Coordinates> {
+export interface LocationFix {
+  coords: Coordinates;
+  /** 브라우저가 알려준 위치 오차 반경(m) */
+  accuracyM: number;
+}
+
+const toFix = ({ coords }: GeolocationPosition): LocationFix => ({
+  coords: { lat: coords.latitude, lng: coords.longitude },
+  accuracyM: coords.accuracy,
+});
+const toReason = ({ code }: GeolocationPositionError): LocationFailure =>
+  code === 1 ? 'denied' : code === 3 ? 'timeout' : 'unavailable';
+
+/** 처음 부르면 브라우저가 위치 권한을 묻는다. */
+export function getCurrentLocation(): Promise<LocationFix> {
   return new Promise((resolve, reject) => {
     if (!window.isSecureContext) return reject(new LocationError('insecure'));
     if (!navigator.geolocation) return reject(new LocationError('unsupported'));
     navigator.geolocation.getCurrentPosition(
-      ({ coords }) => resolve({ lat: coords.latitude, lng: coords.longitude }),
-      ({ code }) => reject(new LocationError(code === 1 ? 'denied' : code === 3 ? 'timeout' : 'unavailable')),
+      (position) => resolve(toFix(position)),
+      (error) => reject(new LocationError(toReason(error))),
       { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 },
     );
   });
+}
+
+/** 이동할 때마다 새 위치를 알린다. 반환한 함수를 부르면 멈춘다. */
+export function watchLocation(onMove: (fix: LocationFix) => void, onError: (reason: LocationFailure) => void): () => void {
+  const id = navigator.geolocation.watchPosition(
+    (position) => onMove(toFix(position)),
+    (error) => onError(toReason(error)),
+    { enableHighAccuracy: true, maximumAge: 5_000 },
+  );
+  return () => navigator.geolocation.clearWatch(id);
 }

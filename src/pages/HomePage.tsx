@@ -5,8 +5,10 @@ import { LocationBar } from '../components/LocationBar';
 import { MenuCard, PlaceRow } from '../components/MenuCard';
 import { DataNotice } from '../components/DataNotice';
 import { NaverMap } from '../components/NaverMap';
+import { PlaceDistance } from '../components/PlaceDistance';
 import { useLocation } from '../hooks/useLocation';
 import { useNow } from '../hooks/useNow';
+import { useSavedPlace } from '../hooks/useSavedPlace';
 import { EMPTY_QUERY, queryMenus, toMenuItems, type MenuItem, type MenuQuery } from '../services/MenuQueryService';
 import { getOpeningStatus } from '../services/OpeningHoursService';
 import type { Catalog } from '../types/Restaurant';
@@ -15,7 +17,8 @@ export type OriginKind = 'current' | 'default';
 
 export function HomePage({ catalog }: { catalog: Catalog }) {
   const { campus, restaurants, meta } = catalog;
-  const { state: location, request } = useLocation();
+  const [placeId, setPlaceId] = useSavedPlace(restaurants.map((r) => r.id));
+  const { state: location, request } = useLocation(placeId !== '');
   const [useDefault, setUseDefault] = useState(false);
   const [query, setQuery] = useState<MenuQuery>(EMPTY_QUERY);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -41,10 +44,13 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
     () => new Map(restaurants.map((r) => [r.id, getOpeningStatus(r.hours, now)])),
     [restaurants, now],
   );
+  // 이동해서 거리만 바뀌었을 때 지도를 다시 그리지 않도록 식당 구성이 바뀔 때만 새로 만든다.
+  const resultIds = new Set(results.map((item) => item.restaurant.id));
+  const visibleKey = restaurants.filter((r) => resultIds.has(r.id)).map((r) => r.id).join(' ');
   const visibleRestaurants = useMemo(() => {
-    const ids = new Set(results.map((item) => item.restaurant.id));
+    const ids = new Set(visibleKey.split(' '));
     return restaurants.filter((r) => ids.has(r.id));
-  }, [restaurants, results]);
+  }, [restaurants, visibleKey]);
 
   const selectOnMap = (id: string) => {
     setSelectedId(id);
@@ -83,6 +89,7 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
           onRequest={request}
           onUseDefault={() => setUseDefault(true)}
         />
+        <PlaceDistance restaurants={restaurants} selectedId={placeId} onSelect={setPlaceId} location={location} onRequest={request} />
         <FilterPanel
           query={query}
           onChange={setQuery}

@@ -195,6 +195,40 @@ try {
       const href = await card(page, 'hall').locator('.map-button').getAttribute('href');
       assert.match(href, /directions\/-\//, '기본 위치를 출발지로 넘기면 안 됨');
     }),
+    check('식당까지 거리: 고른 식당의 거리를 보여주고, 이동하면 바뀌고, 선택을 기억한다', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }, async (page, ctx) => {
+      await page.goto(app);
+      const box = page.locator('.place-distance');
+      const value = box.locator('.place-distance-value');
+      assert.equal(await value.count(), 0);
+      await box.getByRole('combobox').selectOption('hall');
+      await page.getByText('직선거리 127m').first().waitFor();
+      assert.equal(await value.innerText(), '127m');
+      const hall = catalog.restaurants.find((r) => r.id === 'hall').location;
+      await ctx.setGeolocation({ latitude: hall.lat, longitude: hall.lng, accuracy: 12 });
+      await page.waitForFunction(() => document.querySelector('.place-distance-value')?.textContent === '0m');
+      await box.getByText('내 위치 오차는 약 12m').waitFor();
+      assert.match(await card(page, 'hall').locator('.distance').innerText(), /^직선거리 0m$/);
+      await noOverflow(page);
+      await page.screenshot({ path: `${out}/place-distance.png` });
+      await page.reload();
+      await value.waitFor();
+      assert.equal(await box.getByRole('combobox').inputValue(), 'hall');
+      await box.getByRole('combobox').selectOption('garden-tea');
+      await box.getByText('위치 정보가 없어').waitFor();
+    }),
+    check('식당까지 거리: 권한이 없으면 안내하고, 허용하면 바로 거리를 보여준다', { permission: false }, async (page, ctx) => {
+      await page.goto(app);
+      const box = page.locator('.place-distance');
+      await page.getByText('위치 권한이 거부되었어요').first().waitFor();
+      await page.getByRole('button', { name: '기본 위치 사용' }).click();
+      await box.getByRole('combobox').selectOption('hall');
+      await box.getByText('거리를 보려면 내 위치가 필요해요').waitFor();
+      assert.equal(await box.locator('.place-distance-value').count(), 0, '기본 위치를 내 위치처럼 보이면 안 됨');
+      await ctx.grantPermissions(['geolocation']);
+      await box.getByRole('button', { name: '위치 허용하고 거리 보기' }).click();
+      await box.locator('.place-distance-value').waitFor();
+      assert.equal(await box.locator('.place-distance-value').innerText(), '127m');
+    }),
     ...[[2, '현재 위치를 확인하지 못했어요'], [3, '시간이 초과']].map(([code, text]) =>
       check(`5. 위치 오류 코드 ${code}`, {}, async (page) => {
         await page.addInitScript((c) => {
