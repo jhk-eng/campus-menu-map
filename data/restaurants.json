@@ -2,7 +2,7 @@
   "meta": {
     "isDemo": false,
     "source": "서울여자대학교 2026학년도 2학기 교내복지시설 안내(2026.08.31), 네이버 지도 메뉴(구시아 2026.12, 더큰도시락 2026.03), 오니기리와이규동 매장 키오스크(2026.12)",
-    "updatedAt": "2026-12-31",
+    "updatedAt": "2027-01-02",
     "notice": "지금은 서울여자대학교 학생누리관의 구시아 푸드코트 4개 코너와 더큰도시락, 50주년기념관의 오니기리와이규동만 보여줘요. 오니기리와이규동의 메뉴와 가격은 2026년 12월에 받은 매장 키오스크 사진을, 나머지는 네이버 지도 메뉴(구시아는 2026년 12월 확인, 더큰도시락은 2026년 3월 2일 업데이트)를 옮겼어요. 지금 매장과 다를 수 있어요. 별점과 현재 영업시간은 믿을 만한 공개 자료가 없어 비워 두었어요.",
     "sources": [
       {
@@ -373,6 +373,7 @@
           "id": "swu-poini-m1",
           "name": "차돌양지쌀국수",
           "price": 7500,
+          "image": "poini-08.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -380,6 +381,7 @@
           "id": "swu-poini-m2",
           "name": "매운 차돌양지쌀국수",
           "price": 7900,
+          "image": "poini-20.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -387,6 +389,7 @@
           "id": "swu-poini-m3",
           "name": "직화구이 쌀국수",
           "price": 8900,
+          "image": "poini-11.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -394,6 +397,7 @@
           "id": "swu-poini-m4",
           "name": "매운 직화구이 쌀국수",
           "price": 8900,
+          "image": "poini-21.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -401,6 +405,7 @@
           "id": "swu-poini-m5",
           "name": "곱창쌀국수",
           "price": 9500,
+          "image": "poini-24.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -408,6 +413,7 @@
           "id": "swu-poini-m6",
           "name": "매운 곱창쌀국수",
           "price": 9500,
+          "image": "poini-22.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -415,6 +421,7 @@
           "id": "swu-poini-m7",
           "name": "마라쌀국수",
           "price": 8500,
+          "image": "poini-23.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -422,6 +429,7 @@
           "id": "swu-poini-m8",
           "name": "마라곱창쌀국수",
           "price": 9500,
+          "image": "poini-27.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -429,6 +437,7 @@
           "id": "swu-poini-m9",
           "name": "똠양꿍쌀국수",
           "price": 7900,
+          "image": "poini-28.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -436,6 +445,7 @@
           "id": "swu-poini-m10",
           "name": "토마토해장쌀국수",
           "price": 8500,
+          "image": "poini-05.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -443,6 +453,7 @@
           "id": "swu-poini-m11",
           "name": "치킨퐁쌀국수",
           "price": 8500,
+          "image": "poini-06.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -450,6 +461,7 @@
           "id": "swu-poini-m12",
           "name": "해물짬뽕쌀국수",
           "price": 8900,
+          "image": "poini-02.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -457,6 +469,7 @@
           "id": "swu-poini-m13",
           "name": "새우완탕면쌀국수",
           "price": 8500,
+          "image": "poini-15.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -464,6 +477,7 @@
           "id": "swu-poini-m14",
           "name": "육쌈비빔냉쌀국수",
           "price": 8500,
+          "image": "poini-12.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -471,6 +485,7 @@
           "id": "swu-poini-m15",
           "name": "육쌈물냉쌀국수",
           "price": 8500,
+          "image": "poini-13.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -478,6 +493,7 @@
           "id": "swu-poini-m16",
           "name": "면덕후쌀국수(고기빼고면많이)",
           "price": 6400,
+          "image": "poini-19.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -485,6 +501,7 @@
           "id": "swu-poini-m17",
           "name": "면덕후쌀국수+짜조 1pcs",
           "price": 8500,
+          "image": "poini-17.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -492,6 +509,7 @@
           "id": "swu-poini-m18",
           "name": "면덕후쌀국수+가라아게 3pcs",
           "price": 8500,
+          "image": "poini-18.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -499,6 +517,7 @@
           "id": "swu-poini-m19",
           "name": "차돌양지짜조세트",
           "price": 9500,
+          "image": "poini-07.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -506,6 +525,7 @@
           "id": "swu-poini-m20",
           "name": "차돌양지가라아게세트",
           "price": 9500,
+          "image": "poini-09.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -513,6 +533,7 @@
           "id": "swu-poini-m21",
           "name": "포아이니팟타이",
           "price": 8500,
+          "image": "poini-03.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -520,6 +541,7 @@
           "id": "swu-poini-m22",
           "name": "쉬림프미고랭(팟타이)",
           "price": 8500,
+          "image": "poini-01.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -527,6 +549,7 @@
           "id": "swu-poini-m23",
           "name": "포아이니볶음밥",
           "price": 8500,
+          "image": "poini-04.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -534,6 +557,7 @@
           "id": "swu-poini-m24",
           "name": "쉬림프 나시고랭 볶음밥",
           "price": 8500,
+          "image": "poini-14.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -541,6 +565,7 @@
           "id": "swu-poini-m25",
           "name": "1인분짜",
           "price": 9000,
+          "image": "poini-26.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -548,6 +573,7 @@
           "id": "swu-poini-m26",
           "name": "짜조",
           "price": 5000,
+          "image": "poini-10.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -555,6 +581,7 @@
           "id": "swu-poini-m27",
           "name": "바사삭가라아게",
           "price": 4500,
+          "image": "poini-16.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -562,6 +589,7 @@
           "id": "swu-poini-m28",
           "name": "고구마스프링롤",
           "price": 3500,
+          "image": "poini-25.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         }
@@ -586,6 +614,7 @@
           "id": "swu-tokyoya-m1",
           "name": "가정식 도쿄함바그",
           "price": 8900,
+          "image": "tokyoya-01.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -593,6 +622,7 @@
           "id": "swu-tokyoya-m2",
           "name": "우아한 크림함바그",
           "price": 8900,
+          "image": "tokyoya-02.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -600,6 +630,7 @@
           "id": "swu-tokyoya-m3",
           "name": "우아한 로제함바그",
           "price": 8900,
+          "image": "tokyoya-21.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -607,6 +638,7 @@
           "id": "swu-tokyoya-m4",
           "name": "SO~HOT 함바그",
           "price": 8900,
+          "image": "tokyoya-03.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -614,6 +646,7 @@
           "id": "swu-tokyoya-m5",
           "name": "59오므라이스",
           "price": 5900,
+          "image": "tokyoya-04.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -621,6 +654,7 @@
           "id": "swu-tokyoya-m6",
           "name": "도쿄야오므라이스",
           "price": 6900,
+          "image": "tokyoya-05.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -628,6 +662,7 @@
           "id": "swu-tokyoya-m7",
           "name": "베이컨크림오므라이스",
           "price": 7400,
+          "image": "tokyoya-06.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -635,6 +670,7 @@
           "id": "swu-tokyoya-m8",
           "name": "베이컨로제오므라이스",
           "price": 7400,
+          "image": "tokyoya-22.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -642,6 +678,7 @@
           "id": "swu-tokyoya-m9",
           "name": "돈코츠라멘",
           "price": 7400,
+          "image": "tokyoya-07.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -649,6 +686,7 @@
           "id": "swu-tokyoya-m10",
           "name": "카라이돈코츠라멘",
           "price": 7900,
+          "image": "tokyoya-08.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -656,6 +694,7 @@
           "id": "swu-tokyoya-m11",
           "name": "쇼유라멘",
           "price": 7400,
+          "image": "tokyoya-09.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -663,6 +702,7 @@
           "id": "swu-tokyoya-m12",
           "name": "네기라멘",
           "price": 5900,
+          "image": "tokyoya-15.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -670,6 +710,7 @@
           "id": "swu-tokyoya-m13",
           "name": "제육덮밥",
           "price": 4900,
+          "image": "tokyoya-10.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -677,6 +718,7 @@
           "id": "swu-tokyoya-m14",
           "name": "치킨마요",
           "price": 4900,
+          "image": "tokyoya-11.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -684,6 +726,7 @@
           "id": "swu-tokyoya-m15",
           "name": "스팸마요",
           "price": 4900,
+          "image": "tokyoya-12.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -691,6 +734,7 @@
           "id": "swu-tokyoya-m16",
           "name": "불닭덮밥",
           "price": 5900,
+          "image": "tokyoya-13.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -698,6 +742,7 @@
           "id": "swu-tokyoya-m17",
           "name": "치즈불닭덮밥",
           "price": 6400,
+          "image": "tokyoya-14.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -705,6 +750,7 @@
           "id": "swu-tokyoya-m18",
           "name": "타코야끼오리지널",
           "price": 4500,
+          "image": "tokyoya-16.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -712,6 +758,7 @@
           "id": "swu-tokyoya-m19",
           "name": "매콤타코야끼",
           "price": 4500,
+          "image": "tokyoya-17.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -719,6 +766,7 @@
           "id": "swu-tokyoya-m20",
           "name": "매콤치즈타코야끼",
           "price": 4500,
+          "image": "tokyoya-18.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -726,6 +774,7 @@
           "id": "swu-tokyoya-m21",
           "name": "갈릭디핑타코야끼",
           "price": 4500,
+          "image": "tokyoya-19.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -733,6 +782,7 @@
           "id": "swu-tokyoya-m22",
           "name": "치즈타코야끼",
           "price": 4500,
+          "image": "tokyoya-23.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -740,6 +790,7 @@
           "id": "swu-tokyoya-m23",
           "name": "로제떡볶이",
           "price": 6500,
+          "image": "tokyoya-20.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         }
@@ -764,6 +815,7 @@
           "id": "swu-bibigogo-m1",
           "name": "우삼겹 마늘쫑 비빔밥",
           "price": 8400,
+          "image": "bibigogo-01.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -771,6 +823,7 @@
           "id": "swu-bibigogo-m2",
           "name": "육회비빔밥",
           "price": 7900,
+          "image": "bibigogo-02.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -778,6 +831,7 @@
           "id": "swu-bibigogo-m3",
           "name": "오색비빔밥",
           "price": 6400,
+          "image": "bibigogo-03.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -785,6 +839,7 @@
           "id": "swu-bibigogo-m4",
           "name": "꼬막비빔밥",
           "price": 6900,
+          "image": "bibigogo-04.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -792,6 +847,7 @@
           "id": "swu-bibigogo-m5",
           "name": "돌솥비빔밥",
           "price": 7400,
+          "image": "bibigogo-05.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -799,6 +855,7 @@
           "id": "swu-bibigogo-m6",
           "name": "매콤돈불비빔밥",
           "price": 6900,
+          "image": "bibigogo-06.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -806,6 +863,7 @@
           "id": "swu-bibigogo-m7",
           "name": "소불고기비빔밥",
           "price": 7900,
+          "image": "bibigogo-07.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -813,6 +871,7 @@
           "id": "swu-bibigogo-m8",
           "name": "우삼겹순두부",
           "price": 7400,
+          "image": "bibigogo-08.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -820,6 +879,7 @@
           "id": "swu-bibigogo-m9",
           "name": "스팸순두부",
           "price": 7400,
+          "image": "bibigogo-09.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -827,6 +887,7 @@
           "id": "swu-bibigogo-m10",
           "name": "우삼겹된장찌개",
           "price": 6900,
+          "image": "bibigogo-10.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -834,6 +895,7 @@
           "id": "swu-bibigogo-m11",
           "name": "된장술밥",
           "price": 6900,
+          "image": "bibigogo-11.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         }
@@ -858,6 +920,7 @@
           "id": "swu-katsu-m1",
           "name": "통등심돈카츠",
           "price": 7400,
+          "image": "katsu-02.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -865,6 +928,7 @@
           "id": "swu-katsu-m2",
           "name": "매운돈카츠",
           "price": 7900,
+          "image": "katsu-01.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -872,6 +936,7 @@
           "id": "swu-katsu-m3",
           "name": "샐러드치킨카츠",
           "price": 8900,
+          "image": "katsu-03.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -879,6 +944,7 @@
           "id": "swu-katsu-m4",
           "name": "샐러드돈카츠",
           "price": 8900,
+          "image": "katsu-04.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -886,6 +952,7 @@
           "id": "swu-katsu-m5",
           "name": "고구마치즈돈카츠",
           "price": 8400,
+          "image": "katsu-05.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -893,6 +960,7 @@
           "id": "swu-katsu-m6",
           "name": "치즈돈카츠",
           "price": 8900,
+          "image": "katsu-06.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -900,6 +968,7 @@
           "id": "swu-katsu-m7",
           "name": "수제치즈카츠",
           "price": 9400,
+          "image": "katsu-15.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -907,6 +976,7 @@
           "id": "swu-katsu-m8",
           "name": "왕돈카츠",
           "price": 8900,
+          "image": "katsu-07.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -914,6 +984,7 @@
           "id": "swu-katsu-m9",
           "name": "카레라이스",
           "price": 5400,
+          "image": "katsu-08.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -921,6 +992,7 @@
           "id": "swu-katsu-m10",
           "name": "돈카츠(1/2)카레라이스",
           "price": 7400,
+          "image": "katsu-09.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -928,6 +1000,7 @@
           "id": "swu-katsu-m11",
           "name": "치킨카레라이스",
           "price": 6900,
+          "image": "katsu-10.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -935,6 +1008,7 @@
           "id": "swu-katsu-m12",
           "name": "꼬치어묵우동",
           "price": 4900,
+          "image": "katsu-11.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -942,6 +1016,7 @@
           "id": "swu-katsu-m13",
           "name": "새우튀김우동",
           "price": 5400,
+          "image": "katsu-12.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -949,6 +1024,7 @@
           "id": "swu-katsu-m14",
           "name": "어튀냉모밀",
           "price": 5400,
+          "image": "katsu-13.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },
@@ -956,6 +1032,7 @@
           "id": "swu-katsu-m15",
           "name": "어튀비빔모밀",
           "price": 5900,
+          "image": "katsu-14.webp",
           "priceNote": "네이버 지도 메뉴 2026.12",
           "sourceUrl": "https://map.naver.com/p/search/%EA%B5%AC%EC%8B%9C%EC%95%84%ED%91%B8%EB%93%9C%EB%A7%88%EC%BC%93%20%EC%84%9C%EC%9A%B8%EC%97%AC%EB%8C%80"
         },

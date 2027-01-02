@@ -171,14 +171,17 @@ PRICES['오니기리와이규동'] = [
     (name, price, KIOSK_SOLD_OUT if name in SOLD_OUT else KIOSK)
     for name, price in {**ONIGIRI_BOWLS, **{f'{name} + 반우동': price for name, price in ONIGIRI_SETS.items()}, **ONIGIRI_NOODLES}.items()
 ]
+# 메뉴 사진: {상호: {메뉴명: public/menu-images 안의 파일 이름}}
+IMAGES = json.loads((Path(__file__).parent / 'menu-images.json').read_text(encoding='utf-8'))
 # 메뉴 캡처나 사진을 받은 곳. CSV 없이 실행하면 이 식당만 만든다.
 CAPTURED = (*GUSIA_MENUS, '더큰도시락', '오니기리와이규동')
 
 
 def menus_for(restaurant_id, name):
     items = next((v for brand, v in PRICES.items() if name.startswith(brand)), [])
+    images = next((v for brand, v in IMAGES.items() if name.startswith(brand)), {})
     return [
-        {'id': f'{restaurant_id}-m{i}', 'name': menu, 'price': price, 'priceNote': note, **({'sourceUrl': url} if url else {})}
+        {'id': f'{restaurant_id}-m{i}', 'name': menu, 'price': price, **({'image': images[menu]} if menu in images else {}), 'priceNote': note, **({'sourceUrl': url} if url else {})}
         for i, (menu, price, (note, url)) in enumerate(items, 1)
     ]
 

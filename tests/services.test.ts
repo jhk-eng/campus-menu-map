@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import realData from '../data/restaurants.json';
 import data from './fixtures/demo-restaurants.json';
@@ -65,7 +66,7 @@ describe('영업시간', () => {
     expect(getOpeningStatus(split, kst('2026-12-28T16:00:00'))).toMatchObject({ kind: 'closed', opensAt: '17:00' });
   });
   it('정보가 없으면 추정하지 않는다', () => {
-    expect(describeOpeningStatus(getOpeningStatus(null, new Date())).label).toBe('영업시간 정보 없음');
+    expect(describeOpeningStatus(getOpeningStatus(null, new Date())).label).toBe('');
     expect(getOpeningStatus(seoul({ ...day.weekly, mon: null }), kst('2026-12-28T12:00:00')).kind).toBe('unknown');
     expect(getOpeningStatus(seoul({ ...day.weekly, sun: null }), kst('2026-12-28T01:00:00')).kind).toBe('unknown');
     expect(getOpeningStatus(seoul({ ...day.weekly, sun: null }), kst('2026-12-28T22:00:00')).kind).toBe('closed');
@@ -161,6 +162,10 @@ describe('실제 데이터', () => {
   });
   it('가격에는 근거가 있고, 매장에서 확인한 값이 아니면 출처 링크도 있다', () => {
     expect(real.restaurants.flatMap((r) => r.menus).filter((m) => !m.priceNote || (!m.sourceUrl && !m.priceNote.startsWith('매장 ')))).toEqual([]);
+  });
+  it('메뉴 사진은 모두 파일이 있고, 쓰지 않는 파일은 없다', () => {
+    const used = real.restaurants.flatMap((r) => r.menus).flatMap((m) => m.image ?? []);
+    expect(used.sort()).toEqual(readdirSync('public/menu-images').sort());
   });
   it('좌표가 같은 식당은 지도 표식 하나로 묶고 빠뜨리지 않는다', () => {
     const places = groupByLocation(real.restaurants);

@@ -102,7 +102,7 @@ export function getOpeningStatus(hours: OpeningHours | null, now: Date): Opening
 export function describeOpeningStatus(status: OpeningStatus): { label: string; detail: string } {
   switch (status.kind) {
     case 'unknown':
-      return { label: '영업시간 정보 없음', detail: '' };
+      return { label: '', detail: '' }; // 모르면 아무 말도 하지 않는다
     case 'open':
       return { label: '영업 중', detail: status.closesAt ? `${status.closesAt}까지` : '24시간' };
     case 'closingSoon':

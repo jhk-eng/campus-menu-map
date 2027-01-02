@@ -230,10 +230,12 @@ try {
     check('7. 영업 중, 종료 임박, 정보 없음, 휴게시간', { time: '2026-12-28T20:15:30+09:00' }, async (page) => {
       await page.goto(app);
       const status = (id) => card(page, id).locator('.menu-status').innerText();
+      await card(page, 'new-salad').waitFor();
       assert.match(await status('engineering'), /^14분 뒤 영업 종료/);
       assert.match(await status('library-cafe'), /^영업 중\s*22:00까지/);
       assert.match(await status('gate-soup'), /^영업 중\s*24시간/);
-      assert.equal(await status('new-salad'), '영업시간 정보 없음');
+      assert.equal(await card(page, 'new-salad').locator('.menu-status').count(), 0);
+      assert.ok(!(await page.locator('main').innerText()).includes('영업시간 정보 없음'));
       assert.match(await status('hall'), /^영업 중 아님/);
       await page.screenshot({ path: `${out}/closing-soon.png` });
       await page.clock.setFixedTime(new Date('2027-01-01T01:40:00+09:00'));
@@ -355,7 +357,7 @@ try {
       await shop.click();
       assert.ok((await page.locator('[data-restaurant][data-selected="true"]').first().innerText()).includes(name));
     }),
-    ...[1280, 390].map((width) =>
+    ...[1280, 390, 320].map((width) =>
       check(`실제 데이터: 폭 ${width}px 배포본에 서울여대 안팎 식당이 나온다`, { viewport: { width, height: 900 }, deviceScaleFactor: 2, position: real.campus.center }, async (page) => {
         const menus = real.restaurants.flatMap((r) => r.menus).length;
         const unknown = real.restaurants.filter((r) => r.menus.length === 0).length;
@@ -371,6 +373,18 @@ try {
         const side = await first.locator('.menu-side > *').evaluateAll((l) => l.map((e) => e.getBoundingClientRect().top));
         ascending(side); // 위에서부터 식당, 거리, 지도 버튼
         assert.equal(await first.locator('.menu-side .menu-place').innerText(), shown.r.name);
+        const text = await page.locator('.home-results').innerText();
+        for (const gone of ['매장 키오스크', '네이버 지도 메뉴', '영업시간 정보 없음']) assert.ok(!text.includes(gone), gone);
+        // 사진은 카드의 왼쪽 위, 이름과 가격은 그 오른쪽. 글자가 오른쪽 칸을 넘지 않아야 한다.
+        const layout = await page.locator('.menu-card').evaluateAll((list) => list.map((c) => {
+          const box = (s) => c.querySelector(s)?.getBoundingClientRect();
+          const [main, img, h2, price] = ['.menu-main', '.menu-photo', 'h2', '.price'].map(box);
+          const range = document.createRange();
+          range.selectNodeContents(c.querySelector('.price'));
+          return { photo: Boolean(img), ok: (!img || (img.top - main.top < 20 && img.left - main.left < 20 && h2.left >= img.right && price.left >= img.right && h2.top < img.bottom)) && range.getBoundingClientRect().right <= main.right };
+        }));
+        assert.equal(layout.filter((l) => l.photo).length, real.restaurants.flatMap((r) => r.menus).filter((m) => m.image).length);
+        assert.ok(layout.every((l) => l.ok), '사진과 이름, 가격의 자리');
         const rest = page.locator('.unknown-places');
         assert.equal(await rest.count(), unknown ? 1 : 0); // 메뉴를 모르는 식당이 없으면 묶음도 없다
         if (unknown) {

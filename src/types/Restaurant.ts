@@ -29,7 +29,9 @@ export interface Menu {
   name: string;
   /** 원 단위 */
   price: number;
-  /** 가격의 근거와 시점. 예: "본사 발표 2026.02" */
+  /** public/menu-images 안의 파일 이름 */
+  image?: string;
+  /** 가격의 근거와 시점. 예: "본사 발표 2026.02". 기록용이며 화면에는 나오지 않는다 */
   priceNote?: string;
   /** 가격 근거를 확인할 수 있는 https 주소 */
   sourceUrl?: string;

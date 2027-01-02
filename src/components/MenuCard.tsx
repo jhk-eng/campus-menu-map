@@ -29,22 +29,22 @@ export function MenuCard({ item, status, originKind, currentLocation, locating, 
   return (
     <li className="menu-card" data-restaurant={restaurant.id} data-selected={selected}>
       <div className="menu-main">
-        <h2>{menu.name}</h2>
-        <p className="price-line">
-          <span className="price">{menu.price.toLocaleString()}<span>원</span></span>
-          {menu.priceNote && (
-            <span className="hint">
-              {menu.sourceUrl
-                ? <a href={menu.sourceUrl} target="_blank" rel="noopener" aria-label={`${menu.name} 가격 출처: ${menu.priceNote}`}>{menu.priceNote}</a>
-                : menu.priceNote}
-            </span>
+        <div className="menu-head">
+          {menu.image && (
+            <img className="menu-photo" src={`${import.meta.env.BASE_URL}menu-images/${menu.image}`} alt="" width="240" height="240" loading="lazy" />
           )}
-        </p>
+          <div>
+            <h2>{menu.name}</h2>
+            <p className="price">{menu.price.toLocaleString()}<span>원</span></p>
+          </div>
+        </div>
         <p className="rating">{restaurant.rating === null ? '별점 없음' : <><span aria-hidden="true">★</span><span className="sr-only">별점</span> {restaurant.rating.toFixed(1)}</>}</p>
-        <p className="menu-status">
-          <span className="status" data-kind={status.kind}>{label}</span>
-          {detail && <span className="status-detail">{detail}</span>}
-        </p>
+        {label && (
+          <p className="menu-status">
+            <span className="status" data-kind={status.kind}>{label}</span>
+            {detail && <span className="status-detail">{detail}</span>}
+          </p>
+        )}
         {status.kind === 'unknown' && restaurant.hoursNote && <p className="hint">{restaurant.hoursNote}</p>}
         <Facts restaurant={restaurant} />
       </div>
@@ -70,7 +70,7 @@ export function PlaceRow({ item, status, originKind, currentLocation, locating, 
           <button className="link" onClick={onSelect} aria-label={`${restaurant.name} 지도에서 표시`}>{restaurant.name}</button>
         </p>
         <Facts restaurant={restaurant} />
-        <p className="hint">{label}{detail && ` ${detail}`}</p>
+        {label && <p className="hint">{label}{detail && ` ${detail}`}</p>}
         {status.kind === 'unknown' && restaurant.hoursNote && <p className="hint">{restaurant.hoursNote}</p>}
         {restaurant.address && <p className="hint">{restaurant.address}</p>}
         <p className="hint">

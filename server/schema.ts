@@ -28,6 +28,7 @@ export const menusSchema: z.ZodType<Menu[]> = z
       id,
       name: z.string().trim().min(1, '메뉴명을 적어주세요').max(60),
       price: z.number().int('가격은 원 단위 정수여야 해요').min(0).max(1_000_000),
+      image: z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}\.webp$/, 'public/menu-images 안의 webp 파일 이름이어야 해요').optional(),
       priceNote: z.string().trim().min(1).max(60).optional(),
       sourceUrl: httpsUrl.optional(),
     }),
