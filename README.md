@@ -6,7 +6,7 @@
 
 ## 실행
 
-Node.js 22.12 이상이 필요합니다. 키가 없어도 바로 실행됩니다.
+Node.js 22.12 이상이 필요합니다. 키가 없어도 바로 실행되며, AI 추천만 [키 설정](#ai-추천-키-설정)이 필요합니다.
 
 ```bash
 npm install
@@ -35,22 +35,32 @@ npm run dev
 
 `main`에 푸시하면 `.github/workflows/pages.yml`이 테스트를 거쳐 정적 버전을 배포합니다. 저장소의 **Settings > Pages > Build and deployment > Source**는 **GitHub Actions**여야 합니다. "Deploy from a branch"로 두면 빌드하지 않은 소스가 함께 올라가 빈 화면이 나올 수 있습니다.
 
-- Pages에는 서버가 없습니다. 메뉴 탐색, 위치, 길찾기는 동작하지만 **문의는 전송되지 않는 데모 폼**이고 관리자 화면은 없습니다. 문의를 실제로 받으려면 `npm start`를 실행하고 디스크가 유지되는 Node.js 호스팅이 필요합니다.
+- Pages에는 서버가 없습니다. 메뉴 탐색, 위치, 길찾기는 동작하지만 **문의는 전송되지 않는 데모 폼**이고 관리자 화면, 로그인, AI 추천은 없습니다. 이 기능들을 쓰고 문의를 실제로 받으려면 `npm start`를 실행하고 디스크가 유지되는 Node.js 호스팅이 필요합니다.
 - 네이버 지도를 쓰려면 **Settings > Secrets and variables > Actions > Variables**에 `VITE_NAVER_MAP_KEY_ID`를 추가하고 워크플로를 다시 실행합니다. 네이버 콘솔의 Web 서비스 URL에는 `https://jhk-eng.github.io`를 등록합니다.
 - 메뉴 데이터는 번들에 포함되므로 `data/restaurants.json`을 고쳐 푸시해야 반영됩니다.
 
 ## 기능
 
 - **메뉴 카드**: 메뉴명, 가격, 식당, 유형, 별점, 캠퍼스 안팎, 직선거리, 영업 상태, 길찾기 버튼. 왼쪽 위에 음식 사진(있는 메뉴만), 그 오른쪽에 메뉴명과 가격, 아래에 별점·운영정보를, 오른쪽 지도 버튼 위에 식당과 거리를 작게 둡니다. 메뉴를 모르는 식당은 목록 아래 "메뉴를 아직 모르는 식당"에 접어 두고 네이버 지도 검색 링크를 붙입니다.
-- **지도**: 같은 건물의 가게는 숫자가 적힌 표식 하나로 묶고, 누르면 목록이 나옵니다.
+- **AI 메뉴 추천**: 조건을 문장으로 적으면 메뉴 4가지를 순위대로, 이유 한 줄씩과 함께 보여줍니다. 조건에 맞는 메뉴가 적으면 4개보다 적을 수 있습니다. 전체 메뉴에서 고르며 화면의 필터와는 따로 동작합니다. AI는 메뉴 번호와 이유만 고르고, 이름과 가격은 서버가 데이터에서 가져옵니다. 직전 질문 3개까지 이어서 이해합니다. PC(폭 900px 이상)에서는 오른쪽에 항상 보이고, 좁은 화면에서는 버튼으로 펼칩니다.
+- **로그인(선택)**: 아이디와 비밀번호만 씁니다. 로그인하면 필터, 정렬, 최대 가격과 AI 채팅 기록(최근 100개)이 저장되어 다시 열거나 다른 기기에서 로그인해도 그대로 나옵니다. 검색어는 저장하지 않습니다. 로그인하지 않으면 새로고침할 때 사라집니다.
+- **지도(폭 900px 미만)**: 같은 건물의 가게는 숫자가 적힌 표식 하나로 묶고, 누르면 목록이 나옵니다.
 - **메뉴 검색**: 메뉴명에 검색어가 들어 있으면 모두 보여줍니다. 띄어쓰기와 영문 대소문자는 무시하고, 필터·정렬과 함께 쓸 수 있습니다. 식당 이름은 검색하지 않습니다.
 - **필터**: 유형과 캠퍼스 안팎은 여러 개를 함께 고를 수 있습니다. 같은 묶음 안에서는 "또는", 묶음끼리는 "그리고"로 적용합니다. 아무것도 고르지 않으면 전체입니다.
 - **최대 가격**: 상세 설정에서 1,000원 단위로 정하고, 그 금액 이하만 보여줍니다. 가격을 모르는 곳은 빠집니다. 1,000원 단위가 아니면 적용하지 않고 이유를 알립니다.
 - **정렬**: 가격 저렴순, 가까운 순, 별점순을 누른 순서가 우선순위입니다. 버튼의 번호와 문장으로 표시하고, 앞 기준 값이 같을 때만 다음 기준으로 비교합니다. 가격, 별점, 거리가 없는 항목은 뒤로 갑니다. 지금은 별점 데이터가 없어 별점순이 꺼져 있습니다.
-- **거리**: 현재 위치에서 잰 **직선거리**입니다. 걷는 거리가 아닙니다. 메뉴 카드마다 표시하고, 10m 넘게 이동하면 자동으로 바뀝니다. 사용자 위치는 저장하거나 서버로 보내지 않습니다. 위치를 못 쓰면 카드의 "위치 허용하기"로 다시 요청할 수 있습니다. 그동안 거리와 가까운 순을 끄고, "기본 위치 사용"을 누르면 "기본 위치 기준"이라고 표시합니다.
+- **거리**: 현재 위치에서 잰 **직선거리**입니다. 걷는 거리가 아닙니다. 메뉴 카드마다 표시하고, 10m 넘게 이동하면 자동으로 바뀝니다. 사용자 위치 좌표는 저장하거나 서버로 보내지 않습니다. AI 추천을 쓸 때는 식당별 직선거리만 서버와 Gemini에 전달합니다. 위치를 못 쓰면 카드의 "위치 허용하기"로 다시 요청할 수 있습니다. 그동안 거리와 가까운 순을 끄고, "기본 위치 사용"을 누르면 "기본 위치 기준"이라고 표시합니다.
 - **길찾기**: 경로를 직접 계산하지 않고 네이버 지도 도보 길찾기로 연결합니다. PC는 웹을 새 탭으로 열고, 모바일은 앱을 호출하면서 웹 링크를 함께 보여줍니다. PC에서 위치를 허용했다면 현재 좌표가 출발지로 네이버에 전달됩니다.
 - **나의 페이지 > 문의하기**: 서버의 `data/inquiries.json`에 저장되고 관리자 화면에서 읽습니다. 이메일이나 메신저 알림은 없습니다.
 - **관리자 화면(`#/admin`)**: 받은 문의 확인, 메뉴명과 가격 수정, 메뉴 추가와 삭제
+
+## AI 추천 키 설정
+
+1. [Google AI Studio](https://aistudio.google.com)에서 Gemini API 키를 발급합니다.
+2. `.env.example`을 `.env`로 복사하고 `GEMINI_API_KEY=` 뒤에 키를 붙여 넣습니다.
+3. 서버를 다시 실행합니다.
+
+질문, 직전 질문과 답 3개, 메뉴 목록, 식당별 직선거리가 Google로 전송됩니다. 아이디와 좌표는 보내지 않습니다. 요금, 무료 한도, 입력 내용을 학습에 쓰는지는 키를 발급할 때 Google 약관에서 확인하세요. 비용을 막기 위해 IP당 1분에 10회, 전체 하루 500회로 제한합니다(서버를 다시 켜면 초기화).
 
 ## 네이버 지도 키 설정 (선택)
 
@@ -66,6 +76,8 @@ Client ID는 브라우저에 보이는 공개용 값이라 도메인 제한이 �
 | --- | --- | --- |
 | `VITE_NAVER_MAP_KEY_ID` | 브라우저에 공개 | 네이버 지도 표시 |
 | `ADMIN_TOKEN` | 서버 전용 | 관리자 화면. 16자 이상. 비우면 관리자 기능이 꺼짐 |
+| `GEMINI_API_KEY` | 서버 전용 | AI 메뉴 추천. 비우면 꺼짐 |
+| `GEMINI_MODEL` | 서버 전용 | 모델 이름(기본 `gemini-3.5-flash-lite`) |
 | `PORT`, `DATA_DIR` | 서버 전용 | 포트(기본 5173), 데이터 폴더(기본 `data`) |
 
 `VITE_`로 시작하는 변수는 번들에 들어갑니다. 비밀값에 이 접두사를 붙이지 마세요.
@@ -129,7 +141,7 @@ pip install pyproj && python3 scripts/build_catalog.py <CSV 폴더>
 | `public/menu-images/` | 음식 사진 |
 | `scripts/build_catalog.py`, `menu-images.json` | `restaurants.json`을 다시 만드는 스크립트 / 메뉴별 사진 파일 이름 |
 | `src/main.tsx`, `src/App.tsx`, `src/index.css` | 시작점, 화면 전환과 데이터 로딩, 스타일 |
-| `src/types/Restaurant.ts`, `Inquiry.ts` | 식당·메뉴·영업시간 타입 / 문의 타입과 입력 검증(화면과 서버 공용) |
+| `src/types/Restaurant.ts`, `Inquiry.ts`, `Account.ts` | 식당·메뉴·영업시간 타입 / 문의 / 계정·채팅 타입과 입력 검증(화면과 서버 공용) |
 | `src/services/LocationService.ts` | 위치 요청과 실패 이유 분류 |
 | `src/services/RestaurantService.ts` | 메뉴 데이터 로딩 |
 | `src/services/DistanceService.ts` | 직선거리 계산 |
@@ -138,6 +150,8 @@ pip install pyproj && python3 scripts/build_catalog.py <CSV 폴더>
 | `src/services/DirectionsService.ts` | 네이버 지도 길찾기 링크 |
 | `src/services/NaverMapLoader.ts` | 지도 SDK 로드와 인증 실패 감지 |
 | `src/services/InquiryService.ts`, `AdminService.ts` | 문의 전송 / 관리자 API 호출 |
+| `src/services/AccountService.ts`, `src/hooks/useAccount.ts` | 로그인, 필터 저장, AI 추천 API 호출 / 로그인 상태와 필터·채팅 보관 |
+| `src/components/ChatPanel.tsx`, `src/pages/LoginPage.tsx` | AI 채팅 / 로그인과 회원가입 |
 | `src/hooks/useLocation.ts`, `useNow.ts` | 위치 상태와 이동 추적 / 15초마다 갱신되는 현재 시각 |
 | `src/pages/HomePage.tsx`, `MyPage.tsx`, `AdminPage.tsx` | 메뉴 찾기 / 나의 페이지 / 관리자 |
 | `src/components/LocationBar.tsx` | 위치 상태 안내 |
@@ -146,6 +160,8 @@ pip install pyproj && python3 scripts/build_catalog.py <CSV 폴더>
 | `src/components/DataNotice.tsx` | 데이터 출처와 한계 안내 |
 | `src/components/DirectionsDialog.tsx`, `InquiryForm.tsx` | 모바일 길찾기 안내 / 문의 폼 |
 | `server/index.ts`, `app.ts` | 서버 시작 / API와 인증, 횟수 제한 |
+| `server/recommend.ts` | Gemini 호출과 답 검사. AI에게 주는 지시문도 여기 있음 |
+| `server/accounts.ts` | 비밀번호 해시, 로그인 유지, 필터와 채팅 기록 |
 | `server/store.ts`, `schema.ts` | JSON 파일 저장 / 데이터 검증 |
 | `scripts/validate-data.ts` | 데이터 검사 명령 |
 | `tests/`, `e2e/verify.mjs` | 단위·서버 테스트 / 브라우저 검증. 동작 검증에는 지어낸 `tests/fixtures/demo-restaurants.json`을 씀 |
@@ -159,4 +175,7 @@ pip install pyproj && python3 scripts/build_catalog.py <CSV 폴더>
 - 앱 딥링크는 실제 휴대폰에서 확인하지 않았습니다. 링크별 확인 수준은 [조사 기록](docs/RESEARCH.md)에 있습니다.
 - 저장소가 JSON 파일이라 서버 프로세스 하나로만 운영해야 합니다. 배포할 때마다 디스크가 초기화되는 호스팅에서는 문의와 수정 내용이 사라집니다.
 - 문의 횟수 제한(IP당 10분에 5회)은 메모리에 저장됩니다. 리버스 프록시 뒤에서는 모든 사용자가 한 IP로 보이므로 Express의 `trust proxy`를 설정해야 합니다.
+- 계정과 채팅 기록은 서버의 `data/users.json`에 저장되고 Git에는 올라가지 않습니다. 비밀번호와 로그인 쿠키는 해시로만 저장합니다. 비밀번호 찾기와 계정 삭제 화면은 아직 없습니다.
+- 실제 Gemini 키로는 시험하지 않았습니다. 요청 형식은 Google의 공식 API 정의에 맞추고 가짜 서버로 검증했습니다.
+- HTTPS 프록시 뒤에서 운영하면 `trust proxy`를 설정해야 로그인 쿠키에 Secure가 붙습니다.
 - 관리자 인증은 공용 토큰 하나입니다. 인터넷에 공개할 때는 반드시 HTTPS를 쓰세요.

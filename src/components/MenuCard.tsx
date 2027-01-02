@@ -16,7 +16,8 @@ interface Props {
   locating: boolean;
   onRequestLocation: () => void;
   selected: boolean;
-  onSelect: () => void;
+  /** 지도에서 표시. 지도가 없는 화면이면 null */
+  onSelect: (() => void) | null;
   onOpenApp: (target: DirectionsTarget) => void;
 }
 
@@ -50,7 +51,7 @@ export function MenuCard({ item, status, originKind, currentLocation, locating, 
       </div>
       <div className="menu-side">
         <p className="menu-place">
-          <button className="link" onClick={onSelect} aria-label={`${restaurant.name} 지도에서 표시`}>{restaurant.name}</button>
+          {onSelect ? <button className="link" onClick={onSelect} aria-label={`${restaurant.name} 지도에서 표시`}>{restaurant.name}</button> : restaurant.name}
         </p>
         <Distance item={item} originKind={originKind} locating={locating} onRequestLocation={onRequestLocation} />
         <DirectionsButton item={item} currentLocation={currentLocation} onOpenApp={onOpenApp} />
@@ -67,7 +68,7 @@ export function PlaceRow({ item, status, originKind, currentLocation, locating, 
     <li className="place-row" data-restaurant={restaurant.id} data-selected={selected}>
       <div>
         <p className="menu-place">
-          <button className="link" onClick={onSelect} aria-label={`${restaurant.name} 지도에서 표시`}>{restaurant.name}</button>
+          {onSelect ? <button className="link" onClick={onSelect} aria-label={`${restaurant.name} 지도에서 표시`}>{restaurant.name}</button> : restaurant.name}
         </p>
         <Facts restaurant={restaurant} />
         {label && <p className="hint">{label}{detail && ` ${detail}`}</p>}

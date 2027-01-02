@@ -1,5 +1,6 @@
 // 완료 기준을 실제 Chromium에서 확인한다. 동작 검증은 고정된 데모 데이터로, 배포본은 실제 데이터로 한다. 임시 데이터 폴더를 쓰므로 data/는 바뀌지 않는다.
 import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
 import { execFileSync, spawn } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -13,11 +14,13 @@ mkdirSync(out, { recursive: true });
 const tmp = mkdtempSync(path.join(tmpdir(), 'menu-e2e-'));
 const FIXTURE = 'tests/fixtures/demo-restaurants.json';
 const TOKEN = 'e2e-secret-token-123456';
+const AI_KEY = 'e2e-secret-ai-key-123456';
 const catalog = JSON.parse(readFileSync(FIXTURE, 'utf8'));
 const real = JSON.parse(readFileSync('data/restaurants.json', 'utf8'));
 const center = catalog.campus.center;
 const places = new Set(catalog.restaurants.filter((r) => r.location).map((r) => JSON.stringify(r.location))).size;
 const servers = [];
+const mobile = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 };
 const TILE = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==', 'base64');
 
 async function serve(port, args = [], env = {}) {
@@ -25,7 +28,7 @@ async function serve(port, args = [], env = {}) {
   mkdirSync(data);
   cpSync(FIXTURE, path.join(data, 'restaurants.json'));
   const child = spawn(process.execPath, ['--import', 'tsx', 'server/index.ts', ...args], {
-    env: { ...process.env, VITE_NAVER_MAP_KEY_ID: '', ...env, PORT: String(port), DATA_DIR: data, ADMIN_TOKEN: TOKEN },
+    env: { ...process.env, VITE_NAVER_MAP_KEY_ID: '', ...env, PORT: String(port), DATA_DIR: data, ADMIN_TOKEN: TOKEN, GEMINI_API_KEY: AI_KEY, GEMINI_MODEL: '', GOOGLE_GEMINI_BASE_URL: 'http://localhost:4314' },
     stdio: ['ignore', 'ignore', 'inherit'],
   });
   servers.push(child);
@@ -84,8 +87,19 @@ const noOverflow = async (page) =>
 const ascending = (list) => assert.deepEqual(list, [...list].sort((a, b) => a - b));
 
 try {
-  execFileSync('npx', ['vite', 'build', '--logLevel', 'error'], { env: { ...process.env, ADMIN_TOKEN: TOKEN, VITE_NAVER_MAP_KEY_ID: '' } });
+  execFileSync('npx', ['vite', 'build', '--logLevel', 'error'], { env: { ...process.env, ADMIN_TOKEN: TOKEN, GEMINI_API_KEY: AI_KEY, VITE_NAVER_MAP_KEY_ID: '' } });
   execFileSync('npx', ['vite', 'build', '--mode', 'static', '--outDir', `${tmp}/static`, '--logLevel', 'error']);
+  // 가짜 Gemini. 질문에 "고장"이 들어 있으면 실패하고, 아니면 목록의 5, 2, 0, 7번을 차례로 추천한다.
+  const fakeAi = createServer((req, res) => {
+    let text = '';
+    req.on('data', (c) => (text += c)).on('end', () => {
+      const question = JSON.parse(text).contents.at(-1).parts[0].text;
+      const ok = req.headers['x-goog-api-key'] === AI_KEY && req.url === '/v1beta/models/gemini-3.5-flash-lite:generateContent' && !question.includes('고장');
+      const value = { message: '조건에 맞는 메뉴예요.', maxPrice: null, minPrice: null, picks: [5, 2, 0, 7].map((no) => ({ no, reason: `조건에 잘 맞는 ${no}번 메뉴라서 추천해요.` })) };
+      setTimeout(() => res.writeHead(ok ? 200 : 503).end(JSON.stringify(ok ? { candidates: [{ content: { parts: [{ text: JSON.stringify(value) }] } }] } : {})), 300);
+    });
+  }).listen(4314);
+  servers.push({ kill: () => fakeAi.close() });
   const [app, dev] = await Promise.all([serve(4311), serve(4312, ['--dev'], { VITE_NAVER_MAP_KEY_ID: 'stub-key' })]);
   const { preview } = await import('vite');
   const staticServer = await preview({ build: { outDir: `${tmp}/static` }, preview: { port: 4313 }, logLevel: 'error' });
@@ -100,7 +114,7 @@ try {
     }),
     ...[320, 390, 768].map((width) =>
       check(`1. 폭 ${width}px에서 가로로 넘치지 않는다`, { viewport: { width, height: 844 }, deviceScaleFactor: 2 }, async (page) => {
-        for (const route of ['#/', '#/my', '#/my/inquiry', '#/admin']) {
+        for (const route of ['#/', '#/login', '#/my', '#/my/inquiry', '#/admin']) {
           await page.goto(`${app}/${route}`);
           await page.locator('main h1').waitFor();
           await noOverflow(page);
@@ -109,6 +123,10 @@ try {
             await page.getByRole('button', { name: '지도 펼치기' }).click();
             await noOverflow(page);
             await page.getByRole('button', { name: '지도 접기' }).click();
+            await page.getByRole('button', { name: 'AI 메뉴 추천 받기' }).click();
+            await page.getByLabel('원하는 조건').waitFor();
+            await noOverflow(page);
+            await page.getByRole('button', { name: 'AI 메뉴 추천 접기' }).click();
           }
           await page.screenshot({ path: `${out}/w${width}-${route.replace(/\W/g, '') || 'home'}.png` });
         }
@@ -315,15 +333,15 @@ try {
       for (const dir of ['dist', `${tmp}/static`]) {
         for (const file of readdirSync(dir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile())) {
           const text = readFileSync(path.join(file.parentPath, file.name), 'utf8');
-          assert.ok(!text.includes(TOKEN) && !/ncp-apigw|client.?secret/i.test(text), file.name);
+          assert.ok(!text.includes(TOKEN) && !text.includes(AI_KEY) && !/ncp-apigw|client.?secret/i.test(text), file.name);
         }
       }
-      for (const file of ['.env', 'data/inquiries.json', 'data/inquiries.json?raw', '@fs' + path.join(root, 'data/inquiries.json')]) {
+      for (const file of ['.env', 'data/inquiries.json', 'data/inquiries.json?raw', '@fs' + path.join(root, 'data/inquiries.json'), 'data/users.json', 'data/users.json?raw', '@fs' + path.join(root, 'data/users.json')]) {
         const body = await (await fetch(`${dev}/${file}`)).text();
         assert.ok(/<div id="root">|403 Restricted|denied|outside of Vite/i.test(body), `${file}: ${body.slice(0, 80)}`);
       }
     }),
-    check('지도: 모의 SDK로 표식, 선택, 인증 실패 처리를 확인한다', {}, async (page, ctx) => {
+    check('지도: 모의 SDK로 표식, 선택, 인증 실패 처리를 확인한다', mobile, async (page, ctx) => {
       await ctx.route('https://oapi.map.naver.com/**', (route) => {
         assert.match(route.request().url(), /ncpKeyId=stub-key/);
         return route.fulfill({
@@ -334,21 +352,24 @@ try {
         });
       });
       await page.goto(dev);
+      await page.getByRole('button', { name: '지도 펼치기' }).click();
       await page.waitForFunction((n) => window.log?.length === n, places + 1); // 식당 위치 + 현재 위치
       await page.getByRole('button', { name: /학생회관 식당 지도에서 표시/ }).first().click();
       assert.equal(await page.evaluate(() => window.panned && window.label), '[데모] 학생회관 식당');
       await page.evaluate(() => window.navermap_authFailure());
       await page.getByText('네이버 지도 인증에 실패했어요').waitFor();
     }),
-    check('지도: 네이버 지도를 못 불러오면 OpenStreetMap 지도로 바꾼다', {}, async (page, ctx) => {
+    check('지도: 네이버 지도를 못 불러오면 OpenStreetMap 지도로 바꾼다', mobile, async (page, ctx) => {
       await ctx.route('https://oapi.map.naver.com/**', (r) => r.abort());
       await page.goto(dev);
+      await page.getByRole('button', { name: '지도 펼치기' }).click();
       await page.getByText('네이버 지도를 불러오지 못했어요').waitFor();
       await page.locator('.pin').first().waitFor();
     }),
-    check('지도: 표식을 누르면 그 건물의 가게를 보여주고, 타일 오류를 알린다', { time: null }, async (page, ctx) => {
+    check('지도: 표식을 누르면 그 건물의 가게를 보여주고, 타일 오류를 알린다', { ...mobile, time: null }, async (page, ctx) => {
       await ctx.route('https://tile.openstreetmap.org/**', (r) => r.abort());
       await page.goto('http://localhost:4313/');
+      await page.getByRole('button', { name: '지도 펼치기' }).click();
       await page.getByText('지도 그림을 불러오지 못했어요').waitFor();
       await page.getByRole('link', { name: 'OpenStreetMap' }).last().waitFor();
       await page.locator('.pin', { hasText: /\d/ }).last().dispatchEvent('click');
@@ -412,6 +433,111 @@ try {
         await noOverflow(page);
       }),
     ),
+    check('AI 추천: PC에서는 지도 자리에 채팅이 있고, 메뉴 4개를 순위와 이유로 보여준다', {}, async (page) => {
+      const menus = catalog.restaurants.flatMap((r) => r.menus.map((m) => ({ ...m, r })));
+      await page.goto(app);
+      await page.getByText('현재 위치 기준 직선거리로').waitFor();
+      assert.equal(await page.locator('.home-map, .map-frame').count(), 0);
+      assert.equal(await page.getByRole('button', { name: /지도에서 표시/ }).count(), 0);
+      const chat = page.locator('.chat');
+      const [chatBox, listBox] = [await chat.boundingBox(), await page.locator('.home-results').boundingBox()];
+      assert.ok(chatBox.x >= listBox.x + listBox.width, '채팅이 목록 오른쪽에 있어야 함');
+      const input = page.getByLabel('원하는 조건');
+      const requests = [];
+      page.on('request', (r) => r.url().endsWith('/api/recommend') && requests.push(r.postData()));
+      await input.fill('8천 원 이하로 든든한 메뉴');
+      // 한글 조합 중의 Enter로는 보내지 않는다
+      await input.evaluate((e) => e.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true, cancelable: true })));
+      assert.equal(requests.length, 0);
+      await input.press('Enter');
+      await chat.getByText('메뉴를 고르는 중…').waitFor();
+      const picks = chat.locator('.picks > li');
+      await picks.first().waitFor();
+      assert.equal(await picks.count(), 4);
+      const texts = await picks.allInnerTexts();
+      [5, 2, 0, 7].forEach((no, i) => {
+        for (const part of [String(i + 1), menus[no].name, `${menus[no].price.toLocaleString()}원`, `조건에 잘 맞는 ${no}번`, menus[no].r.name]) assert.ok(texts[i].includes(part), `${part} / ${texts[i]}`);
+      });
+      assert.ok(!requests[0].includes(String(center.lat)), '좌표를 서버로 보내면 안 됨');
+      await page.screenshot({ path: `${out}/chat.png` });
+      await input.fill('고장 난 질문');
+      await page.getByRole('button', { name: '보내기' }).click();
+      await chat.getByRole('alert').getByText('AI 서버가 바빠요').waitFor();
+      assert.equal(await input.inputValue(), '고장 난 질문');
+      await noOverflow(page);
+      await page.reload(); // 로그인하지 않으면 남지 않는다
+      await chat.getByText('원하는 조건을 적으면').waitFor();
+    }),
+    check('AI 추천: 휴대폰에서는 펼쳐서 쓰고, 접어도 내용이 남는다', { ...mobile, viewport: { width: 320, height: 700 } }, async (page) => {
+      await page.goto(app);
+      await page.getByRole('button', { name: 'AI 메뉴 추천 받기' }).click();
+      await page.getByLabel('원하는 조건').fill('가까운 곳');
+      await page.getByRole('button', { name: '보내기' }).click();
+      await page.locator('.picks > li').first().waitFor();
+      await noOverflow(page);
+      await page.screenshot({ path: `${out}/chat-320.png` });
+      await page.getByRole('button', { name: 'AI 메뉴 추천 접기' }).click();
+      assert.ok(!(await page.locator('.chat').isVisible()));
+      await page.getByRole('button', { name: 'AI 메뉴 추천 받기' }).click();
+      assert.equal(await page.locator('.picks > li').count(), 4);
+    }),
+    check('로그인: 필터와 채팅 기록이 다시 열어도, 다른 기기에서도 그대로다', {}, async (page) => {
+      const pressed = (p) => p.locator('.chip[aria-pressed="true"]').allInnerTexts().then((l) => l.map((t) => t.replace(/\s/g, '')));
+      await page.goto(app);
+      await chip(page, '카페').click(); // 로그인 전에 고른 필터도 가입하면 저장된다
+      await page.getByRole('link', { name: '로그인' }).first().click();
+      await page.getByRole('button', { name: '회원가입하기' }).click();
+      const fill = async (p, button, password = 'e2e-password') => {
+        await p.getByLabel('아이디').fill('e2e사용자');
+        await p.getByLabel('비밀번호', { exact: true }).fill(password);
+        await p.getByRole('button', { name: button, exact: true }).click();
+      };
+      await fill(page, '회원가입', 'short');
+      await page.getByText('비밀번호는 8~100자로 적어주세요').waitFor();
+      await page.screenshot({ path: `${out}/signup.png` });
+      await fill(page, '회원가입');
+      await page.locator('.menu-card').first().waitFor();
+      await chip(page, '캠퍼스 밖').click();
+      await chip(page, '가격 저렴순').click();
+      await page.getByText('상세 설정').click();
+      await page.getByLabel(/최대 가격/).fill('6000');
+      await page.getByLabel('원하는 조건').fill('기록에 남을 질문');
+      await page.getByRole('button', { name: '보내기' }).click();
+      await page.locator('.picks > li').first().waitFor();
+      const expected = await pressed(page);
+      assert.deepEqual(expected, ['카페', '캠퍼스밖', '1가격저렴순']);
+      const count = await page.locator('.menu-card').count();
+      await chip(page, '별점순').click();
+      await page.reload(); // 고르자마자 새로고침해도 저장된다
+      const verify = async (p) => {
+        await p.locator('.menu-card').first().waitFor();
+        assert.deepEqual(await pressed(p), [...expected, '2별점순']);
+        await p.getByText('6,000원 이하', { exact: true }).waitFor();
+        assert.equal(await p.locator('.menu-card').count(), count);
+        await p.locator('.chat').getByText('기록에 남을 질문').waitFor();
+        assert.equal(await p.locator('.picks > li').count(), 4);
+      };
+      await verify(page);
+      const other = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      const second = await other.newPage();
+      await second.goto(`${app}/#/login`);
+      await fill(second, '로그인', 'wrong-password');
+      await second.getByText('아이디나 비밀번호가 맞지 않아요').waitFor();
+      await fill(second, '로그인');
+      await verify(second);
+      await other.close();
+      await page.getByRole('link', { name: '나의 페이지' }).click();
+      await page.getByText('e2e사용자 님으로 로그인했어요').waitFor();
+      await page.screenshot({ path: `${out}/my-logged-in.png` });
+      await page.getByRole('button', { name: '로그아웃' }).click();
+      await page.getByRole('link', { name: '메뉴 찾기' }).click();
+      await page.locator('.menu-card').first().waitFor();
+      assert.deepEqual(await pressed(page), []);
+      assert.equal(await page.locator('.chat-turn').count(), 0);
+      await page.reload();
+      await page.locator('.menu-card').first().waitFor();
+      assert.deepEqual(await pressed(page), []);
+    }),
     check('데이터 서버 오류를 알리고 다시 불러온다', {}, async (page) => {
       await page.route('**/api/restaurants', (r) => r.fulfill({ status: 500, body: '{}' }));
       await page.goto(app);

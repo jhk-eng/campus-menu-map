@@ -13,7 +13,12 @@ const port = Number(process.env.PORT) || 5173;
 const store = createStore(path.resolve(root, process.env.DATA_DIR || 'data'));
 await store.readCatalog(); // 데이터가 잘못되었으면 시작할 때 바로 알린다
 
-const app = createApp(store, process.env.ADMIN_TOKEN);
+const apiKey = process.env.GEMINI_API_KEY?.trim();
+const app = createApp(store, process.env.ADMIN_TOKEN, apiKey ? {
+  apiKey,
+  model: process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite',
+  baseUrl: process.env.GOOGLE_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com',
+} : null);
 
 if (dev) {
   const { createServer } = await import('vite');

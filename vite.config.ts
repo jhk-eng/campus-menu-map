@@ -6,8 +6,8 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   server: {
-    // 개발 서버가 프로젝트 파일을 그대로 제공하므로, 비밀키와 문의 내역은 명시적으로 막는다.
-    fs: { deny: ['.env', '.env.*', '*.{crt,pem,key}', '**/.git/**', '**/inquiries.json*'] },
+    // 개발 서버가 프로젝트 파일을 그대로 제공하므로, 비밀키, 문의, 계정 파일은 명시적으로 막는다.
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem,key}', '**/.git/**', '**/inquiries.json*', '**/users.json*'] },
     watch: { ignored: ['**/data/**', '**/e2e/output/**'] },
   },
   test: { include: ['tests/**/*.test.ts'] },

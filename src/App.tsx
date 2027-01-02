@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { HomePage } from './pages/HomePage';
 import { MyPage } from './pages/MyPage';
 import { AdminPage } from './pages/AdminPage';
+import { LoginPage } from './pages/LoginPage';
 import { InquiryForm } from './components/InquiryForm';
+import { useAccount } from './hooks/useAccount';
 import { fetchCatalog, IS_STATIC_DEMO } from './services/RestaurantService';
 import type { Catalog } from './types/Restaurant';
 
@@ -21,6 +23,7 @@ function useHashRoute(): string {
 
 export function App() {
   const route = useHashRoute();
+  const account = useAccount();
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [error, setError] = useState('');
 
@@ -38,10 +41,11 @@ export function App() {
   }, [load]);
 
   let page;
-  if (route === '/my') page = <MyPage />;
+  if (route === '/my') page = <MyPage account={account} />;
   else if (route === '/my/inquiry') page = <InquiryForm />;
+  else if (route === '/login' && !IS_STATIC_DEMO && !account.username) page = <LoginPage onEnter={account.enter} />;
   else if (route === '/admin' && !IS_STATIC_DEMO) page = <AdminPage catalog={catalog} onSaved={() => load()} />;
-  else if (catalog) page = <HomePage catalog={catalog} />;
+  else if (catalog && account.ready) page = <HomePage catalog={catalog} account={account} />;
   else if (error)
     page = (
       <div className="page notice" role="alert">
@@ -57,8 +61,11 @@ export function App() {
       <header className="site-header">
         <a className="brand" href="#/">학메추</a>
         <nav aria-label="주요 메뉴">
-          <a href="#/" aria-current={!onMyPage && route !== '/admin' ? 'page' : undefined}>메뉴 찾기</a>
+          <a href="#/" aria-current={!onMyPage && route !== '/admin' && route !== '/login' ? 'page' : undefined}>메뉴 찾기</a>
           <a href="#/my" aria-current={onMyPage ? 'page' : undefined}>나의 페이지</a>
+          {!IS_STATIC_DEMO && account.ready && !account.username && (
+            <a href="#/login" aria-current={route === '/login' ? 'page' : undefined}>로그인</a>
+          )}
         </nav>
       </header>
       {catalog?.meta.isDemo && (

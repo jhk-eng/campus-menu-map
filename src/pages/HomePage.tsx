@@ -1,26 +1,32 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { ChatPanel } from '../components/ChatPanel';
 import { DirectionsDialog, type DirectionsTarget } from '../components/DirectionsDialog';
 import { FilterPanel } from '../components/FilterPanel';
 import { LocationBar } from '../components/LocationBar';
 import { MenuCard, PlaceRow } from '../components/MenuCard';
 import { DataNotice } from '../components/DataNotice';
 import { NaverMap } from '../components/NaverMap';
+import type { AccountState } from '../hooks/useAccount';
 import { useLocation } from '../hooks/useLocation';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useNow } from '../hooks/useNow';
-import { EMPTY_QUERY, queryMenus, toMenuItems, type MenuItem, type MenuQuery } from '../services/MenuQueryService';
+import { EMPTY_QUERY, queryMenus, toMenuItems, type MenuItem } from '../services/MenuQueryService';
 import { getOpeningStatus } from '../services/OpeningHoursService';
 import type { Catalog } from '../types/Restaurant';
 
 export type OriginKind = 'current' | 'default';
 
-export function HomePage({ catalog }: { catalog: Catalog }) {
+export function HomePage({ catalog, account }: { catalog: Catalog; account: AccountState }) {
   const { campus, restaurants, meta } = catalog;
   const { state: location, request } = useLocation();
   const [useDefault, setUseDefault] = useState(false);
-  const [query, setQuery] = useState<MenuQuery>(EMPTY_QUERY);
+  const { query, setQuery } = account;
+  /** 넓은 화면에서는 오른쪽 자리를 지도 대신 AI 채팅이 쓴다 */
+  const isWide = useMediaQuery('(min-width: 900px)');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [directions, setDirections] = useState<DirectionsTarget | null>(null);
-  const [mapOpen, setMapOpen] = useState(() => window.matchMedia('(min-width: 900px)').matches);
+  const [mapOpen, setMapOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const [unknownOpen, setUnknownOpen] = useState(false);
   // 같은 식당을 다시 눌러도 이동하도록 매번 새 객체를 넣는다.
   const [scrollTarget, setScrollTarget] = useState<{ id: string } | null>(null);
@@ -34,6 +40,10 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
 
   const items = useMemo(() => toMenuItems(restaurants, origin), [restaurants, origin]);
   const results = useMemo(() => queryMenus(items, query), [items, query]);
+  const distances = useMemo(
+    () => Object.fromEntries(items.flatMap((i) => (i.distanceM === null ? [] : [[i.restaurant.id, i.distanceM]]))),
+    [items],
+  );
   const menus = results.filter((item) => item.menu);
   const unknown = results.filter((item) => !item.menu);
   const hasRatings = useMemo(() => restaurants.some((r) => r.rating !== null), [restaurants]);
@@ -71,8 +81,8 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
     currentLocation: current,
     locating: location.status === 'requesting',
     onRequestLocation: request,
-    selected: item.restaurant.id === selectedId,
-    onSelect: () => setSelectedId(item.restaurant.id),
+    selected: !isWide && item.restaurant.id === selectedId,
+    onSelect: isWide ? null : () => setSelectedId(item.restaurant.id),
     onOpenApp: setDirections,
   });
 
@@ -95,9 +105,22 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
           canSortByDistance={origin !== null}
           canSortByRating={hasRatings}
         />
+        {account.saveError && <p className="field-error" role="alert">{account.saveError}</p>}
       </div>
 
-      <section className="home-map" aria-label="식당 위치">
+      <div className="home-side">
+        {!isWide && (
+          <button className="map-toggle" aria-expanded={chatOpen} onClick={() => setChatOpen(!chatOpen)}>
+            {chatOpen ? 'AI 메뉴 추천 접기' : 'AI 메뉴 추천 받기'}
+          </button>
+        )}
+        {/* 접어도 쓰던 글과 기다리던 답이 사라지지 않게 숨기기만 한다 */}
+        <div hidden={!isWide && !chatOpen}>
+          <ChatPanel account={account} distances={distances} />
+        </div>
+      </div>
+
+      {!isWide && <section className="home-map" aria-label="식당 위치">
         <button className="map-toggle" aria-expanded={mapOpen} onClick={() => setMapOpen(!mapOpen)}>
           {mapOpen ? '지도 접기' : '지도 펼치기'}
         </button>
@@ -111,7 +134,7 @@ export function HomePage({ catalog }: { catalog: Catalog }) {
             onSelect={selectOnMap}
           />
         )}
-      </section>
+      </section>}
 
       <section className="home-results" ref={resultsRef} aria-label="메뉴 목록">
         <p className="result-count" role="status">{keyword && `‘${keyword}’ 검색 결과: `}메뉴 {menus.length}개</p>

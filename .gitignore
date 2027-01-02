@@ -14,4 +14,6 @@ e2e/output/
 
 # 사용자가 보낸 문의(개인정보 포함 가능)
 data/inquiries.json
+# 계정, 저장한 필터, AI 채팅 기록
+data/users.json
 *.tmp

@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { isValidMaxPrice } from '../src/services/MenuQueryService';
+import type { SavedFilters } from '../src/types/Account';
 import { WEEKDAYS, type Catalog, type Menu } from '../src/types/Restaurant';
 
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/, '영문 소문자, 숫자, 하이픈만 쓸 수 있어요');
@@ -72,3 +74,12 @@ export const catalogSchema: z.ZodType<Catalog> = z.object({
 
 export const describeZodError = (error: z.ZodError) =>
   error.issues.map((i) => `${i.path.join('.') || '전체'}: ${i.message}`).join(' / ');
+
+const unique = <T,>(list: T[]) => new Set(list).size === list.length;
+
+export const filtersSchema: z.ZodType<SavedFilters> = z.object({
+  types: z.array(z.enum(['cafe', 'restaurant'])).refine(unique),
+  areas: z.array(z.enum(['inside', 'outside'])).refine(unique),
+  maxPrice: z.number().refine(isValidMaxPrice, '1,000원 단위여야 해요').nullable(),
+  sorts: z.array(z.enum(['price', 'distance', 'rating'])).refine(unique),
+});
